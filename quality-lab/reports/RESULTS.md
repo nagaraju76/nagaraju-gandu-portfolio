@@ -1,8 +1,8 @@
 # Portfolio Quality Lab — Results
 
 Target: {base}  
-Run (UTC): 2026-12-31T22:31:17.951734+00:00  
-**97/103 passed (94.2%) · 6 warnings · 0 failures**
+Run (UTC): 2026-12-31T22:37:37.612793+00:00  
+**98/104 passed (94.2%) · 6 warnings · 0 failures**
 
 | Category | Pass | Warn | Fail | Total |
 |---|---:|---:|---:|---:|
@@ -16,7 +16,7 @@ Run (UTC): 2026-12-31T22:31:17.951734+00:00
 | Responsive | 3 | 0 | 0 | 3 |
 | Compatibility | 2 | 0 | 0 | 2 |
 | Error handling | 2 | 0 | 0 | 2 |
-| Link integrity | 8 | 6 | 0 | 14 |
+| Link integrity | 9 | 6 | 0 | 15 |
 
 | ID | Category | Check | Status | Detail |
 |---|---|---|---|---|
@@ -42,18 +42,18 @@ Run (UTC): 2026-12-31T22:31:17.951734+00:00
 | F30 | Content | No 'Alexa' anywhere (positioning rule) | PASS |  |
 | F31 | Content | No +91 phone number published | PASS |  |
 | F32 | Functional | Resume download link present | PASS |  |
-| F33 | Functional | 4 GitHub project cards linked | PASS | 4 project links |
+| F33 | Functional | 4 GitHub project cards linked | PASS | 5 project links |
 | F34 | Functional | Topmate services link to own landing pages | PASS | 5 direct service links |
 | F35 | Functional | Test Lab has 4 scenario checks + Run button | PASS | 5 scenarios |
 | F36 | Functional | Ask Raju topic chips present (>=5) | PASS | 10 chips |
-| F37 | Functional | All in-page anchors resolve | PASS | 19 anchors OK |
-| F38 | Functional | Duplicate IDs: none | PASS | 51 ids |
+| F37 | Functional | All in-page anchors resolve | PASS | 20 anchors OK |
+| F38 | Functional | Duplicate IDs: none | PASS | 53 ids |
 | A01 | Accessibility | <html lang> set | PASS |  |
 | A02 | Accessibility | Exactly one <h1> | PASS |  |
-| A03 | Accessibility | Heading order has no skipped levels | PASS | 31 headings |
+| A03 | Accessibility | Heading order has no skipped levels | PASS | 34 headings |
 | A04 | Accessibility | Every <img> has alt attribute | PASS | 2 images |
 | A05 | Accessibility | Images declare width/height (no CLS) | PASS |  |
-| A06 | Accessibility | Every link has an accessible name | PASS | 45 links |
+| A06 | Accessibility | Every link has an accessible name | PASS | 47 links |
 | A07 | Accessibility | Every button has an accessible name | PASS | 23 buttons |
 | A08 | Accessibility | Every form field is labelled | PASS | 5 fields, 4 labels |
 | A09 | Accessibility | Autocomplete on name/contact fields | PASS |  |
@@ -83,9 +83,9 @@ Run (UTC): 2026-12-31T22:31:17.951734+00:00
 | S31 | SEO | /robots.txt reachable | PASS | 200 |
 | S32 | SEO | /sitemap.xml reachable | PASS | 200 |
 | S40 | SEO | og:image loads as image | PASS | 200 image/png 51972B |
-| P01 | Performance | Home HTML < 150 KB | PASS | 82 KB |
-| P02 | Performance | style.css < 120 KB | PASS | 84 KB |
-| P03 | Performance | Median TTFB+download < 2.5s (3 runs) | PASS | median 0.31s runs [0.48, 0.31, 0.31] |
+| P01 | Performance | Home HTML < 150 KB | PASS | 86 KB |
+| P02 | Performance | style.css < 120 KB | PASS | 88 KB |
+| P03 | Performance | Median TTFB+download < 2.5s (3 runs) | PASS | median 0.33s runs [0.42, 0.33, 0.32] |
 | P04 | Performance | Compression/cache headers present | PASS | public, max-age=0, must-revalidate |
 | P05 | Performance | Font preconnect + display=swap | PASS |  |
 | P06 | Performance | Resume PDF loads, is PDF, < 1 MB | PASS | 200 8 KB |
@@ -103,7 +103,7 @@ Run (UTC): 2026-12-31T22:31:17.951734+00:00
 | API03 | Form/API | Toast/status region exists for success+failure | PASS |  |
 | API04 | Form/API | Client JS handles fetch failure (no fake success) | PASS |  |
 | R01 | Responsive | Viewport meta with width=device-width | PASS |  |
-| R02 | Responsive | CSS media queries for breakpoints (>=5) | PASS | 49 media queries |
+| R02 | Responsive | CSS media queries for breakpoints (>=5) | PASS | 52 media queries |
 | R03 | Responsive | Mobile breakpoint present (max-width <= 768px) | PASS |  |
 | R04 | Compatibility | HTML5 doctype + UTF-8 charset | PASS |  |
 | R05 | Compatibility | No obsolete tags (font/center/marquee) | PASS |  |
@@ -113,13 +113,14 @@ Run (UTC): 2026-12-31T22:31:17.951734+00:00
 | L02 | Link integrity | github.com/nagaraju76/agentic-testing-lab | PASS | HTTP 200 |
 | L03 | Link integrity | github.com/nagaraju76/api-contract-automation-pyth | PASS | HTTP 200 |
 | L04 | Link integrity | github.com/nagaraju76/cli-automation-python | PASS | HTTP 200 |
-| L05 | Link integrity | github.com/nagaraju76/playwright-python-ui-automat | PASS | HTTP 200 |
-| L06 | Link integrity | job-hunt-war-room-beta.vercel.app | PASS | HTTP 200 |
-| L07 | Link integrity | linkedin.com/in/hi-this-is-nagaraju-gandu | PASS | HTTP 200 |
-| L08 | Link integrity | mail.google.com/mail/ | PASS | HTTP 200 |
-| L09 | Link integrity | topmate.io/nagaraju_gandu76 | WARN | HTTP 403 |
-| L10 | Link integrity | topmate.io/nagaraju_gandu76/2410246 | WARN | HTTP 403 |
-| L11 | Link integrity | topmate.io/nagaraju_gandu76/2410250 | WARN | HTTP 403 |
-| L12 | Link integrity | topmate.io/nagaraju_gandu76/2411107 | WARN | HTTP 403 |
-| L13 | Link integrity | topmate.io/nagaraju_gandu76/2486193 | WARN | HTTP 403 |
-| L14 | Link integrity | topmate.io/nagaraju_gandu76/2494054 | WARN | HTTP 403 |
+| L05 | Link integrity | github.com/nagaraju76/nagaraju-gandu-portfolio/tre | PASS | HTTP 200 |
+| L06 | Link integrity | github.com/nagaraju76/playwright-python-ui-automat | PASS | HTTP 200 |
+| L07 | Link integrity | job-hunt-war-room-beta.vercel.app | PASS | HTTP 200 |
+| L08 | Link integrity | linkedin.com/in/hi-this-is-nagaraju-gandu | PASS | HTTP 200 |
+| L09 | Link integrity | mail.google.com/mail/ | PASS | HTTP 200 |
+| L10 | Link integrity | topmate.io/nagaraju_gandu76 | WARN | HTTP 403 |
+| L11 | Link integrity | topmate.io/nagaraju_gandu76/2410246 | WARN | HTTP 403 |
+| L12 | Link integrity | topmate.io/nagaraju_gandu76/2410250 | WARN | HTTP 403 |
+| L13 | Link integrity | topmate.io/nagaraju_gandu76/2411107 | WARN | HTTP 403 |
+| L14 | Link integrity | topmate.io/nagaraju_gandu76/2486193 | WARN | HTTP 403 |
+| L15 | Link integrity | topmate.io/nagaraju_gandu76/2494054 | WARN | HTTP 403 |

@@ -1,9 +1,9 @@
 {
   "target": "https://nagaraju-gandu-portfolio.vercel.app",
-  "run_at_utc": "2026-12-31T22:31:17.951734+00:00",
+  "run_at_utc": "2026-12-31T22:37:37.612793+00:00",
   "summary": {
-    "total": 103,
-    "pass": 97,
+    "total": 104,
+    "pass": 98,
     "warn": 6,
     "fail": 0,
     "pass_rate_pct": 94.2
@@ -70,8 +70,8 @@
       "fail": 0
     },
     "Link integrity": {
-      "total": 14,
-      "pass": 8,
+      "total": 15,
+      "pass": 9,
       "warn": 6,
       "fail": 0
     }
@@ -236,7 +236,7 @@
       "category": "Functional",
       "name": "4 GitHub project cards linked",
       "status": "PASS",
-      "detail": "4 project links"
+      "detail": "5 project links"
     },
     {
       "id": "F34",
@@ -264,14 +264,14 @@
       "category": "Functional",
       "name": "All in-page anchors resolve",
       "status": "PASS",
-      "detail": "19 anchors OK"
+      "detail": "20 anchors OK"
     },
     {
       "id": "F38",
       "category": "Functional",
       "name": "Duplicate IDs: none",
       "status": "PASS",
-      "detail": "51 ids"
+      "detail": "53 ids"
     },
     {
       "id": "A01",
@@ -292,7 +292,7 @@
       "category": "Accessibility",
       "name": "Heading order has no skipped levels",
       "status": "PASS",
-      "detail": "31 headings"
+      "detail": "34 headings"
     },
     {
       "id": "A04",
@@ -313,7 +313,7 @@
       "category": "Accessibility",
       "name": "Every link has an accessible name",
       "status": "PASS",
-      "detail": "45 links"
+      "detail": "47 links"
     },
     {
       "id": "A07",
@@ -523,21 +523,21 @@
       "category": "Performance",
       "name": "Home HTML < 150 KB",
       "status": "PASS",
-      "detail": "82 KB"
+      "detail": "86 KB"
     },
     {
       "id": "P02",
       "category": "Performance",
       "name": "style.css < 120 KB",
       "status": "PASS",
-      "detail": "84 KB"
+      "detail": "88 KB"
     },
     {
       "id": "P03",
       "category": "Performance",
       "name": "Median TTFB+download < 2.5s (3 runs)",
       "status": "PASS",
-      "detail": "median 0.31s runs [0.48, 0.31, 0.31]"
+      "detail": "median 0.33s runs [0.42, 0.33, 0.32]"
     },
     {
       "id": "P04",
@@ -663,7 +663,7 @@
       "category": "Responsive",
       "name": "CSS media queries for breakpoints (>=5)",
       "status": "PASS",
-      "detail": "49 media queries"
+      "detail": "52 media queries"
     },
     {
       "id": "R03",
@@ -731,68 +731,75 @@
     {
       "id": "L05",
       "category": "Link integrity",
-      "name": "github.com/nagaraju76/playwright-python-ui-automat",
+      "name": "github.com/nagaraju76/nagaraju-gandu-portfolio/tre",
       "status": "PASS",
       "detail": "HTTP 200"
     },
     {
       "id": "L06",
       "category": "Link integrity",
-      "name": "job-hunt-war-room-beta.vercel.app",
+      "name": "github.com/nagaraju76/playwright-python-ui-automat",
       "status": "PASS",
       "detail": "HTTP 200"
     },
     {
       "id": "L07",
       "category": "Link integrity",
-      "name": "linkedin.com/in/hi-this-is-nagaraju-gandu",
+      "name": "job-hunt-war-room-beta.vercel.app",
       "status": "PASS",
       "detail": "HTTP 200"
     },
     {
       "id": "L08",
       "category": "Link integrity",
-      "name": "mail.google.com/mail/",
+      "name": "linkedin.com/in/hi-this-is-nagaraju-gandu",
       "status": "PASS",
       "detail": "HTTP 200"
     },
     {
       "id": "L09",
       "category": "Link integrity",
-      "name": "topmate.io/nagaraju_gandu76",
-      "status": "WARN",
-      "detail": "HTTP 403"
+      "name": "mail.google.com/mail/",
+      "status": "PASS",
+      "detail": "HTTP 200"
     },
     {
       "id": "L10",
       "category": "Link integrity",
-      "name": "topmate.io/nagaraju_gandu76/2410246",
+      "name": "topmate.io/nagaraju_gandu76",
       "status": "WARN",
       "detail": "HTTP 403"
     },
     {
       "id": "L11",
       "category": "Link integrity",
-      "name": "topmate.io/nagaraju_gandu76/2410250",
+      "name": "topmate.io/nagaraju_gandu76/2410246",
       "status": "WARN",
       "detail": "HTTP 403"
     },
     {
       "id": "L12",
       "category": "Link integrity",
-      "name": "topmate.io/nagaraju_gandu76/2411107",
+      "name": "topmate.io/nagaraju_gandu76/2410250",
       "status": "WARN",
       "detail": "HTTP 403"
     },
     {
       "id": "L13",
       "category": "Link integrity",
-      "name": "topmate.io/nagaraju_gandu76/2486193",
+      "name": "topmate.io/nagaraju_gandu76/2411107",
       "status": "WARN",
       "detail": "HTTP 403"
     },
     {
       "id": "L14",
+      "category": "Link integrity",
+      "name": "topmate.io/nagaraju_gandu76/2486193",
+      "status": "WARN",
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "L15",
       "category": "Link integrity",
       "name": "topmate.io/nagaraju_gandu76/2494054",
       "status": "WARN",
