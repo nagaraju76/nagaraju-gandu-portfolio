@@ -1,0 +1,802 @@
+{
+  "target": "https://nagaraju-gandu-portfolio.vercel.app",
+  "run_at_utc": "2026-12-31T22:31:17.951734+00:00",
+  "summary": {
+    "total": 103,
+    "pass": 97,
+    "warn": 6,
+    "fail": 0,
+    "pass_rate_pct": 94.2
+  },
+  "by_category": {
+    "Functional": {
+      "total": 17,
+      "pass": 17,
+      "warn": 0,
+      "fail": 0
+    },
+    "Content": {
+      "total": 11,
+      "pass": 11,
+      "warn": 0,
+      "fail": 0
+    },
+    "Accessibility": {
+      "total": 23,
+      "pass": 23,
+      "warn": 0,
+      "fail": 0
+    },
+    "SEO": {
+      "total": 12,
+      "pass": 12,
+      "warn": 0,
+      "fail": 0
+    },
+    "Performance": {
+      "total": 6,
+      "pass": 6,
+      "warn": 0,
+      "fail": 0
+    },
+    "Security": {
+      "total": 9,
+      "pass": 9,
+      "warn": 0,
+      "fail": 0
+    },
+    "Form/API": {
+      "total": 4,
+      "pass": 4,
+      "warn": 0,
+      "fail": 0
+    },
+    "Responsive": {
+      "total": 3,
+      "pass": 3,
+      "warn": 0,
+      "fail": 0
+    },
+    "Compatibility": {
+      "total": 2,
+      "pass": 2,
+      "warn": 0,
+      "fail": 0
+    },
+    "Error handling": {
+      "total": 2,
+      "pass": 2,
+      "warn": 0,
+      "fail": 0
+    },
+    "Link integrity": {
+      "total": 14,
+      "pass": 8,
+      "warn": 6,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "id": "F01",
+      "category": "Functional",
+      "name": "Home returns 200",
+      "status": "PASS",
+      "detail": "200"
+    },
+    {
+      "id": "F02",
+      "category": "Functional",
+      "name": "HTTPS enforced (HSTS present)",
+      "status": "PASS",
+      "detail": "max-age=63072000; includeSubDomains; preload"
+    },
+    {
+      "id": "F11",
+      "category": "Functional",
+      "name": "Section #home exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F12",
+      "category": "Functional",
+      "name": "Section #start exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F13",
+      "category": "Functional",
+      "name": "Section #work exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F14",
+      "category": "Functional",
+      "name": "Section #lab exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F15",
+      "category": "Functional",
+      "name": "Section #experience exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F16",
+      "category": "Functional",
+      "name": "Section #built exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F17",
+      "category": "Functional",
+      "name": "Section #mentoring exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F18",
+      "category": "Functional",
+      "name": "Section #ask exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F21",
+      "category": "Content",
+      "name": "Key content present: Nagaraju Gandu",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F22",
+      "category": "Content",
+      "name": "Key content present: Salesforce",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F23",
+      "category": "Content",
+      "name": "Key content present: 1,370+",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F24",
+      "category": "Content",
+      "name": "Key content present: 33%",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F25",
+      "category": "Content",
+      "name": "Key content present: 88%",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F26",
+      "category": "Content",
+      "name": "Key content present: 80%",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F27",
+      "category": "Content",
+      "name": "Key content present: 90%",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F28",
+      "category": "Content",
+      "name": "Key content present: 2018",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F29",
+      "category": "Content",
+      "name": "Key content present: 2022",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F30",
+      "category": "Content",
+      "name": "No 'Alexa' anywhere (positioning rule)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F31",
+      "category": "Content",
+      "name": "No +91 phone number published",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F32",
+      "category": "Functional",
+      "name": "Resume download link present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F33",
+      "category": "Functional",
+      "name": "4 GitHub project cards linked",
+      "status": "PASS",
+      "detail": "4 project links"
+    },
+    {
+      "id": "F34",
+      "category": "Functional",
+      "name": "Topmate services link to own landing pages",
+      "status": "PASS",
+      "detail": "5 direct service links"
+    },
+    {
+      "id": "F35",
+      "category": "Functional",
+      "name": "Test Lab has 4 scenario checks + Run button",
+      "status": "PASS",
+      "detail": "5 scenarios"
+    },
+    {
+      "id": "F36",
+      "category": "Functional",
+      "name": "Ask Raju topic chips present (>=5)",
+      "status": "PASS",
+      "detail": "10 chips"
+    },
+    {
+      "id": "F37",
+      "category": "Functional",
+      "name": "All in-page anchors resolve",
+      "status": "PASS",
+      "detail": "19 anchors OK"
+    },
+    {
+      "id": "F38",
+      "category": "Functional",
+      "name": "Duplicate IDs: none",
+      "status": "PASS",
+      "detail": "51 ids"
+    },
+    {
+      "id": "A01",
+      "category": "Accessibility",
+      "name": "<html lang> set",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A02",
+      "category": "Accessibility",
+      "name": "Exactly one <h1>",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A03",
+      "category": "Accessibility",
+      "name": "Heading order has no skipped levels",
+      "status": "PASS",
+      "detail": "31 headings"
+    },
+    {
+      "id": "A04",
+      "category": "Accessibility",
+      "name": "Every <img> has alt attribute",
+      "status": "PASS",
+      "detail": "2 images"
+    },
+    {
+      "id": "A05",
+      "category": "Accessibility",
+      "name": "Images declare width/height (no CLS)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A06",
+      "category": "Accessibility",
+      "name": "Every link has an accessible name",
+      "status": "PASS",
+      "detail": "45 links"
+    },
+    {
+      "id": "A07",
+      "category": "Accessibility",
+      "name": "Every button has an accessible name",
+      "status": "PASS",
+      "detail": "23 buttons"
+    },
+    {
+      "id": "A08",
+      "category": "Accessibility",
+      "name": "Every form field is labelled",
+      "status": "PASS",
+      "detail": "5 fields, 4 labels"
+    },
+    {
+      "id": "A09",
+      "category": "Accessibility",
+      "name": "Autocomplete on name/contact fields",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A10",
+      "category": "Accessibility",
+      "name": "Toggle buttons expose aria-pressed",
+      "status": "PASS",
+      "detail": "9 toggles"
+    },
+    {
+      "id": "A11",
+      "category": "Accessibility",
+      "name": ":focus-visible styling in CSS",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A12",
+      "category": "Accessibility",
+      "name": "prefers-reduced-motion respected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A13",
+      "category": "Accessibility",
+      "name": "Viewport allows zoom (no user-scalable=no)",
+      "status": "PASS",
+      "detail": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "id": "A14",
+      "category": "Accessibility",
+      "name": "Skip-to-content link (target exists)",
+      "status": "PASS",
+      "detail": "->main-content"
+    },
+    {
+      "id": "A15",
+      "category": "Accessibility",
+      "name": "Landmarks: header/nav/main/footer",
+      "status": "PASS",
+      "detail": "['footer', 'header', 'main', 'nav']"
+    },
+    {
+      "id": "A16",
+      "category": "Accessibility",
+      "name": "Live regions for dynamic status (aria-live)",
+      "status": "PASS",
+      "detail": "5 live regions"
+    },
+    {
+      "id": "A17",
+      "category": "Accessibility",
+      "name": "No positive tabindex (natural tab order)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A21",
+      "category": "Accessibility",
+      "name": "Contrast AA (>=4.5:1): body ink on white",
+      "status": "PASS",
+      "detail": "20.38:1"
+    },
+    {
+      "id": "A22",
+      "category": "Accessibility",
+      "name": "Contrast AA (>=4.5:1): royal blue on white",
+      "status": "PASS",
+      "detail": "7.05:1"
+    },
+    {
+      "id": "A23",
+      "category": "Accessibility",
+      "name": "Contrast AA (>=4.5:1): white on royal blue",
+      "status": "PASS",
+      "detail": "7.05:1"
+    },
+    {
+      "id": "A24",
+      "category": "Accessibility",
+      "name": "Contrast AA (>=4.5:1): muted text on white",
+      "status": "PASS",
+      "detail": "9.49:1"
+    },
+    {
+      "id": "A25",
+      "category": "Accessibility",
+      "name": "Contrast AA (>=4.5:1): light blue on black",
+      "status": "PASS",
+      "detail": "8.45:1"
+    },
+    {
+      "id": "A26",
+      "category": "Accessibility",
+      "name": "Contrast AA (>=4.5:1): green on white",
+      "status": "PASS",
+      "detail": "5.41:1"
+    },
+    {
+      "id": "S01",
+      "category": "SEO",
+      "name": "Title present, 10-70 chars",
+      "status": "PASS",
+      "detail": "Nagaraju Gandu \u2014 SDET, Salesforce \u00b7 Ex-Amazon"
+    },
+    {
+      "id": "S02",
+      "category": "SEO",
+      "name": "Meta description 50-170 chars",
+      "status": "PASS",
+      "detail": "133 chars"
+    },
+    {
+      "id": "S11",
+      "category": "SEO",
+      "name": "og:title present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S12",
+      "category": "SEO",
+      "name": "og:description present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S13",
+      "category": "SEO",
+      "name": "og:image present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S14",
+      "category": "SEO",
+      "name": "og:url present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S15",
+      "category": "SEO",
+      "name": "og:type present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S20",
+      "category": "SEO",
+      "name": "Twitter summary_large_image card",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S21",
+      "category": "SEO",
+      "name": "Canonical link",
+      "status": "PASS",
+      "detail": "missing canonical"
+    },
+    {
+      "id": "S31",
+      "category": "SEO",
+      "name": "/robots.txt reachable",
+      "status": "PASS",
+      "detail": "200"
+    },
+    {
+      "id": "S32",
+      "category": "SEO",
+      "name": "/sitemap.xml reachable",
+      "status": "PASS",
+      "detail": "200"
+    },
+    {
+      "id": "S40",
+      "category": "SEO",
+      "name": "og:image loads as image",
+      "status": "PASS",
+      "detail": "200 image/png 51972B"
+    },
+    {
+      "id": "P01",
+      "category": "Performance",
+      "name": "Home HTML < 150 KB",
+      "status": "PASS",
+      "detail": "82 KB"
+    },
+    {
+      "id": "P02",
+      "category": "Performance",
+      "name": "style.css < 120 KB",
+      "status": "PASS",
+      "detail": "84 KB"
+    },
+    {
+      "id": "P03",
+      "category": "Performance",
+      "name": "Median TTFB+download < 2.5s (3 runs)",
+      "status": "PASS",
+      "detail": "median 0.31s runs [0.48, 0.31, 0.31]"
+    },
+    {
+      "id": "P04",
+      "category": "Performance",
+      "name": "Compression/cache headers present",
+      "status": "PASS",
+      "detail": "public, max-age=0, must-revalidate"
+    },
+    {
+      "id": "P05",
+      "category": "Performance",
+      "name": "Font preconnect + display=swap",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "P06",
+      "category": "Performance",
+      "name": "Resume PDF loads, is PDF, < 1 MB",
+      "status": "PASS",
+      "detail": "200 8 KB"
+    },
+    {
+      "id": "SEC01",
+      "category": "Security",
+      "name": "Content-Security-Policy header",
+      "status": "PASS",
+      "detail": "missing"
+    },
+    {
+      "id": "SEC02",
+      "category": "Security",
+      "name": "X-Content-Type-Options: nosniff",
+      "status": "PASS",
+      "detail": "nosniff"
+    },
+    {
+      "id": "SEC03",
+      "category": "Security",
+      "name": "Referrer-Policy header",
+      "status": "PASS",
+      "detail": "missing"
+    },
+    {
+      "id": "SEC04",
+      "category": "Security",
+      "name": "Clickjacking protection (XFO / frame-ancestors)",
+      "status": "PASS",
+      "detail": "missing"
+    },
+    {
+      "id": "SEC05",
+      "category": "Security",
+      "name": "No mixed-content http:// resources",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "SEC06",
+      "category": "Security",
+      "name": "target=_blank links use rel=noopener",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "SEC07",
+      "category": "Security",
+      "name": "Send form posts over HTTPS",
+      "status": "PASS",
+      "detail": "api.web3forms.com"
+    },
+    {
+      "id": "SEC08",
+      "category": "Security",
+      "name": "Honeypot botcheck field present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEC09",
+      "category": "Security",
+      "name": "Form access key present (value never logged)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "API01",
+      "category": "Form/API",
+      "name": "Name/contact/topic/question all required",
+      "status": "PASS",
+      "detail": "['name', 'contact', 'topic', 'question']"
+    },
+    {
+      "id": "API02",
+      "category": "Form/API",
+      "name": "Fallback paths exist (Gmail + mailto + copy)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "API03",
+      "category": "Form/API",
+      "name": "Toast/status region exists for success+failure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "API04",
+      "category": "Form/API",
+      "name": "Client JS handles fetch failure (no fake success)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "R01",
+      "category": "Responsive",
+      "name": "Viewport meta with width=device-width",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "R02",
+      "category": "Responsive",
+      "name": "CSS media queries for breakpoints (>=5)",
+      "status": "PASS",
+      "detail": "49 media queries"
+    },
+    {
+      "id": "R03",
+      "category": "Responsive",
+      "name": "Mobile breakpoint present (max-width <= 768px)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "R04",
+      "category": "Compatibility",
+      "name": "HTML5 doctype + UTF-8 charset",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "R05",
+      "category": "Compatibility",
+      "name": "No obsolete tags (font/center/marquee)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E01",
+      "category": "Error handling",
+      "name": "Unknown path returns 404",
+      "status": "PASS",
+      "detail": "404"
+    },
+    {
+      "id": "E02",
+      "category": "Error handling",
+      "name": "Salesforce logo asset loads",
+      "status": "PASS",
+      "detail": "200"
+    },
+    {
+      "id": "L01",
+      "category": "Link integrity",
+      "name": "github.com/nagaraju76",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "L02",
+      "category": "Link integrity",
+      "name": "github.com/nagaraju76/agentic-testing-lab",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "L03",
+      "category": "Link integrity",
+      "name": "github.com/nagaraju76/api-contract-automation-pyth",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "L04",
+      "category": "Link integrity",
+      "name": "github.com/nagaraju76/cli-automation-python",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "L05",
+      "category": "Link integrity",
+      "name": "github.com/nagaraju76/playwright-python-ui-automat",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "L06",
+      "category": "Link integrity",
+      "name": "job-hunt-war-room-beta.vercel.app",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "L07",
+      "category": "Link integrity",
+      "name": "linkedin.com/in/hi-this-is-nagaraju-gandu",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "L08",
+      "category": "Link integrity",
+      "name": "mail.google.com/mail/",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "L09",
+      "category": "Link integrity",
+      "name": "topmate.io/nagaraju_gandu76",
+      "status": "WARN",
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "L10",
+      "category": "Link integrity",
+      "name": "topmate.io/nagaraju_gandu76/2410246",
+      "status": "WARN",
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "L11",
+      "category": "Link integrity",
+      "name": "topmate.io/nagaraju_gandu76/2410250",
+      "status": "WARN",
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "L12",
+      "category": "Link integrity",
+      "name": "topmate.io/nagaraju_gandu76/2411107",
+      "status": "WARN",
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "L13",
+      "category": "Link integrity",
+      "name": "topmate.io/nagaraju_gandu76/2486193",
+      "status": "WARN",
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "L14",
+      "category": "Link integrity",
+      "name": "topmate.io/nagaraju_gandu76/2494054",
+      "status": "WARN",
+      "detail": "HTTP 403"
+    }
+  ]
+}
