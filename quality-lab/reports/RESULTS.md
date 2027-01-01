@@ -1,19 +1,19 @@
 # Portfolio Quality Lab — Results
 
-Target: {base}  
-Run (UTC): 2026-12-31T22:37:37.612793+00:00  
-**98/104 passed (94.2%) · 6 warnings · 0 failures**
+Target: https://nagaraju-gandu-portfolio.vercel.app  
+Run (UTC): 2027-01-01T02:52:37.839824+00:00  
+**109/115 passed (94.8%) · 6 warnings · 0 failures**
 
 | Category | Pass | Warn | Fail | Total |
 |---|---:|---:|---:|---:|
-| Functional | 17 | 0 | 0 | 17 |
-| Content | 11 | 0 | 0 | 11 |
-| Accessibility | 23 | 0 | 0 | 23 |
+| Functional | 24 | 0 | 0 | 24 |
+| Content | 12 | 0 | 0 | 12 |
+| Accessibility | 25 | 0 | 0 | 25 |
 | SEO | 12 | 0 | 0 | 12 |
 | Performance | 6 | 0 | 0 | 6 |
 | Security | 9 | 0 | 0 | 9 |
 | Form/API | 4 | 0 | 0 | 4 |
-| Responsive | 3 | 0 | 0 | 3 |
+| Responsive | 4 | 0 | 0 | 4 |
 | Compatibility | 2 | 0 | 0 | 2 |
 | Error handling | 2 | 0 | 0 | 2 |
 | Link integrity | 9 | 6 | 0 | 15 |
@@ -46,15 +46,23 @@ Run (UTC): 2026-12-31T22:37:37.612793+00:00
 | F34 | Functional | Topmate services link to own landing pages | PASS | 5 direct service links |
 | F35 | Functional | Test Lab has 4 scenario checks + Run button | PASS | 5 scenarios |
 | F36 | Functional | Ask Raju topic chips present (>=5) | PASS | 10 chips |
-| F37 | Functional | All in-page anchors resolve | PASS | 20 anchors OK |
-| F38 | Functional | Duplicate IDs: none | PASS | 53 ids |
+| F37 | Functional | All hash routes and in-page anchors resolve | PASS | 111 route/anchor links OK |
+| F38 | Functional | Duplicate IDs: none | PASS | 98 ids |
+| F39 | Functional | Main + 6 subpage page views exist | PASS | ['main', 'experience', 'projects', 'test-lab', 'built', 'mentoring', 'quality'] |
+| F40 | Functional | Deep-link route for every subpage is linked | PASS | experience/projects/test-lab/built/mentoring/quality |
+| F41 | Functional | Back to main page: top + bottom on every subpage | PASS | 12 back buttons |
+| F42 | Functional | Other-subpage buttons: all 6 on every subpage, top + bottom | PASS | 72 subpage buttons |
+| F43 | Functional | Old anchors map to subpages (#lab/#quality/#experience) | PASS | legacy anchor aliases present |
+| F44 | Functional | Deep link + browser Back + exact main-scroll restore wired | PASS | router/history/session return point present |
+| F45 | Functional | Short main page has experience/Test Lab/built/quality teasers | PASS | top teaser blocks present |
+| F46 | Content | Displayed weekly-suite total is consistent everywhere | PASS | totals shown: ['115'] |
 | A01 | Accessibility | <html lang> set | PASS |  |
 | A02 | Accessibility | Exactly one <h1> | PASS |  |
-| A03 | Accessibility | Heading order has no skipped levels | PASS | 34 headings |
+| A03 | Accessibility | Heading order has no skipped levels | PASS | 44 headings |
 | A04 | Accessibility | Every <img> has alt attribute | PASS | 2 images |
 | A05 | Accessibility | Images declare width/height (no CLS) | PASS |  |
-| A06 | Accessibility | Every link has an accessible name | PASS | 47 links |
-| A07 | Accessibility | Every button has an accessible name | PASS | 23 buttons |
+| A06 | Accessibility | Every link has an accessible name | PASS | 139 links |
+| A07 | Accessibility | Every button has an accessible name | PASS | 31 buttons |
 | A08 | Accessibility | Every form field is labelled | PASS | 5 fields, 4 labels |
 | A09 | Accessibility | Autocomplete on name/contact fields | PASS |  |
 | A10 | Accessibility | Toggle buttons expose aria-pressed | PASS | 9 toggles |
@@ -63,7 +71,7 @@ Run (UTC): 2026-12-31T22:37:37.612793+00:00
 | A13 | Accessibility | Viewport allows zoom (no user-scalable=no) | PASS | width=device-width, initial-scale=1, viewport-fit=cover |
 | A14 | Accessibility | Skip-to-content link (target exists) | PASS | ->main-content |
 | A15 | Accessibility | Landmarks: header/nav/main/footer | PASS | ['footer', 'header', 'main', 'nav'] |
-| A16 | Accessibility | Live regions for dynamic status (aria-live) | PASS | 5 live regions |
+| A16 | Accessibility | Live regions for dynamic status (aria-live) | PASS | 8 live regions |
 | A17 | Accessibility | No positive tabindex (natural tab order) | PASS |  |
 | A21 | Accessibility | Contrast AA (>=4.5:1): body ink on white | PASS | 20.38:1 |
 | A22 | Accessibility | Contrast AA (>=4.5:1): royal blue on white | PASS | 7.05:1 |
@@ -71,28 +79,30 @@ Run (UTC): 2026-12-31T22:37:37.612793+00:00
 | A24 | Accessibility | Contrast AA (>=4.5:1): muted text on white | PASS | 9.49:1 |
 | A25 | Accessibility | Contrast AA (>=4.5:1): light blue on black | PASS | 8.45:1 |
 | A26 | Accessibility | Contrast AA (>=4.5:1): green on white | PASS | 5.41:1 |
+| A27 | Accessibility | Heading outline clean on main and every subpage | PASS | main:13h/0skip experience:15h/0skip projects:2h/0skip test-lab:2h/0skip built:4h/0skip mentoring:3h/0skip quality:5h/0skip |
+| A28 | Accessibility | Tap targets >=44px in CSS (top bar, Back, subpage buttons) | PASS | nav 44px · back 48px · subpage 44px |
 | S01 | SEO | Title present, 10-70 chars | PASS | Nagaraju Gandu — SDET, Salesforce · Ex-Amazon |
-| S02 | SEO | Meta description 50-170 chars | PASS | 133 chars |
+| S02 | SEO | Meta description 50-170 chars | PASS | 145 chars |
 | S11 | SEO | og:title present | PASS |  |
 | S12 | SEO | og:description present | PASS |  |
 | S13 | SEO | og:image present | PASS |  |
 | S14 | SEO | og:url present | PASS |  |
 | S15 | SEO | og:type present | PASS |  |
 | S20 | SEO | Twitter summary_large_image card | PASS |  |
-| S21 | SEO | Canonical link | PASS | missing canonical |
+| S21 | SEO | Canonical link | PASS | present |
 | S31 | SEO | /robots.txt reachable | PASS | 200 |
 | S32 | SEO | /sitemap.xml reachable | PASS | 200 |
 | S40 | SEO | og:image loads as image | PASS | 200 image/png 51972B |
-| P01 | Performance | Home HTML < 150 KB | PASS | 86 KB |
-| P02 | Performance | style.css < 120 KB | PASS | 88 KB |
-| P03 | Performance | Median TTFB+download < 2.5s (3 runs) | PASS | median 0.33s runs [0.42, 0.33, 0.32] |
+| P01 | Performance | Self-contained home HTML < 300 KB | PASS | 33 KB |
+| P02 | Performance | CSS (inline or style.css) < 150 KB | PASS | https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap+style.css+style-extra.css: 115 KB |
+| P03 | Performance | Median TTFB+download < 2.5s (3 runs) | PASS | median 0.58s runs [0.81, 0.58, 0.54] |
 | P04 | Performance | Compression/cache headers present | PASS | public, max-age=0, must-revalidate |
 | P05 | Performance | Font preconnect + display=swap | PASS |  |
 | P06 | Performance | Resume PDF loads, is PDF, < 1 MB | PASS | 200 8 KB |
-| SEC01 | Security | Content-Security-Policy header | PASS | missing |
+| SEC01 | Security | Content-Security-Policy header | PASS | present |
 | SEC02 | Security | X-Content-Type-Options: nosniff | PASS | nosniff |
-| SEC03 | Security | Referrer-Policy header | PASS | missing |
-| SEC04 | Security | Clickjacking protection (XFO / frame-ancestors) | PASS | missing |
+| SEC03 | Security | Referrer-Policy header | PASS | present |
+| SEC04 | Security | Clickjacking protection (XFO / frame-ancestors) | PASS | present |
 | SEC05 | Security | No mixed-content http:// resources | PASS | [] |
 | SEC06 | Security | target=_blank links use rel=noopener | PASS | [] |
 | SEC07 | Security | Send form posts over HTTPS | PASS | api.web3forms.com |
@@ -103,10 +113,11 @@ Run (UTC): 2026-12-31T22:37:37.612793+00:00
 | API03 | Form/API | Toast/status region exists for success+failure | PASS |  |
 | API04 | Form/API | Client JS handles fetch failure (no fake success) | PASS |  |
 | R01 | Responsive | Viewport meta with width=device-width | PASS |  |
-| R02 | Responsive | CSS media queries for breakpoints (>=5) | PASS | 52 media queries |
+| R02 | Responsive | CSS media queries for breakpoints (>=5) | PASS | 65 media queries |
 | R03 | Responsive | Mobile breakpoint present (max-width <= 768px) | PASS |  |
 | R04 | Compatibility | HTML5 doctype + UTF-8 charset | PASS |  |
 | R05 | Compatibility | No obsolete tags (font/center/marquee) | PASS |  |
+| R06 | Responsive | Every page view clips sideways overflow; subpage nav wraps | PASS | page-view overflow-x:clip + wrapping subpage nav |
 | E01 | Error handling | Unknown path returns 404 | PASS | 404 |
 | E02 | Error handling | Salesforce logo asset loads | PASS | 200 |
 | L01 | Link integrity | github.com/nagaraju76 | PASS | HTTP 200 |

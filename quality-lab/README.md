@@ -2,7 +2,8 @@
 
 Testing [nagaraju-gandu-portfolio.vercel.app](https://nagaraju-gandu-portfolio.vercel.app)
 like a real product: accessibility, functional, content regression, SEO, performance,
-security, form/API contract, responsive, compatibility, error handling and link integrity.
+security, form/API contract, responsive, compatibility, error handling and link integrity —
+including subpage routes, Back-to-main scroll restoration, old anchors and deep links.
 
 - **Test plan:** [TEST_PLAN.md](TEST_PLAN.md) — all test types, edge cases, matrix, entry/exit criteria
 - **Automated suite:** [tests/run_tests.py](tests/run_tests.py) — Python stdlib only, 100+ checks, CI-ready exit code

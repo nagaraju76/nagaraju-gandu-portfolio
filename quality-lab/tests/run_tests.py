@@ -80,8 +80,28 @@ def main():
         status,headers,body,dt=fetch(base+"/"); times.append(dt)
     html=body.decode("utf-8","replace"); doc=Doc(); doc.feed(html)
     text=" ".join(" ".join(doc.text).split())
-    css_status,css_headers,css_body,_=fetch(base+"/style.css"); css=css_body.decode("utf-8","replace")
+    # CSS may be inline (artifact) or split into linked files (Vercel deploy).
+    css_hrefs=[a.get("href","") for t,a in doc.tags if t=="link" and a.get("rel")=="stylesheet" and a.get("href")]
+    if css_hrefs:
+        css_parts=[]; css_bytes=0
+        for href in css_hrefs:
+            st,_,body,_=fetch(urljoin(base+"/",href))
+            if st==200:
+                css_parts.append(body.decode("utf-8","replace")); css_bytes+=len(body)
+        css="\n".join(css_parts); css_source="+".join(css_hrefs)
+    else:
+        inline=re.findall(r"<style[^>]*>(.*?)</style>",html,re.S|re.I)
+        css="\n".join(inline); css_source="inline <style>"; css_bytes=len(css.encode("utf-8"))
     H={k.lower():v for k,v in headers.items()}
+    # JS may be inline (artifact) or split into linked files (Vercel deploy).
+    js_hrefs=[a.get("src","") for t,a in doc.tags if t=="script" and a.get("src")]
+    js_parts=[]
+    for href in js_hrefs:
+        st,_,body,_=fetch(urljoin(base+"/",href))
+        if st==200: js_parts.append(body.decode("utf-8","replace"))
+    if not js_parts:
+        js_parts=re.findall(r"<script[^>]*>(.*?)</script>",html,re.S|re.I)
+    js="\n".join(js_parts); html_js=html+"\n"+js
 
     # Smoke / functional / content regression
     check("F01","Functional","Home returns 200",status==200,status)
@@ -101,10 +121,43 @@ def main():
     check("F35","Functional","Test Lab has 4 scenario checks + Run button",len(scen)>=4 and "run-btn" in doc.ids,f"{len(scen)} scenarios")
     chips=[1 for t,a in doc.tags if "ask-chip" in a.get("class","")]
     check("F36","Functional","Ask Raju topic chips present (>=5)",len(chips)>=5,f"{len(chips)} chips")
-    anchors=[a["href"][1:] for a,_ in doc.links if a.get("href","").startswith("#") and len(a["href"])>1]
-    broken=[x for x in anchors if x not in doc.ids]
-    check("F37","Functional","All in-page anchors resolve",not broken,f"broken: {broken}" if broken else f"{len(anchors)} anchors OK")
+    anchors=[a["href"] for a,_ in doc.links if a.get("href","").startswith("#") and len(a["href"])>1]
+    routes={"main","experience","projects","test-lab","built","mentoring","quality"}
+    broken=[]
+    for href in anchors:
+        if href.startswith("#/"):
+            parts=[x for x in href[2:].split("/") if x]
+            page=parts[0] if parts else "main"
+            if page not in routes or f"page-{page}" not in doc.ids: broken.append(href)
+            elif len(parts)>1 and parts[1] not in doc.ids: broken.append(href)
+        elif href[1:] not in doc.ids:
+            broken.append(href)
+    check("F37","Functional","All hash routes and in-page anchors resolve",not broken,f"broken: {broken}" if broken else f"{len(anchors)} route/anchor links OK")
     check("F38","Functional","Duplicate IDs: none",len(doc.ids)==len(set(doc.ids)),f"{len(doc.ids)} ids")
+
+    page_views=re.findall(r'data-page="([^"]+)"',html)
+    check("F39","Functional","Main + 6 subpage page views exist",
+          page_views==["main","experience","projects","test-lab","built","mentoring","quality"],str(page_views))
+    route_links={a.get("href","") for a,_ in doc.links}
+    check("F40","Functional","Deep-link route for every subpage is linked",
+          all(f"#/{r}" in route_links for r in ["experience","projects","test-lab","built","mentoring","quality"]),
+          "experience/projects/test-lab/built/mentoring/quality")
+    check("F41","Functional","Back to main page: top + bottom on every subpage",
+          html.count("data-back-main")==12,f"{html.count('data-back-main')} back buttons")
+    check("F42","Functional","Other-subpage buttons: all 6 on every subpage, top + bottom",
+          html.count("data-subpage-link")==72,f"{html.count('data-subpage-link')} subpage buttons")
+    check("F43","Functional","Old anchors map to subpages (#lab/#quality/#experience)",
+          all(x in html_js for x in ['"lab":"test-lab"','"quality":"quality"','"experience":"experience"']),
+          "legacy anchor aliases present")
+    check("F44","Functional","Deep link + browser Back + exact main-scroll restore wired",
+          all(x in html_js for x in ["PortfolioRouter","parseHash","popstate","ng-main-return-v1","pushState","backToMain"]),
+          "router/history/session return point present")
+    check("F45","Functional","Short main page has experience/Test Lab/built/quality teasers",
+          all(x in doc.ids for x in ["experience-teaser","test-lab-teaser","built-mentoring-teaser","quality-teaser"]),
+          "top teaser blocks present")
+    suite_totals=set(re.findall(r"(\d+) checks, 11 test types",html)) | set(re.findall(r"(\d+)-check weekly suite",html))
+    check("F46","Content","Displayed weekly-suite total is consistent everywhere",
+          len(suite_totals)==1,f"totals shown: {sorted(suite_totals)}")
 
     # Accessibility (WCAG 2.2 AA, static checks)
     check("A01","Accessibility","<html lang> set",bool(re.search(r'<html[^>]+lang="[a-z-]+',html)))
@@ -140,6 +193,22 @@ def main():
             ("#6ea8ff","#050505","light blue on black"),("#0a7a44","#ffffff","green on white")],1):
         r=contrast(fg,bg); check(f"A2{i}","Accessibility",f"Contrast AA (>=4.5:1): {label}",r>=4.5,f"{r:.2f}:1")
 
+    page_chunks=re.split(r'data-page="([^"]+)"',html)[1:]
+    page_heading_ok=True; page_heading_detail=[]
+    for i in range(0,len(page_chunks),2):
+        page_name,chunk=page_chunks[i],page_chunks[i+1]
+        levels=[int(x) for x in re.findall(r"<h([1-6])[\s>]",chunk)]
+        skips=sum(1 for a,b in zip(levels,levels[1:]) if b-a>1)
+        if page_name!="main" and 2 not in levels: skips+=1
+        page_heading_detail.append(f"{page_name}:{len(levels)}h/{skips}skip")
+        page_heading_ok=page_heading_ok and skips==0
+    check("A27","Accessibility","Heading outline clean on main and every subpage",page_heading_ok," ".join(page_heading_detail))
+    check("A28","Accessibility","Tap targets >=44px in CSS (top bar, Back, subpage buttons)",
+          bool(re.search(r"\.nav-links a\{min-height:44px\}",css)) and
+          bool(re.search(r"\.back-main\{[^}]*min-height:48px",css)) and
+          bool(re.search(r"\.subpage-links a\{[^}]*min-height:44px",css)),
+          "nav 44px · back 48px · subpage 44px")
+
     # SEO / social
     title=re.search(r"<title>(.*?)</title>",html,re.S)
     check("S01","SEO","Title present, 10-70 chars",bool(title) and 10<=len(title.group(1))<=70,title.group(1) if title else "missing")
@@ -148,7 +217,7 @@ def main():
     for i,prop in enumerate(["og:title","og:description","og:image","og:url","og:type"],1):
         check(f"S1{i}","SEO",f"{prop} present",any(m.get("property")==prop for m in doc.metas))
     check("S20","SEO","Twitter summary_large_image card",any(m.get("name")=="twitter:card" for m in doc.metas))
-    check("S21","SEO","Canonical link",bool(re.search(r'rel="canonical"',html)),"missing canonical",warn=True)
+    check("S21","SEO","Canonical link",bool(re.search(r'rel="canonical"',html)),"present" if re.search(r'rel="canonical"',html) else "missing canonical",warn=True)
     for i,path in enumerate(["/robots.txt","/sitemap.xml"],1):
         st,_,_,_=fetch(base+path); check(f"S3{i}","SEO",f"{path} reachable",st==200,st,warn=True)
     og=next((m.get("content","") for m in doc.metas if m.get("property")=="og:image"),"")
@@ -157,19 +226,20 @@ def main():
 
     # Performance budgets
     med=statistics.median(times)
-    check("P01","Performance","Home HTML < 150 KB",len(body)<150_000,f"{len(body)/1024:.0f} KB")
-    check("P02","Performance","style.css < 120 KB",css_status==200 and len(css_body)<120_000,f"{len(css_body)/1024:.0f} KB")
+    check("P01","Performance","Self-contained home HTML < 300 KB",len(body)<300_000,f"{len(body)/1024:.0f} KB")
+    check("P02","Performance","CSS (inline or style.css) < 150 KB",css_bytes<150_000,f"{css_source}: {css_bytes/1024:.0f} KB")
     check("P03","Performance","Median TTFB+download < 2.5s (3 runs)",med<2.5,f"median {med:.2f}s runs {[round(t,2) for t in times]}")
     check("P04","Performance","Compression/cache headers present",bool(H.get("cache-control") or H.get("content-encoding")),H.get("cache-control",""))
     check("P05","Performance","Font preconnect + display=swap","preconnect" in html and "display=swap" in html)
-    st,rh,rb,_=fetch(base+"/Nagaraju_Gandu_SDET_Resume.pdf")
+    resume_href=next((a.get("href","") for a,_ in doc.links if a.get("href","").endswith(".pdf")),"")
+    st,rh,rb,_=fetch(urljoin(base+"/",resume_href)) if resume_href else (0,{},b"",0)
     check("P06","Performance","Resume PDF loads, is PDF, < 1 MB",st==200 and rb[:4]==b"%PDF" and len(rb)<1_000_000,f"{st} {len(rb)/1024:.0f} KB")
 
     # Security
-    check("SEC01","Security","Content-Security-Policy header","content-security-policy" in H,"missing",warn=True)
+    check("SEC01","Security","Content-Security-Policy header","content-security-policy" in H,"present" if "content-security-policy" in H else "missing",warn=True)
     check("SEC02","Security","X-Content-Type-Options: nosniff",H.get("x-content-type-options")=="nosniff",H.get("x-content-type-options","missing"),warn=True)
-    check("SEC03","Security","Referrer-Policy header","referrer-policy" in H,"missing",warn=True)
-    check("SEC04","Security","Clickjacking protection (XFO / frame-ancestors)","x-frame-options" in H or "frame-ancestors" in H.get("content-security-policy",""),"missing",warn=True)
+    check("SEC03","Security","Referrer-Policy header","referrer-policy" in H,"present" if "referrer-policy" in H else "missing",warn=True)
+    check("SEC04","Security","Clickjacking protection (XFO / frame-ancestors)","x-frame-options" in H or "frame-ancestors" in H.get("content-security-policy",""),"present" if "x-frame-options" in H or "frame-ancestors" in H.get("content-security-policy","") else "missing",warn=True)
     mixed=re.findall(r'(?:src|href)="(http://[^"]+)"',html)
     check("SEC05","Security","No mixed-content http:// resources",not mixed,str(mixed[:3]))
     bad=[a["href"] for a,t in doc.links if a.get("target")=="_blank" and "noopener" not in a.get("rel","")]
@@ -184,7 +254,7 @@ def main():
     check("API01","Form/API","Name/contact/topic/question all required",{"name","contact","topic","question"}<=set(req),str(req))
     check("API02","Form/API","Fallback paths exist (Gmail + mailto + copy)","send-fb-gmail" in doc.ids and "send-fb-mailto" in doc.ids and "send-copy" in doc.ids)
     check("API03","Form/API","Toast/status region exists for success+failure","send-toast" in doc.ids and "send-status" in doc.ids)
-    check("API04","Form/API","Client JS handles fetch failure (no fake success)","catch" in html and "web3forms" in html.lower())
+    check("API04","Form/API","Client JS handles fetch failure (no fake success)","catch" in js and "web3forms" in html_js.lower())
 
     # Responsive / compatibility
     check("R01","Responsive","Viewport meta with width=device-width","width=device-width" in vp)
@@ -192,11 +262,15 @@ def main():
     check("R03","Responsive","Mobile breakpoint present (max-width <= 768px)",bool(re.search(r"max-width:\s*(3[0-9]{2}|[4-7][0-9]{2})px",css)))
     check("R04","Compatibility","HTML5 doctype + UTF-8 charset",html.lstrip().lower().startswith("<!doctype html") and "charset" in html[:500].lower())
     check("R05","Compatibility","No obsolete tags (font/center/marquee)",not re.search(r"<(font|center|marquee)[\s>]",html,re.I))
+    check("R06","Responsive","Every page view clips sideways overflow; subpage nav wraps",
+          ".page-view{overflow-x:clip" in css and ".subpage-links{display:flex;flex-wrap:wrap" in css,
+          "page-view overflow-x:clip + wrapping subpage nav")
 
     # Error handling
     st,_,_,_=fetch(base+"/this-page-does-not-exist-quality-lab")
     check("E01","Error handling","Unknown path returns 404",st==404,st)
-    st,_,_,_=fetch(base+"/assets/salesforce-logo.png")
+    logo_src=next((i.get("src","") for i in doc.imgs if "salesforce-logo" in i.get("src","")),"assets/salesforce-logo.png")
+    st,_,_,_=fetch(urljoin(base+"/",logo_src))
     check("E02","Error handling","Salesforce logo asset loads",st==200,st)
 
     # External link integrity (bot walls = WARN, not FAIL)
@@ -219,7 +293,7 @@ def main():
             "by_category":cats,"results":results}
     (ROOT/"reports").mkdir(exist_ok=True)
     (ROOT/"reports"/"results.json").write_text(json.dumps(report,indent=2))
-    lines=[f"# Portfolio Quality Lab — Results","","Target: {base}  ",f"Run (UTC): {report['run_at_utc']}  ",
+    lines=[f"# Portfolio Quality Lab — Results","",f"Target: {base}  ",f"Run (UTC): {report['run_at_utc']}  ",
            f"**{passed}/{total} passed ({report['summary']['pass_rate_pct']}%) · {warned} warnings · {failed} failures**","",
            "| Category | Pass | Warn | Fail | Total |","|---|---:|---:|---:|---:|"]
     for c,v in cats.items(): lines.append(f"| {c} | {v['pass']} | {v['warn']} | {v['fail']} | {v['total']} |")

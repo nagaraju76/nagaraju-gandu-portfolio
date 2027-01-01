@@ -4,901 +4,341 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Nagaraju Gandu — Quality Engineer at Salesforce, ex-Amazon. Automation, API and GenAI testing, plus online mentoring for QA &amp; SDET career growth.">
-<meta name="theme-color" content="#f3f6f2">
+<meta name="description" content="Nagaraju Gandu — SDET at Salesforce, ex-Amazon. Automation, API, mobile app and GenAI testing, plus online mentoring for QA &amp; SDET career growth.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://nagaraju-gandu-portfolio.vercel.app/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Nagaraju Gandu — Quality Engineer, Salesforce · Ex-Amazon">
-<meta property="og:description" content="Automation, API and GenAI testing with proof up front — and online mentoring to help QA &amp; SDET professionals grow faster.">
-<link rel="icon" href="data:,">
-<title>Nagaraju Gandu — Quality Engineer, Salesforce · Ex-Amazon</title>
+<meta property="og:title" content="Nagaraju Gandu — SDET, Salesforce · Ex-Amazon">
+<meta property="og:description" content="Automation, API, mobile app and GenAI testing with results up front — and online mentoring to help QA &amp; SDET professionals grow faster.">
+<meta property="og:url" content="https://nagaraju-gandu-portfolio.vercel.app/">
+<meta property="og:image" content="https://nagaraju-gandu-portfolio.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nagaraju Gandu — SDET at Salesforce, ex-Amazon. 1,370+ scenarios automated, automation stability 33% to 88%.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nagaraju Gandu — SDET, Salesforce · Ex-Amazon">
+<meta name="twitter:description" content="Automation, API, mobile app and GenAI testing with results up front — and online mentoring to help QA &amp; SDET professionals grow faster.">
+<meta name="twitter:image" content="https://nagaraju-gandu-portfolio.vercel.app/assets/og-image.png">
+<meta name="twitter:image:alt" content="Nagaraju Gandu — SDET at Salesforce, ex-Amazon. 1,370+ scenarios automated, automation stability 33% to 88%.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<title>Nagaraju Gandu — SDET, Salesforce · Ex-Amazon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#f3f6f2; --paper2:#eaf0ea; --ink:#101713; --ink2:#2a352e;
-  --muted:#4d5c52; --faint:#718176;
-  --line:#c9d4ca; --line-dark:#101713;
-  --green:#076b43; --signal:#0aa15e; --signal-bright:#2ee6a8;
-  --amber:#b97a08; --stamp:#c63a26;
-  --dark:#0c1210; --dark-panel:#131c18; --dark-line:rgba(255,255,255,.14);
-  --dark-text:#eef5ef; --dark-muted:#a9bab0;
-  --max:1180px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Public Sans",system-ui,sans-serif;line-height:1.6;overflow-x:clip;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  background-image:linear-gradient(rgba(16,23,19,.035) 1px,transparent 1px);
-  background-size:100% 34px}
-::selection{background:var(--signal-bright);color:#04120c}
-a{color:inherit}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.mono{font-family:"IBM Plex Mono",monospace}
-h1,h2,h3{font-family:Archivo,"Public Sans",sans-serif;line-height:1.04;margin:0;letter-spacing:-.025em}
-em.serif{font-family:Newsreader,serif;font-style:italic;font-weight:600;letter-spacing:-.01em}
-section{padding:88px 0 8px;scroll-margin-top:84px}
-[id]{scroll-margin-top:84px}
-@media(max-width:760px){[id]{scroll-margin-top:104px}}
-
-/* ---------- section headers: numbered like a report, worded like a question ---------- */
-.sec-head{border-top:3px solid var(--line-dark);padding-top:20px;margin-bottom:38px;
-  display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:12px}
-.sec-head h2{font-size:clamp(32px,4.6vw,52px);font-weight:900;max-width:640px}
-.sec-head h2 em.serif{color:var(--green)}
-.sec-head>p{color:var(--muted);max-width:400px;margin:0;font-size:16px}
-
-/* ---------- top bar ---------- */
-.topbar{border-bottom:1px solid var(--line);background:rgba(243,246,242,.96);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  position:sticky;top:0;z-index:1000;padding-top:env(safe-area-inset-top,0px);
-  box-shadow:0 1px 0 rgba(16,23,19,.04),0 8px 24px rgba(16,23,19,.06)}
-.topbar-in{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;min-height:62px;flex-wrap:nowrap}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;padding:8px 0}
-.brand .mark{width:38px;height:38px;background:var(--ink);color:var(--signal-bright);display:grid;place-items:center;
-  font-family:Archivo,sans-serif;font-weight:900;font-size:15px;flex:none}
-.brand b{font-family:Archivo,sans-serif;font-size:15.5px;display:block;line-height:1.15;white-space:nowrap}
-.brand small{display:block;font-size:10.5px;color:var(--faint);font-weight:700;letter-spacing:.03em}
-.nav-links{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;justify-content:flex-end;flex:none}
-.nav-links a{text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:700;padding:9px 7px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-.nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--signal)}
-.nav-links a.nav-contact{color:var(--green);font-weight:800}
-.nav-book{background:var(--green);color:#fff!important;padding:11px 15px!important;margin-left:8px}
-.nav-book:hover{background:var(--ink);text-decoration:none!important}
-@media(max-width:1360px){.nav-links a{padding:9px 5px;font-size:13px}.brand small{font-size:10px}}
-@media(max-width:1220px){.nav-links a:not(.nav-book):not(.nav-contact){display:none}.brand small{display:none}}
-
-/* ---------- hero: the verdict ---------- */
-.hero{padding:58px 0 0;position:relative}
-.hero .giant-check{position:absolute;right:0;top:6px;font-family:Archivo,sans-serif;font-weight:900;
-  font-size:clamp(220px,32vw,420px);line-height:1;color:transparent;
-  -webkit-text-stroke:2px rgba(7,107,67,.16);pointer-events:none;user-select:none}
-.report-line{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-top:3px solid var(--line-dark);border-bottom:1px solid var(--line);padding:12px 6px 12px 0}
-.report-line .live{color:var(--green);white-space:nowrap}
-.report-line .live::before{content:"● ";color:var(--signal)}
-/* visitor counter: small framed box, top-right of the hero */
-.visits{flex:none;max-width:100%;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--signal);padding:9px 16px 9px 14px;margin:2px 5px 7px auto;text-transform:none;letter-spacing:0}
-.visits .pulse{width:10px;height:10px;border-radius:50%;background:var(--signal-bright);flex:none;
-  box-shadow:0 0 0 0 rgba(46,230,168,.55);animation:visit-pulse 1.8s ease-out infinite}
-@keyframes visit-pulse{70%{box-shadow:0 0 0 9px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
-.visits .v-num{font-family:Archivo,sans-serif;font-weight:900;font-size:27px;line-height:1;color:var(--signal-bright);
-  font-variant-numeric:tabular-nums;min-width:1ch;text-align:right}
-.visits .v-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.13em;
-  text-transform:uppercase;line-height:1.45;color:#cfe0d4}
-.visits .v-label b{display:block;color:#fff;font-size:11.5px}
-/* hero name: one uniform line at every width — each word never wraps or splits */
-.hero-name{font-size:clamp(25px,8.4vw,108px);font-weight:900;text-transform:uppercase;white-space:nowrap;max-width:100%;line-height:1.02;padding:44px 0 6px;letter-spacing:-.028em}
-.hero-name .name-word{white-space:nowrap;display:inline-block}
-.hero-name .surname{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;padding:30px 0 54px;position:relative}
-.role-line{font-family:Archivo,sans-serif;font-size:clamp(19px,2.6vw,26px);font-weight:800;margin:6px 0 0;line-height:1.3}
-.role-line .at{color:var(--green)}
-.role-line .ex{border:2px solid var(--ink);padding:1px 10px;white-space:nowrap;display:inline-block;transform:rotate(-1.2deg)}
-.hero .lede{font-size:clamp(16.5px,2vw,19px);color:var(--ink2);max-width:580px;margin:20px 0 0}
-.hero .lede strong{background:linear-gradient(transparent 62%,rgba(46,230,168,.55) 62%);padding:0 2px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15.5px;
-  padding:15px 26px;min-height:54px;border:2px solid var(--ink);transition:background .15s,color .15s,transform .15s}
-.btn:active{transform:scale(.98)}
-.btn-solid{background:var(--ink);color:#fff}
-.btn-solid:hover{background:var(--green);border-color:var(--green)}
-.btn-line{background:transparent;color:var(--ink)}
-.btn-line:hover{background:var(--ink);color:#fff}
-.contact-line{margin-top:20px;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px}
-.contact-line a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font-weight:800;color:var(--ink);background:#fff;text-decoration:none;border:2px solid var(--ink);padding:10px 16px;overflow-wrap:anywhere;text-align:center}
-.contact-line a:first-child{background:var(--green);border-color:var(--green);color:#fff}
-.contact-line a:hover{background:var(--ink);color:#fff}
-.mentor-strip{margin-top:26px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0 12px;max-width:620px}
-.mentor-strip b{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:7px}
-.mentor-strip span{font-family:Archivo,sans-serif;font-weight:800;font-size:15.5px;line-height:1.55}
-
-/* evidence sheet */
-.evidence{background:#fff;border:2px solid var(--ink);padding:28px;position:relative;
-  box-shadow:10px 10px 0 rgba(16,23,19,.14);align-self:start}
-.evidence h2{font-size:15px;font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-.evidence .sub{color:var(--faint);font-size:13.5px;margin:5px 0 20px;padding-right:132px}
-.evidence h2{padding-right:132px}
-.stamp{position:absolute;top:20px;right:20px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
-  letter-spacing:.14em;color:var(--stamp);border:2.5px solid var(--stamp);outline:1.5px solid var(--stamp);outline-offset:3px;
-  padding:6px 11px;transform:rotate(5deg);text-transform:uppercase;white-space:nowrap;background:rgba(255,255,255,.85)}
-.ev-row{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-top:1px dashed var(--line)}
-.ev-row .tick{color:var(--signal);font-weight:900;flex:none}
-.ev-row .what{font-size:15px}
-.ev-row .what b{font-family:Archivo,sans-serif}
-.ev-row .what span{display:block;color:var(--muted);font-size:13.5px}
-.ev-row .dots{flex:1;border-bottom:2px dotted var(--line);min-width:14px;transform:translateY(-4px)}
-.ev-row .num{font-family:Archivo,sans-serif;font-weight:900;font-size:21px;white-space:nowrap}
-.ev-row .num small{font-size:12px;color:var(--muted);font-weight:700}
-.ev-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
-  font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
-.ev-foot b{color:var(--ink)}
-
-/* ---------- start here: pick who you are ---------- */
-.start{padding-top:64px}
-.paths{border-top:2px solid var(--ink)}
-.path{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;
-  padding:26px 14px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s,color .15s}
-.path:hover{background:var(--ink);color:#fff}
-.path:hover .path-sub{color:#b9c8bd}
-.path:hover .path-go{background:var(--signal-bright);color:#04120c;border-color:var(--signal-bright)}
-.path .n{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;color:var(--green)}
-.path:hover .n{color:var(--signal-bright)}
-.path b{font-family:Archivo,sans-serif;font-size:clamp(19px,2.6vw,25px);font-weight:800;display:block;line-height:1.25}
-.path-sub{color:var(--muted);font-size:15px;display:block;margin-top:4px;max-width:640px}
-.path-go{border:2px solid var(--ink);font-weight:800;font-size:14.5px;padding:11px 18px;white-space:nowrap;min-height:48px;display:inline-flex;align-items:center}
-
-
-/* ---------- how I work ---------- */
-.roles-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;border:2px solid var(--ink);background:#fff}
-.role-stage{padding:38px;position:relative;overflow:hidden;display:flex;flex-direction:column;
-  background:linear-gradient(165deg,var(--paper2),#fff 60%)}
-.role-stage::after{content:"✓";position:absolute;right:-24px;bottom:-84px;font-size:300px;font-weight:900;
-  font-family:Archivo,sans-serif;color:rgba(7,107,67,.08);line-height:1;pointer-events:none}
-.role-stage .idx{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:13px;font-weight:600;letter-spacing:.1em}
-.role-stage h3{font-size:clamp(34px,4.4vw,50px);font-weight:900;margin:16px 0 4px;text-transform:uppercase}
-.role-stage .plain{font-family:Newsreader,serif;font-style:italic;font-size:21px;color:var(--green);font-weight:600}
-.role-stage p{color:var(--ink2);font-size:16.5px;max-width:470px;margin:18px 0 0;position:relative;z-index:1}
-.chip{font-size:13.5px;font-weight:700;border:1.5px solid var(--ink);padding:7px 13px;background:#fff}
-.chip::before{content:"✓ ";color:var(--green);font-weight:900}
-.role-list{display:grid;border-left:2px solid var(--ink)}
-.role-btn{text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);color:var(--ink);
-  padding:20px 24px;display:flex;gap:18px;align-items:center;min-height:72px;transition:background .15s}
-.role-btn:last-child{border-bottom:0}
-.role-btn .n{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:13px;font-weight:600;flex:none}
-.role-btn b{font-family:Archivo,sans-serif;font-size:18px;display:block;line-height:1.3}
-.role-btn span.sub{color:var(--muted);font-size:14px;display:block}
-.role-btn .arrow{margin-left:auto;color:var(--faint);flex:none;font-size:19px;font-weight:800}
-.role-btn:hover{background:var(--paper2)}
-.role-btn.active{background:var(--ink);color:#fff}
-.role-btn.active span.sub{color:#b9c8bd}
-.role-btn.active .n,.role-btn.active .arrow{color:var(--signal-bright)}
-
-/* ---------- test lab (dark, full-bleed) ---------- */
-.lab-band{background:var(--dark);color:var(--dark-text);margin-top:96px;padding:88px 0 84px;
-  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 34px}
-.lab-band .sec-head{border-top-color:#fff}
-.lab-band .sec-head .no{color:var(--signal-bright)}
-.lab-band .sec-head h2 em.serif{color:var(--signal-bright)}
-.lab-band .sec-head>p{color:var(--dark-muted)}
-.lab-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:22px}
-.lab{background:var(--dark-panel);border:1px solid var(--dark-line);padding:28px}
-.lab-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.lab-head h3{font-size:21px;font-weight:800}
-.lab-head .file{font-family:"IBM Plex Mono",monospace;color:var(--dark-muted);font-size:13px;margin-top:4px}
-.demo-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.12em;color:#ffc24b;border:1.5px solid rgba(255,194,75,.6);padding:6px 11px;text-transform:uppercase;max-width:100%}
-.term{background:#05090c;border:1px solid rgba(255,255,255,.1);padding:20px;font-family:"IBM Plex Mono",monospace;
-  font-size:13.5px;line-height:1.9;min-height:252px;color:#c4d6cc;overflow-x:hidden;white-space:pre-wrap;word-break:break-word}
-.term .fail{color:#ff7a5c}
-.term .cmd{color:#fff;font-weight:600}
-.term .pass{color:var(--signal-bright)}
-.term .warn{color:#ffc24b}
-.term .dim{color:#7d9284}
-.term .info{color:#57c8ff}
-.lab-controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
-.run-btn{background:var(--signal-bright);color:#04120c;border:2px solid var(--signal-bright);
-  font-weight:800;padding:14px 26px;min-height:54px;font-size:15.5px}
-.run-btn:hover{background:#fff;border-color:#fff}
-.run-btn:disabled{opacity:.55;cursor:wait}
-.progress{height:7px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:20px}
-.progress i{display:block;height:100%;width:0;background:var(--signal-bright);transition:width .45s ease}
-.lab-note{color:#7d9284;font-size:13px;margin:14px 0 0}
-/* four-gate scenario picker */
-.gate-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;
-  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-muted)}
-.gate-score .dots{display:inline-flex;gap:7px}
-.gate-score .dot{width:13px;height:13px;border:2px solid rgba(255,255,255,.4);display:inline-block}
-.gate-score .dot.done{background:var(--signal-bright);border-color:var(--signal-bright)}
-.gate-score b{color:#fff}
-.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.scenario{text-align:left;background:transparent;border:1.5px solid var(--dark-line);color:var(--dark-text);
-  padding:15px 16px;min-height:76px;transition:border-color .15s,background .15s}
-.scenario:hover{border-color:rgba(255,255,255,.5)}
-.scenario .s-no{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.13em;color:#7d9284;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
-.scenario .s-done{color:var(--signal-bright);visibility:hidden}
-.scenario.done .s-done{visibility:visible}
-.scenario b{font-family:Archivo,sans-serif;font-size:16.5px;display:block;line-height:1.25;margin:6px 0 3px}
-.scenario span.sub{color:var(--dark-muted);font-size:13px;display:block;line-height:1.45}
-.scenario.active{background:#fff;color:var(--dark);border-color:#fff}
-.scenario.active span.sub{color:#43534a}
-.scenario.active .s-no{color:var(--green)}
-.scenario.active .s-done{color:var(--green)}
-.mission{border-left:3px solid var(--signal-bright);padding:2px 0 2px 16px;margin:0 0 18px;color:#dbe7de;font-size:15px}
-.mission b{color:#fff}
-/* evidence verdict */
-.verdict{margin-top:20px;border:1.5px dashed rgba(255,255,255,.3);padding:20px 22px;min-height:96px}
-.verdict .v-wait{color:#7d9284;font-size:14.5px;margin:0}
-.verdict-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-.verdict-stamp{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
-  border:2.5px solid var(--signal-bright);color:var(--signal-bright);padding:7px 14px;transform:rotate(-2deg);white-space:nowrap}
-.verdict-stamp.hold{border-color:#ff7a5c;color:#ff7a5c}
-.verdict-stamp.fix{border-color:#ffc24b;color:#ffc24b}
-.verdict-head b{font-family:Archivo,sans-serif;font-size:18px;line-height:1.3}
-.verdict ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--dark-muted);font-size:14.5px}
-.verdict li{padding-left:26px;position:relative}
-.verdict li::before{content:"✓";position:absolute;left:0;color:var(--signal-bright);font-weight:900}
-.verdict li b{color:#fff}
-.verdict .proves{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--dark-line);font-size:14.5px;color:#dbe7de}
-.verdict .proves b{color:var(--signal-bright)}
-.lab-complete{display:none;margin-top:18px;background:var(--signal-bright);color:#04120c;padding:18px 22px;
-  font-family:Archivo,sans-serif;font-weight:800;font-size:17px;line-height:1.4}
-.lab-complete.show{display:block}
-.lab-complete span{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:14.5px;margin-top:4px}
-.skill-panel h3{font-size:21px;font-weight:800}
-.skill-panel>p{color:var(--dark-muted);font-size:14.5px;margin:8px 0 20px}
-.skill-chips{display:flex;flex-wrap:wrap;gap:9px}
-.skill-chip{background:transparent;border:1.5px solid var(--dark-line);color:var(--dark-text);
-  padding:11px 17px;font-weight:700;font-size:14px;min-height:48px}
-.skill-chip:hover{border-color:rgba(255,255,255,.45)}
-.skill-chip.active{background:#fff;color:var(--dark);border-color:#fff}
-.skill-detail{margin-top:24px;border:1px dashed rgba(255,255,255,.28);padding:22px}
-.skill-detail .level{font-family:"IBM Plex Mono",monospace;color:var(--signal-bright);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.skill-detail h4{font-family:Archivo,sans-serif;font-size:20px;margin:9px 0 7px}
-.skill-detail p{color:var(--dark-muted);margin:0;font-size:15px}
-.skill-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;border:1px solid var(--dark-line)}
-.group{padding:26px;border-right:1px solid var(--dark-line)}
-.group:last-child{border-right:0}
-.group h4{font-family:Archivo,sans-serif;font-size:16.5px;margin:0 0 6px}
-.group .plain{color:#7d9284;font-size:13.5px;margin:0 0 16px}
-.group ul{margin:0;padding:0;list-style:none;color:var(--dark-muted);font-size:14.5px;display:grid;gap:8px}
-.group li::before{content:"✓ ";color:var(--signal-bright);font-weight:800}
-
-/* ---------- experience ---------- */
-.jobs{border-top:2px solid var(--ink)}
-.job{display:grid;grid-template-columns:210px minmax(0,1fr);gap:34px;padding:34px 6px;border-bottom:1px solid var(--line)}
-.job.current{background:#fff;border:2px solid var(--ink);padding:34px 30px;margin:0 0 4px;box-shadow:8px 8px 0 rgba(7,107,67,.18)}
-.job .when{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;line-height:1.7}
-.job .when .now{color:var(--green)}
-.job .where{color:var(--faint);font-size:13.5px;font-weight:700;margin-top:4px}
-.job .now-tag{display:inline-block;margin-top:12px;background:var(--green);color:#fff;font-size:11.5px;font-weight:800;
-  letter-spacing:.1em;padding:4px 10px;text-transform:uppercase}
-.job h3{font-size:clamp(26px,3.4vw,36px);font-weight:900;text-transform:uppercase}
-.job .role{font-family:Newsreader,serif;font-style:italic;font-size:19px;color:var(--green);font-weight:600;margin:4px 0 16px}
-.job ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--ink2);font-size:15.5px;max-width:760px}
-.job li{padding-left:28px;position:relative}
-.job li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
-.job li strong{color:var(--ink)}
-.job .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.edu{margin-top:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;
-  border:1.5px dashed var(--faint);padding:22px 26px;background:rgba(255,255,255,.5)}
-.edu b{font-family:Archivo,sans-serif;font-size:17px}
-.edu span{color:var(--muted);font-size:14.5px}
-
-/* ---------- built ---------- */
-.built{border-top:2px solid var(--ink)}
-.built-row{display:grid;grid-template-columns:64px minmax(0,1.05fr) minmax(0,1.2fr) auto;gap:26px;align-items:center;
-  padding:32px 10px;border-bottom:1px solid var(--line)}
-.built-row .n{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;color:var(--green)}
-.built-row .for{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--amber);margin-bottom:8px}
-.built-row h3{font-size:clamp(23px,3vw,31px);font-weight:900;line-height:1.12}
-.built-row p{color:var(--muted);font-size:15.5px;margin:0}
-.built-row p .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.open-link{border:2px solid var(--ink);font-weight:800;font-size:14.5px;padding:13px 20px;text-decoration:none;
-  white-space:nowrap;min-height:52px;display:inline-flex;align-items:center;background:#fff}
-.open-link:hover{background:var(--green);border-color:var(--green);color:#fff}
-
-/* ---------- mentoring ---------- */
-.mentor-hero{background:var(--ink);color:#fff;padding:38px;position:relative;overflow:hidden}
-.mentor-hero::after{content:"✓";position:absolute;right:-18px;bottom:-78px;font-size:270px;font-weight:900;
-  font-family:Archivo,sans-serif;color:rgba(46,230,168,.12);line-height:1;pointer-events:none}
-.mentor-hero h3{font-size:clamp(28px,3.6vw,40px);font-weight:900}
-.mentor-hero h3 em.serif{color:var(--signal-bright)}
-.mentor-hero p{color:#c3d2c7;font-size:16px;margin:16px 0 0;max-width:460px;position:relative;z-index:1}
-.mentor-hero .btn{margin-top:28px}
-.btn-bright{background:var(--signal-bright);border-color:var(--signal-bright);color:#04120c;position:relative;z-index:1}
-.btn-bright:hover{background:#fff;border-color:#fff}
-.how{position:relative;z-index:1}
-.how h4{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#93a89a;margin:0 0 14px}
-.how ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#dbe7de;font-size:15px}
-.how li b{color:var(--signal-bright);font-family:"IBM Plex Mono",monospace;font-weight:600;margin-right:10px}
-.mentor-band{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
-.mentor-band .how{margin:6px 0 0;padding:0;border-top:0}
-.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px;align-items:start}
-.catalog-group{border:2px solid var(--ink);background:#fff}
-.catalog-group>h3{font-size:19px;font-weight:900;padding:20px 22px 2px}
-.catalog-group>p{color:var(--muted);font-size:13.5px;margin:0;padding:0 22px 16px;border-bottom:2px solid var(--ink)}
-.catalog a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 22px;
-  border-bottom:1px solid var(--line);text-decoration:none;min-height:58px;transition:background .15s}
-.catalog a:last-child{border-bottom:0}
-.catalog a:hover{background:var(--paper2)}
-.catalog b{font-family:Archivo,sans-serif;font-size:15px;display:block;line-height:1.3}
-.catalog span.desc{color:var(--muted);font-size:13px;display:block;margin-top:2px}
-.catalog .go{color:var(--green);font-weight:900;flex:none}
-.mentor-scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative;z-index:1;max-width:560px}
-.mentor-scope span{border:1.5px solid rgba(255,255,255,.35);color:#eef5ef;font-weight:700;font-size:13.5px;padding:8px 13px;background:rgba(255,255,255,.04)}
-.mentor-scope span::before{content:"✓ ";color:var(--signal-bright);font-weight:900}
-.free-tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:#fff;
-  background:var(--green);padding:3px 8px;vertical-align:2px;margin-left:9px}
-
-/* ---------- ask ---------- */
-.ask-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:52px;align-items:start}
-.ask-copy,.chat{min-width:0;max-width:100%}
-.ask-copy p,.ask-copy .guard{overflow-wrap:break-word}
-.ask-copy h2{font-size:clamp(34px,4.8vw,54px);font-weight:900}
-.ask-copy h2 em.serif{color:var(--green)}
-.ask-copy .no{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:12px}
-.ask-copy p{color:var(--muted);font-size:16.5px;margin:18px 0 0;max-width:440px}
-.ask-copy .guard{margin-top:26px;border:1.5px dashed var(--amber);background:rgba(185,122,8,.07);
-  padding:20px 22px;font-size:14.5px;color:var(--ink2);max-width:460px}
-.ask-copy .guard a{color:var(--green);font-weight:800;word-break:break-all}
-.chat{background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 rgba(16,23,19,.14)}
-.chat-head{display:flex;align-items:center;gap:13px;padding:18px 22px;border-bottom:2px solid var(--ink)}
-.chat-head .avatar{width:46px;height:46px;background:var(--ink);color:var(--signal-bright);display:grid;place-items:center;
-  font-family:Archivo,sans-serif;font-weight:900;font-size:15px;flex:none}
-.chat-head b{font-family:Archivo,sans-serif;display:block;line-height:1.3;font-size:16px}
-.chat-head span{color:var(--faint);font-size:12.5px;font-weight:700}
-.chat-head .faq-tag{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;
-  color:var(--green);border:1.5px solid var(--green);padding:6px 11px;white-space:nowrap;text-transform:uppercase}
-.chat-body{padding:22px;min-height:318px;max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
-.msg{max-width:86%;padding:13px 17px;font-size:15px;line-height:1.55;white-space:pre-wrap}
-.msg.bot{background:#fff;border:1.5px solid var(--line);align-self:flex-start}
-.msg.me{background:var(--ink);color:#fff;font-weight:600;align-self:flex-end}
-.msg a{color:var(--green);font-weight:800;word-break:break-all}
-.msg.me a{color:var(--signal-bright)}
-.ask-chips{display:flex;flex-wrap:wrap;gap:9px;padding:16px 22px 4px;background:#fff}
-.ask-chip{background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);padding:11px 16px;font-weight:700;font-size:13.5px;min-height:48px}
-.ask-chip:hover{background:var(--ink);color:#fff}
-.chat-form{display:flex;gap:10px;padding:16px 16px 20px;background:#fff}
-.chat-form input{flex:1;min-width:0;border:1.5px solid var(--line);color:var(--ink);padding:14px 18px;font:inherit;font-size:15px;min-height:54px;background:#fff}
-.chat-form input::placeholder{color:var(--faint)}
-.chat-form button{background:var(--green);color:#fff;border:2px solid var(--green);font-weight:800;padding:14px 26px;min-height:54px;font-size:15px;flex:none}
-.chat-form button:hover{background:var(--ink);border-color:var(--ink)}
-
-/* ---------- send to raju ---------- */
-.send-card{margin-top:30px;background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 rgba(7,107,67,.18);padding:30px}
-.send-card h3{font-size:clamp(24px,3.2vw,34px);font-weight:900}
-.send-card h3 em.serif{color:var(--green)}
-.send-card>p{color:var(--muted);font-size:15.5px;margin:12px 0 24px;max-width:720px}
-.send-card>p b{color:var(--ink)}
-.send-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.send-grid label{display:grid;gap:8px;font-weight:800;font-size:14px}
-.send-grid label.full{grid-column:1/-1}
-.send-grid input,.send-grid select,.send-grid textarea{border:1.5px solid var(--line);color:var(--ink);background:#fff;
-  padding:14px 16px;font:inherit;font-size:15px;min-height:54px;width:100%;border-radius:0}
-.send-grid textarea{min-height:118px;resize:vertical;line-height:1.55}
-.send-grid input::placeholder,.send-grid textarea::placeholder{color:var(--faint)}
-.send-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
-.send-row button{background:var(--green);color:#fff;border:2px solid var(--green);font-weight:800;padding:15px 30px;min-height:56px;font-size:15.5px}
-.send-row button:hover{background:var(--ink);border-color:var(--ink)}
-.send-note{color:var(--muted);font-size:13.5px;margin:0;max-width:560px}
-.send-status{color:var(--green);font-weight:800;font-size:14.5px;margin:16px 0 0;display:none}
-@media(max-width:640px){.send-grid{grid-template-columns:1fr}.send-card{padding:24px 20px}}
-
-/* ---------- footer ---------- */
-footer{margin-top:104px;background:var(--ink);color:#fff;
-  padding:72px 0 calc(46px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-footer h2{font-size:clamp(32px,5vw,56px);font-weight:900;max-width:760px}
-footer h2 em.serif{color:var(--signal-bright)}
-footer .sign{color:#b9c8bd;margin-top:22px;font-size:16px}
-footer .sign b{color:#fff}
-footer .sign a{color:var(--signal-bright);font-weight:800;word-break:break-all;text-decoration:none;border-bottom:2px solid rgba(46,230,168,.4)}
-.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
-.btn-ghost-light{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
-.btn-ghost-light:hover{background:#fff;color:var(--ink);border-color:#fff}
-.foot-links{display:grid;gap:2px}
-.foot-links a{text-decoration:none;color:#b9c8bd;font-weight:700;font-size:15px;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;gap:9px}
-.foot-links a:hover{color:var(--signal-bright)}
-.copyright{margin-top:52px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);color:#7d9284;font-size:13px;
-  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-.hero-grid>*,.roles-grid>*,.lab-grid>*,.catalog>*,.built-row>*,.job>*,.ask-grid>*,.mentor-band>*,.path>*,.catalog-group,.send-grid>*{min-width:0}
-h1,h2,h3,p,li,b,span,a{overflow-wrap:break-word}
-.btn{white-space:normal;text-align:center;justify-content:center}
-@media(max-width:980px){
-  .hero-grid,.roles-grid,.lab-grid,.ask-grid{grid-template-columns:minmax(0,1fr)}
-  .role-list{border-left:0;border-top:2px solid var(--ink)}
-  .catalog{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .mentor-band{grid-template-columns:1fr;gap:30px}
-  .built-row{grid-template-columns:44px minmax(0,1fr);gap:16px}
-  .built-row p,.built-row .open-link{grid-column:2}
-  .built-row .open-link{justify-self:start}
-  .skill-groups{grid-template-columns:1fr}
-  .group{border-right:0;border-bottom:1px solid var(--dark-line)}
-  .group:last-child{border-bottom:0}
-  .job{grid-template-columns:1fr;gap:14px}
-  section{padding-top:64px}
-  .hero .giant-check{display:none}
-}
-@media(max-width:600px){
-  .wrap{padding:0 16px}
-  .topbar-in{padding:0 16px}
-  .hero{padding-top:34px}
-  .hero-name{padding:30px 0 2px}
-  .hero-name .surname{-webkit-text-stroke-width:1.8px}
-  .hero-grid{padding:22px 0 42px;gap:38px}
-  .report-line{font-size:10.5px;letter-spacing:.07em;gap:8px}
-  .visits{gap:8px;padding:7px 10px;margin-right:6px;box-shadow:4px 4px 0 var(--signal)}
-  .visits .pulse{width:8px;height:8px}
-  .visits .v-num{font-size:19px}
-  .visits .v-label{font-size:8.5px;letter-spacing:.07em}
-  .visits .v-label b{font-size:9.5px}
-  .scenarios{grid-template-columns:1fr}
-  .scenario{min-height:0}
-  .evidence,.lab,.role-stage,.mentor-hero{padding:24px 20px}
-  .stamp{display:none}
-  .evidence .sub,.evidence h2{padding-right:0}
-  .path{grid-template-columns:40px minmax(0,1fr);gap:14px;padding:22px 8px}
-  .path-go{grid-column:2;justify-self:start}
-  .catalog{grid-template-columns:1fr}
-  .job.current{padding:26px 20px}
-  .term{font-size:12.5px;min-height:262px;padding:16px}
-  .msg{max-width:94%}
-  .chat-form button{padding:14px 18px}
-  .btn{padding:14px 20px}
-  .catalog a{padding:15px 18px}
-}
-
-/* ---------- small screens: same content, same order — stacked, readable, nothing hidden ---------- */
-.proof-chips,.role-short,.sticky-book,.show-more,.cat-toggle{display:none!important}
-@media(max-width:760px){
-  body{font-size:16.5px;line-height:1.65}
-  .wrap{padding:0 18px}
-  section{padding:58px 0 6px;scroll-margin-top:128px}
-  .sec-head{margin-bottom:28px;padding-top:16px;gap:14px}
-  .sec-head h2{font-size:34px;line-height:1.12}
-  .sec-head>p{font-size:16px}
-  /* top bar: name on row one; Email, LinkedIn and Book session always visible on row two */
-  .topbar-in{padding:6px 14px 8px;gap:5px 10px;min-height:0;flex-wrap:wrap}
-  .brand{flex:1 1 auto;padding:0;min-width:0}
-  .brand .mark{width:30px;height:30px;font-size:12.5px}
-  .brand b{font-size:15px}
-  .brand small{display:none}
-  .nav-links{order:2;width:100%;justify-content:flex-start;gap:6px;flex-wrap:nowrap}
-  .nav-links a{min-height:42px;padding:7px 9px;font-size:13.5px}
-  .nav-links a.nav-contact{border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
-  .nav-book{margin-left:auto;padding:10px 13px!important}
-  /* hero: visits, name, role, lede, mentor scope, Book, contacts, evidence — all of it */
-  .hero{padding-top:22px}
-  .report-line{font-size:11px;letter-spacing:.08em;gap:8px 12px;padding:12px 5px 12px 0}
-  .visits{gap:9px;padding:8px 12px;box-shadow:4px 4px 0 var(--signal);margin:2px 4px 6px auto}
-  .visits .pulse{width:8px;height:8px}
-  .visits .v-num{font-size:22px}
-  .visits .v-label{font-size:9.5px;letter-spacing:.08em}
-  .visits .v-label b{font-size:10.5px}
-  .hero-name{font-size:clamp(25px,8.35vw,46px);padding:30px 0 4px}
-  .hero-name .surname{-webkit-text-stroke-width:1.8px}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding:20px 0 42px}
-  .role-line{font-size:20px}
-  .hero .lede{font-size:17px}
-  .mentor-strip{max-width:none}
-  .mentor-strip span{font-size:15px}
-  .cta-row{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
-  .cta-row .btn{width:100%;min-height:58px;font-size:16.5px}
-  .contact-line{gap:10px}
-  .contact-line a{flex:1 1 40%;font-size:15px}
-  .contact-line a:first-child{flex:1 1 100%}
-  .evidence{padding:24px 18px;box-shadow:6px 6px 0 rgba(16,23,19,.14)}
-  .stamp{display:block;top:16px;right:14px;font-size:10.5px;padding:5px 8px}
-  .evidence h2{padding-right:112px;font-size:13px;line-height:1.5}
-  .ev-row{gap:8px}
-  .ev-row .dots{display:none}
-  .ev-row .what{flex:1}
-  .ev-row .num{font-size:20px}
-  /* start paths: full text, clear button */
-  .start{padding-top:42px}
-  .path{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:22px 4px}
-  .path b{font-size:19px}
-  .path-sub{display:block;font-size:15.5px}
-  .path-go{grid-column:2;justify-self:start;min-height:48px}
-  /* how I work */
-  .role-stage{padding:26px 20px}
-  .role-stage h3{font-size:36px}
-  .role-stage p{font-size:16.5px}
-  .role-btn{padding:16px 18px;min-height:64px}
-  .role-btn b{font-size:17px}
-  .role-btn span.sub{display:block;font-size:14.5px}
-  /* test lab */
-  .lab-band{margin-top:64px;padding:58px 0 62px}
-  .lab{padding:22px 18px}
-  .scenarios{grid-template-columns:1fr;gap:10px}
-  .scenario{padding:15px 16px;min-height:0}
-  .scenario b{font-size:16.5px}
-  .scenario span.sub{display:block;font-size:14px}
-  .mission{font-size:15.5px}
-  .term{font-size:12.5px;line-height:1.85;min-height:210px;padding:16px}
-  .run-btn{width:100%;min-height:56px;font-size:16px}
-  .verdict{padding:18px;min-height:0}
-  .skill-chip{padding:10px 13px;font-size:13.5px;min-height:46px}
-  .skill-groups{display:grid}
-  .group{padding:20px}
-  /* experience: every bullet, every tag */
-  .job{padding:28px 2px;gap:12px}
-  .job.current{padding:24px 16px}
-  .job h3{font-size:28px}
-  .job .role{font-size:18px;margin-bottom:12px}
-  .job ul{gap:12px;font-size:16.5px}
-  .job .tags{display:flex}
-  .edu{padding:20px}
-  /* built: all four */
-  .built-row{padding:24px 2px;gap:12px}
-  .built-row h3{font-size:24px}
-  .built-row p{font-size:16px}
-  /* mentoring: full scope, how-it-works, full catalog with descriptions */
-  .mentor-hero{padding:26px 20px}
-  .mentor-hero h3{font-size:30px}
-  .mentor-hero p{font-size:16px}
-  .mentor-scope span{display:inline-block}
-  .mentor-band .how{display:block}
-  .catalog{grid-template-columns:1fr;gap:16px;margin-top:18px}
-  .catalog-group>h3{font-size:18px;padding:18px 18px 2px;cursor:default}
-  .catalog-group>p{padding:0 18px 14px;font-size:14px}
-  .catalog a{padding:15px 18px;min-height:58px}
-  .catalog b{font-size:16px}
-  .catalog span.desc{display:block;font-size:14px}
-  /* ask */
-  .ask-copy p{font-size:16.5px}
-  .ask-copy .guard{display:block}
-  .chat-body{min-height:220px;max-height:380px;padding:18px}
-  .msg{font-size:16px;max-width:94%}
-  .ask-chips{gap:8px;padding:14px 16px 2px}
-  .ask-chip{font-size:13.5px;padding:10px 13px;min-height:46px}
-  .chat-form{padding:14px}
-  .chat-form input{font-size:16px}
-  .send-card{padding:24px 18px;margin-top:24px}
-  .send-card>p{font-size:16px}
-  .send-grid input,.send-grid select,.send-grid textarea{font-size:16px}
-  .send-row button{width:100%;min-height:58px}
-  /* footer */
-  footer{margin-top:76px;padding:58px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  footer h2{font-size:34px}
-  .foot-links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
-}
-@media(min-width:641px) and (max-width:760px){
-  .scenarios{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .catalog{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .contact-line a:first-child{flex:1 1 auto}
-}
-@media(max-width:380px){
-  .wrap{padding:0 16px}
-  .topbar-in{padding:6px 12px 8px}
-  .brand b{font-size:14.5px}
-  .nav-links{gap:5px}
-  .nav-links a{padding:7px 7px;font-size:12.5px}
-  .nav-book{padding:9px 10px!important}
-  .hero-name{font-size:8.2vw}
-  .sec-head h2{font-size:31px}
-  .path{grid-template-columns:30px minmax(0,1fr)}
-  .built-row{grid-template-columns:32px minmax(0,1fr)}
-  .ev-row .num{font-size:18px}
-  .evidence h2{padding-right:104px}
-  .visits .v-num{font-size:20px}
-}
-
-
-/* ---------- rendering robustness: no sideways shift, no blank sections, iOS Safari ---------- */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{max-width:100%}
-@supports not (overflow:clip){html,body{overflow-x:hidden}}
-main,.lab-band,footer{overflow-x:clip}
-@supports not (overflow:clip){main,.lab-band,footer{overflow-x:hidden}}
-img,svg,video,canvas,iframe,table{max-width:100%}
-pre,code{max-width:100%;overflow-wrap:anywhere}
-.wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-.topbar-in{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.sec-head,.sec-head>div,.catalog a>*,.evidence,.chat,.send-card,.job.current,.visits{min-width:0;max-width:100%}
-.visits{max-width:calc(100% - 10px)}
-.term{overflow-wrap:anywhere}
-.contact-line a{min-width:0}
-/* outlined type must never go invisible where text-stroke is unsupported */
-@supports not (-webkit-text-stroke:1px black){
-  .hero-name .surname{color:var(--ink)}
-  .hero .giant-check{display:none}
-}
-@media(max-width:760px){
-  /* solid sticky bar on phones: backdrop blur + sticky is a known iOS repaint/blank-area trigger */
-  .topbar{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
-  .wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-  .topbar-in{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
-  /* Email / LinkedIn / Book share the row and shrink — they can never push the page sideways */
-  .nav-links a.nav-contact,.nav-links a.nav-book{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:nowrap}
-  .nav-links a.nav-book{flex-grow:1.35;margin-left:0}
-  /* name always fits one line, even before the display font swaps in */
-  .hero-name{font-size:clamp(24px,7.9vw,44px)}
-  /* tighter section rhythm: no long blank gap before a heading while scrolling */
-  section{padding-top:42px}
-  .sec-head{margin-bottom:22px}
-  .start{padding-top:36px}
-  .lab-band{margin-top:48px;padding-top:46px;padding-bottom:50px}
-  footer{margin-top:56px}
-}
-@media(max-width:380px){
-  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .hero-name{font-size:7.8vw}
-  .nav-links a{font-size:12px}
-}
-
-/* ---------- compact sticky bar: slim one-row header, actions always in reach ---------- */
-.topbar-in{min-height:52px}
-.brand{gap:9px;padding:5px 0}
-.brand .mark{width:32px;height:32px;font-size:13px}
-.brand b{font-size:15px}
-.brand small{font-size:10px}
-.nav-links a{min-height:40px;padding:7px 7px}
-.nav-book{padding:8px 13px!important}
-section,[id]{scroll-margin-top:66px}
-@media(max-width:760px){
-  /* one slim row: NG mark + Email / LinkedIn / Book session — no second row eating the screen.
-     Full name stays in the hero; tap targets stay a readable 42px tall. */
-  .topbar-in{flex-wrap:nowrap;min-height:52px;gap:8px;padding-top:5px;padding-bottom:5px;
-    padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
-  .brand{flex:none;margin-right:0;padding:0}
-  .brand .mark{width:32px;height:32px;font-size:12.5px}
-  .brand>span:last-child{display:none}
-  .nav-links{order:0;width:auto;flex:1 1 auto;gap:6px}
-  .nav-links a{min-height:42px;padding:7px 8px;font-size:13.5px}
-  .nav-links a.nav-book{flex-grow:1.35;padding:8px 10px!important}
-  section,[id]{scroll-margin-top:64px}
-}
-@media(max-width:380px){
-  .brand .mark{width:30px;height:30px}
-  .nav-links{gap:5px}
-  .nav-links a{font-size:12.5px;padding:7px 6px}
-  .nav-links a.nav-book{padding:8px 7px!important}
-}
-@media(max-width:340px){
-  .nav-links a{font-size:11.5px}
-}
-
-
-/* ---------- polish pass: readability + first impression ---------- */
-:root{--faint:#57665c;--amber:#8f5c07}
-body,.lab-band{background-image:none}
-.hero .giant-check{display:none}
-.hero-name{padding-top:34px}
-.hero-name .surname{color:var(--green);-webkit-text-stroke:0}
-.role-line .role-years{white-space:nowrap}
-.role-line .role-mts{font-size:.72em;font-weight:700;color:var(--muted);white-space:nowrap}
-h1,h2,h3{text-wrap:balance}
-p,li{text-wrap:pretty}
-.sec-head h2{max-width:780px}
-section{padding-top:72px}
-.lab-band{margin-top:72px}
-footer{margin-top:80px}
-.lab-note,.group .plain{color:#a7bbae}
-.term .dim{color:#93a89a}
-.copyright{color:#93a89a}
-.lab-grid{align-items:start}
-.term{min-height:196px}
-.chat-body{min-height:196px}
-.role-stage{justify-content:center}
-.role-stage::after{display:none}
-.ask-copy .guard a,footer .sign a{word-break:normal;overflow-wrap:anywhere}
-.visits{visibility:hidden;opacity:0;transition:opacity .35s ease}
-.visits.show{visibility:visible;opacity:1}
-@media(hover:none){.path:hover{background:transparent;color:inherit}.path:hover .path-sub{color:var(--muted)}.path:hover .n{color:var(--green)}.path:hover .path-go{background:transparent;color:inherit;border-color:var(--ink)}}
-/* keep useful nav on smaller laptops instead of dropping every section link */
-@media(max-width:1220px){
-  .nav-links a[href="#work"],.nav-links a[href="#built"]{display:none}
-  .nav-links a:not(.nav-book):not(.nav-contact){display:inline-flex}
-}
-@media(max-width:1080px){.nav-links a:not(.nav-book):not(.nav-contact){display:none}}
-@media(max-width:760px){
-  .hero{padding-top:18px}
-  .hero-name{padding-top:20px}
-  section{padding-top:44px}
-  .lab-band{margin-top:52px}
-  footer{margin-top:60px}
-  /* location + visitor count share one compact row — name arrives sooner */
-  .report-line{flex-wrap:nowrap;gap:10px;padding:10px 5px 10px 0}
-  .report-line .live{font-size:10px;letter-spacing:.05em;white-space:nowrap}
-  .visits{gap:7px;padding:6px 10px;margin:0 4px 4px auto}
-  .visits .v-num{font-size:18px}
-  .visits .v-label{font-size:8.5px;letter-spacing:.06em}
-  .visits .v-label b{font-size:9.5px}
-  .term{min-height:188px}
-  .chat-body{min-height:180px}
-  .role-stage{justify-content:flex-start}
-  .role-line .role-mts{display:block;margin-top:3px;white-space:normal}
-}
-@media(max-width:380px){
-  .report-line{gap:8px}
-  .report-line .live{font-size:9px;letter-spacing:.03em}
-  .visits{gap:6px;padding:6px 8px}
-  .visits .v-num{font-size:16px}
-  .visits .v-label{font-size:7.5px}
-  .visits .v-label b{font-size:8.5px}
-}
-@media print{
-  .topbar{display:none}
-  body{background:#fff}
-  .lab-band,footer{background:#fff;color:var(--ink)}
-}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important;animation:none!important}
-}
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-extra.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050505"/><stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 48 48">
+      <rect width="48" height="48" fill="url(#logo-bg)"/>
+      <path d="M13 36V12L35 36V12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M18.5 24.5L25.5 32L41 9.5" fill="none" stroke="#050505" stroke-width="8.6" stroke-linejoin="round"/>
+      <path d="M18.5 24.5L25.5 32L41 9.5" fill="none" stroke="#22c55e" stroke-width="5.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="3.5" fill="#0a66c2"/>
+      <circle cx="7.1" cy="7" r="1.7" fill="#fff"/>
+      <rect x="5.6" y="9.9" width="3" height="8.1" fill="#fff"/>
+      <path d="M11 18v-8.1h2.9v1.2c.6-1 1.7-1.6 3-1.6 2.2 0 3.5 1.5 3.5 4.1V18h-3v-3.9c0-1.2-.5-1.9-1.5-1.9-1.1 0-1.9.8-1.9 1.9V18z" fill="#fff"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="2.5" fill="#ea4335"/>
+      <path d="M3.8 6.8L12 13.2L20.2 6.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-mail-line" viewBox="0 0 24 24">
+      <rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-amazon-smile" viewBox="0 0 64 12" preserveAspectRatio="none">
+      <path d="M3 2.5C20 10 44 10 57 3.8" fill="none" stroke="#ff9900" stroke-width="3" stroke-linecap="round"/>
+      <path d="M51.5 1.2L60.5 2.6L56.8 8.8z" fill="#ff9900"/>
+    </symbol>
+    <symbol id="icon-amazon-full" viewBox="0 0 132 42">
+      <text x="66" y="25" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-1.5" fill="#e67a00" style="text-transform:none">amazon</text>
+      <path d="M15 29.5C48 39.5 86 39.5 115 28.5" fill="none" stroke="#ff9900" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M107.5 23.8L118 27.2L110.8 35.2z" fill="#ff9900"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
 
 <div class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#home" aria-label="Nagaraju Gandu — back to top"><span class="mark">NG</span><span><b>Nagaraju Gandu</b><small>QUALITY ENGINEER · SALESFORCE · EX-AMAZON</small></span></a>
+    <a class="brand" href="#/" data-nav-page="main" aria-label="Nagaraju Gandu — main page"><span class="mark"><svg aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg></span><span><b>Nagaraju Gandu</b><small>SDET · <span class="sf">SALESFORCE</span> · EX-<span class="am">AMAZON</span></small></span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#start">Start here</a>
-      <a href="#work">How I work</a>
-      <a href="#lab">Test Lab</a>
-      <a href="#experience">Experience</a>
-      <a href="#built">Built</a>
-      <a href="#mentoring">Mentoring</a>
-      <a href="#ask">Ask Raju</a>
-      <a class="nav-contact" href="mailto:nagarajugandu76@gmail.com">✉ Email</a>
-      <a class="nav-contact" href="https://linkedin.com/in/hi-this-is-nagaraju-gandu" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="nav-book" href="https://topmate.io/nagaraju_gandu76" target="_blank" rel="noopener">Book session ↗</a>
+      <a href="#/" data-nav-page="main">Main</a>
+      <a href="#/experience" data-nav-page="experience">Experience</a>
+      <a href="#/projects" data-nav-page="projects">Projects</a>
+      <a href="#/test-lab" data-nav-page="test-lab">Test Lab</a>
+      <a href="#/mentoring" data-nav-page="mentoring">Mentoring</a>
+      <a href="#/quality" data-nav-page="quality">Quality Lab</a>
+      <a class="nav-contact" href="mailto:nagarajugandu76@gmail.com" aria-label="Email Nagaraju Gandu" title="Email"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg></a>
+      <a class="nav-contact" href="https://linkedin.com/in/hi-this-is-nagaraju-gandu" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-linkedin"></use></svg></a>
+      <a class="nav-book" href="https://topmate.io/nagaraju_gandu76" target="_blank" rel="noopener"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg>Book session</a>
     </nav>
   </div>
 </div>
 
-<main class="wrap">
+<main id="main-content" tabindex="-1">
+<div class="page-view is-active" data-page="main" id="page-main" tabindex="-1" aria-label="Main page">
+<div class="wrap">
   <!-- HERO -->
   <header class="hero" id="home">
-    <div class="giant-check" aria-hidden="true">✓</div>
     <div class="report-line">
+      <span class="hero-logo" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg></span>
       <span class="live">Bengaluru · <span id="ist-clock">--:--</span> IST</span>
-      <span class="visits" id="visits" title="Live count of visits to this portfolio">
+      <span class="visits" id="visits" title="Unique visits to this portfolio — each browser counted once">
         <span class="pulse" aria-hidden="true"></span>
         <span class="v-num" id="visits-count"></span>
-        <span class="v-label"><b>People visited</b>this portfolio</span>
+        <span class="v-label">unique visits</span>
       </span>
     </div>
     <h1 class="hero-name" aria-label="Nagaraju Gandu"><span class="name-word">Nagaraju</span> <span class="name-word surname">Gandu</span></h1>
     <div class="hero-grid">
       <div>
 
-        <p class="role-line">Quality Engineer at <span class="at">Salesforce</span> <span class="role-mts">(Software Engineering MTS)</span><br><span class="ex">Ex-Amazon</span> <span class="role-years">· 4+ years in QA/SDET</span></p>
-        <p class="lede">I test web apps, APIs and <strong>AI features that sound confident and are still wrong</strong> — then automate those checks for every release.</p>
-        <div class="mentor-strip">
-          <b>Also a mentor</b>
-          <span>I help QA &amp; SDET professionals grow faster — mocks, coding, frameworks, GenAI QA and profile audits, online.</span>
-        </div>
+        <p class="role-line">SDET at <span class="at"><img src="assets/salesforce-logo.png" alt="Salesforce" title="Salesforce" width="960" height="672"></span> <span class="role-mts">(Software Engineering MTS)</span><br><span class="ex" role="img" aria-label="Ex-Amazon" title="Ex-Amazon">Ex-<svg class="amzn-full" aria-hidden="true" focusable="false"><use href="#icon-amazon-full"></use></svg></span> <span class="role-years">· 4+ years in QA/SDET</span></p>
+        <p class="lede">I test APIs, web apps, mobile apps, and <strong>AI features that sound confident and are still wrong</strong> — then automate those checks for every release.</p>
         <div class="cta-row">
-          <a class="btn btn-solid" href="https://topmate.io/nagaraju_gandu76" target="_blank" rel="noopener">Book mentoring on Topmate ↗</a>
-          <a class="btn btn-line" href="#experience">See experience ↓</a>
+          <a class="btn btn-solid" href="assets/Nagaraju_Gandu_SDET_Resume.pdf" download>Download resume ↓</a>
         </div>
-        <p class="contact-line">
-          <a href="mailto:nagarajugandu76@gmail.com">✉ nagarajugandu76@gmail.com</a>
-          <a href="https://linkedin.com/in/hi-this-is-nagaraju-gandu" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/nagaraju76" target="_blank" rel="noopener">GitHub ↗</a>
-        </p>
       </div>
 
-      <aside class="evidence" aria-label="Proof summary">
-        <span class="stamp">✓ Verified</span>
+      <aside class="evidence" aria-label="Results summary">
+        <span class="stamp">Metrics summary</span>
         <h2>Evidence, up front</h2>
+        <p class="sub">Self-reported impact, from resume &amp; Topmate records.</p>
         <div class="ev-row"><span class="tick">✓</span><span class="what"><b>Scenarios automated</b><span>Across 10+ Amazon services</span></span><span class="dots"></span><span class="num">1,370+</span></div>
-        <div class="ev-row"><span class="tick">✓</span><span class="what"><b>Automation stability</b><span>Increased 33% → 88% — green meant trustworthy</span></span><span class="dots"></span><span class="num">88<small>%</small></span></div>
-        <div class="ev-row"><span class="tick">✓</span><span class="what"><b>Critical bugs caught</b><span>Before release, in one migration</span></span><span class="dots"></span><span class="num">10</span></div>
+        <div class="ev-row"><span class="tick">✓</span><span class="what"><b>Automation stability</b><span>Share of automated runs finishing green: 33% → 88%</span></span><span class="dots"></span><span class="num">88<small>%</small></span></div>
+        <div class="ev-row"><span class="tick">✓</span><span class="what"><b>Real issues caught</b><span>By the now-stable suite, before customer impact</span></span><span class="dots"></span><span class="num">15+</span></div>
+        <div class="ev-row"><span class="tick">✓</span><span class="what"><b>Test coverage</b><span>Real customer cases turned into test data: 80% → 90%</span></span><span class="dots"></span><span class="num">90<small>%</small></span></div>
         <div class="ev-row"><span class="tick">✓</span><span class="what"><b>Topmate rating</b><span>23+ sessions booked</span></span><span class="dots"></span><span class="num">★ 5.0</span></div>
-        <div class="ev-foot"><span>Verdict: <b>ready to ship ✓</b></span><span>150+ manual hours saved</span></div>
+        <div class="ev-foot"><span><b>15 hrs</b> saved per regression cycle</span><span><b>~5 hrs/week</b> saved on bug-triage reports</span></div>
       </aside>
     </div>
   </header>
-
   <!-- START HERE -->
   <section class="start" id="start">
     <div class="sec-head">
-      <div><div class="no">§ 01 — Start here</div><h2>Who are you? <em class="serif">Pick your path.</em></h2></div>
+      <div><div class="no">01 — Start here</div><h2>Who are you? <em class="serif">Pick your path.</em></h2></div>
     </div>
     <div class="paths">
-      <a class="path" href="#experience">
+      <a class="path" href="#/experience">
         <span class="n">01</span>
         <span><b>“I'm evaluating Raju for a role.”</b><span class="path-sub">Jobs, ownership and outcomes.</span></span>
-        <span class="path-go">See experience ↓</span>
+        <span class="path-go">Open Experience →</span>
       </a>
-      <a class="path" href="#mentoring">
+      <a class="path" href="#/mentoring">
         <span class="n">02</span>
-        <span><b>“I'm a QA engineer. I want an SDET / product-company job.”</b><span class="path-sub">QA → SDET roadmap, Amazon QAE mocks, coding, framework/API, GenAI QA, resume / LinkedIn / Naukri audit.</span></span>
-        <span class="path-go">See mentoring ↓</span>
+        <span><b>“I'm a QA engineer. I want an SDET / product-company job.”</b><span class="path-sub">Roadmap, mocks and honest feedback — start with a discovery call.</span></span>
+        <span class="path-go">Open Mentoring →</span>
       </a>
-      <a class="path" href="#lab">
+      <a class="path" href="#/test-lab">
         <span class="n">03</span>
-        <span><b>“My team ships AI features. Can we trust them?”</b><span class="path-sub">Four gates in the Test Lab: API contract, flaky RCA, AI eval, release call.</span></span>
-        <span class="path-go">Try the Test Lab ↓</span>
+        <span><b>“My team ships AI features. Can we trust them?”</b><span class="path-sub">Try the release checks yourself in the Test Lab.</span></span>
+        <span class="path-go">Open Test Lab →</span>
       </a>
     </div>
 
   </section>
 
+  <!-- MAIN PAGE TEASERS: full detail lives on subpages -->
+  <section class="teaser" id="experience-teaser" aria-labelledby="experience-teaser-heading">
+    <div class="sec-head">
+      <div><div class="no">02 — Experience highlights</div><h2 id="experience-teaser-heading">Salesforce now. <em class="serif">Amazon proof behind it.</em></h2></div>
+      <p>Four companies, one thread: find costly failures early, automate the checks, and make release decisions from evidence.</p>
+    </div>
+    <div class="teaser-grid">
+      <div class="company-list" aria-label="Career highlights">
+        <div class="company-row"><span>Nov 2026 — Present</span><b>Salesforce</b><small>Software Engineering MTS — Quality</small></div>
+        <div class="company-row"><span>Sep 2025 — Nov 2026</span><b>Amazon</b><small>QAE (SDET) · podcast &amp; search · AI features</small></div>
+        <div class="company-row"><span>Feb — Aug 2025</span><b>Apna</b><small>SDET · 50+ REST endpoints automated</small></div>
+        <div class="company-row"><span>Sep 2022 — Jan 2025</span><b>Gigamon</b><small>QA Engineer · 450+ cases · network security</small></div>
+      </div>
+      <div class="teaser-panel">
+        <h3>The numbers that matter</h3>
+        <div class="teaser-metrics">
+          <span><b>1,370+</b><small>scenarios automated</small></span>
+          <span><b>33% → 88%</b><small>automation stability</small></span>
+          <span><b>80% → 90%</b><small>coverage from real cases</small></span>
+          <span><b>15 hrs</b><small>saved per regression cycle</small></span>
+        </div>
+        <div class="teaser-actions">
+          <a class="btn btn-solid" href="#/experience">Full Experience →</a>
+          <a class="btn btn-line" href="#/projects">Open-source Projects →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="teaser" id="test-lab-teaser" aria-labelledby="test-lab-teaser-heading">
+    <div class="lab-teaser">
+      <div>
+        <div class="no">03 — Test Lab</div>
+        <h2 id="test-lab-teaser-heading">Four checks before any app update <em class="serif">goes live.</em></h2>
+        <p>Pick a check, press run, and see the verdict: <b>✓ pass</b>, <b>⚠ fix</b> or <b>× hold</b> — with the evidence and the reason.</p>
+        <a class="btn btn-bright" href="#/test-lab">Try the full Test Lab →</a>
+      </div>
+      <ol class="check-list" aria-label="The four Test Lab checks">
+        <li><span>01</span><b>API check</b><small>App and server still understand each other</small></li>
+        <li><span>02</span><b>Flaky-test check</b><small>Random pass/fail, found and fixed</small></li>
+        <li><span>03</span><b>AI answer check</b><small>Confident answers verified against truth</small></li>
+        <li><span>04</span><b>Ship-or-hold decision</b><small>Release now, or wait — from evidence</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="teaser" id="built-mentoring-teaser" aria-labelledby="built-mentoring-heading">
+    <div class="sec-head">
+      <div><div class="no">04 — Built · Projects · Mentoring</div><h2 id="built-mentoring-heading">Products, proof <em class="serif">and people.</em></h2></div>
+      <p>Tools for job seekers and testers, open-source automation, and mentoring for QA engineers becoming SDETs.</p>
+    </div>
+    <div class="teaser-columns">
+      <article class="teaser-column">
+        <h3>Things I built</h3>
+        <ul><li><b>Job Hunt War Room</b><span>Career pages, matching, tracker, countdown</span></li><li><b>GenAI for QA Workbook</b><span>24 pages on LLM, RAG and agent testing</span></li><li><b>The Perfect Test Plan</b><span>Free templates with filled examples</span></li></ul>
+        <a class="teaser-link" href="#/built">Open Built →</a>
+      </article>
+      <article class="teaser-column">
+        <h3>Open-source projects</h3>
+        <ul><li><b>Playwright Python</b><span>UI automation with page objects and fixtures</span></li><li><b>API Contract Automation</b><span>Schema checks for breaking changes</span></li><li><b>CLI + Agentic Testing</b><span>Exit codes, output, AI with human gates</span></li></ul>
+        <a class="teaser-link" href="#/projects">Open Projects →</a>
+      </article>
+      <article class="teaser-column mentor-teaser">
+        <h3>Mentoring <span class="rating">★ 5.0 · 23+ sessions</span></h3>
+        <ul><li><b>Discovery Call</b><span>Don't know where to start? Start here</span></li><li><b>Amazon QAE Mock</b><span>Loop practice with honest feedback</span></li><li><b>QA → SDET Roadmap</b><span>Your gap, mapped to a timeline</span></li></ul>
+        <a class="teaser-link" href="#/mentoring">Open Mentoring →</a>
+      </article>
+    </div>
+  </section>
+  <!-- ASK RAJU -->
+  <section id="ask">
+    <div class="ask-grid">
+      <div class="ask-copy">
+        <div class="no">05 — Ask Raju</div>
+        <h2>Questions? <em class="serif">Instant answers.</em></h2>
+        <div class="guard">Instant answers come from his public profile. For Raju himself, use the form below — straight to <a href="mailto:nagarajugandu76@gmail.com">nagarajugandu76@gmail.com</a></div>
+      </div>
+      <div class="chat">
+        <div class="chat-head">
+          <span class="avatar"><svg aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg></span>
+          <span><b>Ask Raju</b><span>From his public profile</span></span>
+          <span class="faq-tag">● FAQ</span>
+        </div>
+        <div class="chat-body" id="chat-body" aria-live="polite"><div class="msg bot">Hi — ask about QA → SDET, Amazon QAE prep, GenAI QA, his career or projects. Tap a topic for a detailed answer, or send your question to Raju himself with the form below.</div></div>
+        <div class="ask-chips" id="ask-chips"><button type="button" class="ask-chip">QA → SDET roadmap</button><button type="button" class="ask-chip">Amazon QAE prep</button><button type="button" class="ask-chip">GenAI QA</button><button type="button" class="ask-chip">Resume / LinkedIn / Naukri audit</button><button type="button" class="ask-chip">Career story</button><button type="button" class="ask-chip">Technical strengths</button><button type="button" class="ask-chip">Current projects</button><button type="button" class="ask-chip">Mentoring &amp; Topmate</button><button type="button" class="ask-chip">Get in touch</button></div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" type="text" placeholder="Ask about Raju's work…" autocomplete="off" aria-label="Ask about Raju's work">
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+    </div>
+
+    <form class="send-card" id="send-form" action="https://api.web3forms.com/submit" method="post">
+      <h3>Still want Raju himself? <em class="serif">Send it to his inbox.</em></h3>
+      <p>Write it here and press send — it goes to <b>Raju's inbox</b> at nagarajugandu76@gmail.com. If direct send is ever unavailable, you'll get a pre-filled Gmail / mail-app option instead — your message stays right here, nothing to retype.</p>
+      <input type="hidden" name="access_key" value="4ad04774-1e3c-4042-aed1-438312ea63ea">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send-grid">
+        <label>Your name
+          <input name="name" type="text" required autocomplete="name" placeholder="e.g. Priya Sharma">
+        </label>
+        <label>Your email or phone
+          <input name="contact" type="text" required autocomplete="email" placeholder="Email, or phone / WhatsApp number">
+        </label>
+        <label class="full">Topic
+          <select name="topic" required>
+            <option>QA → SDET roadmap</option>
+            <option>Amazon QAE mock interview</option>
+            <option>Coding / DSA</option>
+            <option>Framework / API</option>
+            <option>GenAI QA</option>
+            <option>Resume / LinkedIn / Naukri audit</option>
+            <option>Hiring / a role for Raju</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label class="full">Your question
+          <textarea name="question" required placeholder="Ask it properly — where you are now, what you want, and your timeline help Raju answer well."></textarea>
+        </label>
+      </div>
+      <div class="send-row">
+        <button type="submit"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-mail-line"></use></svg>Send to Raju →</button>
+        <p class="send-note">Nothing is stored on this page — Raju replies to the email or phone you share.</p>
+      </div>
+      <p class="send-status" id="send-status" aria-live="polite"></p>
+      <div class="send-fallback" id="send-fallback" hidden>
+        <p><b id="send-fallback-title">Direct send didn't go through.</b> <span id="send-fallback-text">Your message is still here — send it from your own inbox instead, already pre-filled:</span></p>
+        <div class="send-fb-row">
+          <a class="send-fb-btn primary" id="send-fb-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nagarajugandu76@gmail.com" target="_blank" rel="noopener">Open in Gmail — pre-filled ↗</a>
+          <a class="send-fb-btn" id="send-fb-mailto" href="mailto:nagarajugandu76@gmail.com">Open in your mail app — pre-filled</a>
+          <button type="button" class="send-fb-btn" id="send-copy">Copy message</button>
+        </div>
+      </div>
+      <p class="send-alt">Prefer your own inbox? <a id="send-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nagarajugandu76@gmail.com" target="_blank" rel="noopener">Open pre-filled in Gmail</a> · <a id="send-mailto" href="mailto:nagarajugandu76@gmail.com">open in your mail app</a> — both use what you've typed above.</p>
+    </form>
+    <div class="toast" id="send-toast" role="status" aria-live="polite"></div>
+  </section>
+  <section class="teaser quality-teaser-section" id="quality-teaser" aria-labelledby="quality-teaser-heading">
+    <div class="quality-teaser">
+      <div>
+        <div class="no">06 — Quality Lab · the special bit at the end</div>
+        <h2 id="quality-teaser-heading">This portfolio, <em class="serif">tested like a product.</em> <span class="passed-stamp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>PASSED</span></h2>
+        <p><b>115 checks, 11 test types.</b> Tests auto-run weekly and the latest results auto-update on the Quality Lab page. You can also run 40 of them here, live, in your browser.</p>
+        <div class="teaser-actions">
+          <a class="btn btn-bright" href="#/quality" data-run-quality>▶ Run 40 tests live</a>
+          <a class="btn btn-ghost-light" href="#/quality">Open Quality Lab →</a>
+        </div>
+      </div>
+      <div class="quality-teaser-score" aria-label="Latest weekly suite result: 109 of 115 passing, zero failures, six warnings">
+        <b>109/115</b><span>passing · 0 failures</span><small>6 Topmate bot-wall warnings · auto-run weekly</small>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+<div class="page-view" data-page="experience" id="page-experience" tabindex="-1" aria-label="Experience page" hidden>
+<div class="wrap subpage-nav-wrap subpage-nav-top"><nav class="subpage-nav" aria-label="Experience page navigation"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience" aria-current="page">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+<div class="wrap">
   <!-- HOW I WORK -->
   <section id="work">
     <div class="sec-head">
-      <div><div class="no">§ 02 — How I work</div><h2>Five hats. <em class="serif">One standard: proof.</em></h2></div>
+      <div><div class="no">Experience page · How I work</div><h2>Five hats. <em class="serif">One goal: ship with confidence.</em></h2></div>
     </div>
     <div class="roles-grid">
-      <div class="role-stage" id="role-stage" aria-live="polite"><span class="idx">HAT 01 / 05</span><h3>Risk Hunter</h3><div class="plain">I look for what could hurt users, first.</div><p>A green suite can still hide a broken product. I start from risk — what can break, who it hurts, what just changed — and aim testing there.</p></div>
-      <div class="role-list" id="role-list" role="group" aria-label="Ways Raju works"><button type="button" class="role-btn active" aria-pressed="true"><span class="n">01</span><span><b>Risk Hunter</b><span class="sub">I look for what could hurt users, first.</span></span><span class="arrow">→</span></button><button type="button" class="role-btn" aria-pressed="false"><span class="n">02</span><span><b>Automation Architect</b><span class="sub">I build test frameworks teams actually maintain.</span></span><span class="arrow">→</span></button><button type="button" class="role-btn" aria-pressed="false"><span class="n">03</span><span><b>AI Verifier</b><span class="sub">AI drafts. I check whether it's right.</span></span><span class="arrow">→</span></button><button type="button" class="role-btn" aria-pressed="false"><span class="n">04</span><span><b>Release Gatekeeper</b><span class="sub">I give a calm, evidence-backed ship / no-ship call.</span></span><span class="arrow">→</span></button><button type="button" class="role-btn" aria-pressed="false"><span class="n">05</span><span><b>Mentor</b><span class="sub">QA → SDET, and everything around it.</span></span><span class="arrow">→</span></button></div>
+      <div class="role-stage" id="role-stage" aria-live="polite"><span class="idx">HAT 01 / 05</span><h3>Risk Hunter</h3><div class="plain">I find the costly failures before users do.</div><p>Before testing everything equally, I ask: what failure would hurt users most? Example — a payment charged twice, or a refund that never arrives. I test those paths first, then the rest. All tests passing can still miss the one bug that costs people money.</p></div>
+      <div class="role-list" id="role-list" role="group" aria-label="Ways Raju works"><button type="button" class="role-btn active" aria-pressed="true"><span class="n">01</span><span><b>Risk Hunter</b><span class="sub">I find the costly failures before users do.</span></span><span class="arrow">→</span></button><button type="button" class="role-btn" aria-pressed="false"><span class="n">02</span><span><b>Automation Architect</b><span class="sub">I build test frameworks teams actually maintain.</span></span><span class="arrow">→</span></button><button type="button" class="role-btn" aria-pressed="false"><span class="n">03</span><span><b>AI Verifier</b><span class="sub">AI drafts. I check whether it's right.</span></span><span class="arrow">→</span></button><button type="button" class="role-btn" aria-pressed="false"><span class="n">04</span><span><b>Release Gatekeeper</b><span class="sub">I decide: release now, or wait — based on evidence.</span></span><span class="arrow">→</span></button><button type="button" class="role-btn" aria-pressed="false"><span class="n">05</span><span><b>Mentor</b><span class="sub">QA → SDET, and everything around it.</span></span><span class="arrow">→</span></button></div>
     </div>
-  </section>
-</main>
-
-<!-- TEST LAB -->
-<div class="lab-band" id="lab">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="no">§ 03 — Test Lab · try it yourself</div><h2>Four gates. <em class="serif">You press run.</em></h2></div>
-      <p>An original interactive lab built for this portfolio. Pick a gate, run it, read the evidence, get the verdict — the same ship / hold judgement I bring to a release room.</p>
-    </div>
-    <div class="lab-grid">
-      <div class="lab">
-        <div class="lab-head">
-          <div><h3>The Four-Gate Lab</h3><div class="file" id="lab-file">$ pytest tests/contracts -k orders</div></div>
-          <span class="demo-tag">Interactive demo · Simulation</span>
-        </div>
-        <p class="gate-score"><span class="dots" id="gate-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span><span><b id="gate-count">0 / 4</b> gates verified</span></p>
-        <div class="scenarios" id="scenarios" role="group" aria-label="Test Lab gates"><button type="button" class="scenario active" aria-pressed="true"><span class="s-no"><span>Gate 01</span><span class="s-done">✓ verified</span></span><b>API Contract</b><span class="sub">A service changed its response. Who breaks?</span></button><button type="button" class="scenario" aria-pressed="false"><span class="s-no"><span>Gate 02</span><span class="s-done">✓ verified</span></span><b>Flaky-Test RCA</b><span class="sub">Passes, fails, passes. Retry is not a fix.</span></button><button type="button" class="scenario" aria-pressed="false"><span class="s-no"><span>Gate 03</span><span class="s-done">✓ verified</span></span><b>AI Eval</b><span class="sub">Confident answer. Still wrong. Catch it.</span></button><button type="button" class="scenario" aria-pressed="false"><span class="s-no"><span>Gate 04</span><span class="s-done">✓ verified</span></span><b>Release Gate</b><span class="sub">Ship or hold? Evidence decides.</span></button></div>
-        <p class="mission" id="lab-mission"><b>Mission:</b> the orders service shipped a change. Check the contract before mobile and web break in production.</p>
-        <div class="term" id="term"><div class="dim">Gate 01 of 4 ready — API Contract.</div><div class="dim">Press “Run gate” and watch the evidence land line by line.</div><div class="dim">The verdict stamp appears below when the run finishes.</div></div>
-        <div class="progress" aria-hidden="true"><i id="lab-progress"></i></div>
-        <div class="lab-controls">
-          <button class="run-btn" id="run-btn" type="button">▶ Run gate</button>
-        </div>
-        <div class="verdict" id="verdict" aria-live="polite"><p class="v-wait">Evidence verdict appears here after the run — stamp, proof points, and what it means.</p></div>
-        <div class="lab-complete" id="lab-complete">✓ 4 / 4 gates verified. That's the standard.<span>API contracts, flaky root causes, AI evals, release calls — evidence first, verdict second. Want this judgement on your team or your career? <a href="#mentoring" style="color:#04120c">See mentoring ↓</a></span></div>
-        <p class="lab-note">Built for this page — realistic simulation with demo data, not a live suite and no employer systems. “Flaky” = passes and fails randomly; that is how teams stop trusting automation.</p>
-      </div>
-
-      <div class="lab skill-panel">
-        <h3>Skills, rated honestly</h3>
-        <p>Tap a skill. Core = daily driver, interview-deep. Familiar = can read and ramp — not claimed as core.</p>
-        <div class="skill-chips" id="skill-chips"><button type="button" class="skill-chip active">Playwright</button><button type="button" class="skill-chip">Python + Pytest</button><button type="button" class="skill-chip">LLM / AI Testing</button><button type="button" class="skill-chip">API &amp; Microservices</button><button type="button" class="skill-chip">Selenium</button><button type="button" class="skill-chip">CI/CD &amp; Quality Gates</button><button type="button" class="skill-chip">Robot Framework</button><button type="button" class="skill-chip">SQL · Linux · Logs</button><button type="button" class="skill-chip">Java · JS / TS · Cypress</button></div>
-        <div class="skill-detail" id="skill-detail" aria-live="polite"><div class="level">Core · daily driver</div><h4>Playwright</h4><p>Reusable components, fixtures, parallel runs, CI integration.</p></div>
-      </div>
-    </div>
-
-    <div class="skill-groups">
-      <div class="group"><h4>Core — daily drivers</h4><p class="plain">What I build with every week. Interview me deep on these.</p>
-        <ul><li>Python · Pytest</li><li>Playwright (UI automation)</li><li>REST APIs · schema &amp; contract validation</li><li>LLM / AI-agent testing &amp; evals</li><li>Microservices &amp; integration testing</li></ul></div>
-      <div class="group"><h4>Strong — proven in production</h4><p class="plain">Shipped real suites with these across roles.</p>
-        <ul><li>Selenium · Robot Framework</li><li>Page Object Model · fixtures · test-data setup</li><li>Postman · Requests</li><li>Jenkins · GitHub Actions · CI quality gates</li><li>SQL · Linux · log &amp; failure analysis</li></ul></div>
-      <div class="group"><h4>Familiar — honest depth</h4><p class="plain">Can read, use and ramp fast. Not claimed as core.</p>
-        <ul><li>Java · JavaScript · TypeScript</li><li>Cypress · TestNG · REST Assured</li><li>GitLab CI · JMeter · Grafana</li></ul></div>
-    </div>
-  </div>
-</div>
-
-<main class="wrap">
-  <!-- EXPERIENCE -->
+  </section>  <!-- EXPERIENCE -->
   <section id="experience">
     <div class="sec-head">
-      <div><div class="no">§ 04 — Experience</div><h2>Where I've worked, <em class="serif">and what changed because of it.</em></h2></div>
+      <div><div class="no">Experience page · Roles &amp; impact</div><h2>Experience <em class="serif">&amp; impact</em></h2></div>
     </div>
     <div class="jobs">
       <article class="job current">
         <div><div class="when">Nov 2026 — <span class="now">Present</span></div><div class="where">Bengaluru, India</div><span class="now-tag">Current role</span></div>
         <div>
-          <h3>Salesforce</h3>
+          <h3><span class="sr-only">Salesforce</span><img class="co-cloud" src="assets/salesforce-logo.png" alt="" aria-hidden="true" title="Salesforce" width="960" height="672"></h3>
           <div class="role">Software Engineering MTS — Quality (Member of Technical Staff)</div>
           <ul>
-            <li>Owns quality for enterprise applications across <strong>UI, API and integration</strong> layers — risk-based test strategy, regression scope, triage and the release-readiness call.</li>
-            <li>Builds reusable <strong>Python + Playwright</strong> automation: page objects, fixtures and API-based test-data setup, wired into CI quality gates.</li>
-            <li>Validates <strong>REST APIs</strong> end to end — contracts, schemas, status codes and business rules, not just the screen on top.</li>
-            <li>Uses <strong>AI-assisted test design and failure analysis</strong> to draft coverage and cluster failures — every AI output human-reviewed before it gates a release.</li>
-            <li>Catches requirement gaps early with developers and product, before they become defects.</li>
+            <li>Enterprise application quality across <strong>UI, API and integration</strong> layers — test planning, regression scope, defect triage.</li>
+            <li><strong>Python + Playwright</strong> checks with page objects, fixtures and API-based test data, run in CI.</li>
+            <li><strong>REST API</strong> validation end to end — contracts, schemas, status codes, business rules.</li>
+            <li><strong>AI-assisted</strong> test design and failure analysis, every output human-reviewed.</li>
           </ul>
           <div class="tags"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">API testing</span><span class="chip">AI-assisted QA</span><span class="chip">CI/CD gates</span></div>
         </div>
@@ -907,18 +347,28 @@ footer{margin-top:80px}
       <article class="job">
         <div><div class="when">Sep 2025 — Nov 2026</div><div class="where">Bengaluru, India</div></div>
         <div>
-          <h3>Amazon</h3>
+          <h3><span class="sr-only">Amazon</span><span aria-hidden="true" title="Amazon" style="display:inline-flex"><svg class="amzn-full" aria-hidden="true" focusable="false"><use href="#icon-amazon-full"></use></svg></span></h3>
           <div class="role">Quality Assurance Engineer (SDET)</div>
           <ul>
-            <li>Owned quality for <strong>podcast &amp; search</strong> — AI-powered features across many connected services.</li>
-            <li>Automated <strong>1,370+ scenarios across 10+ microservices</strong>; 150+ manual hours eliminated.</li>
-            <li>Stability <strong>33% → 88%</strong>, <strong>10 critical defects</strong> caught pre-release, zero customer-facing regressions in a major migration.</li>
-            <li>Validated LLM answers — intent, extracted details, fallbacks, search relevance — so confident-but-wrong answers were caught before users saw them.</li>
-            <li>Built an <strong>AI QA agent</strong> that drafts test cases from requirements and clusters failure logs by likely root cause. <strong>Human verification stayed in the loop:</strong> no generated case entered the suite and no diagnosis drove triage until an engineer reviewed the evidence.</li>
+            <li>Owned quality for <strong>podcast &amp; search</strong> — AI-powered features across 10+ connected services.</li>
+            <li>Built <strong>regression + integration automation</strong> across 10+ microservices (podcast &amp; search).</li>
+            <li>Fixed unreliable checks instead of retrying them into silence, so a green run meant something again — and real issues surfaced before customer impact.</li>
+            <li>Partnered with developers and product managers to turn <strong>actual customer cases into test data</strong>.</li>
+            <li>Built a <strong>bug-triage / metrics component</strong> that segregates failures into false positive, false negative, framework issue or product issue — reports became easy to analyse, saving <strong>~2.5 hours per report</strong>.</li>
+            <li>Validated LLM answers — intent, extracted details, fallbacks, relevance — catching confident-but-wrong answers pre-release.</li>
+            <li>Built an <strong>AI QA agent</strong> drafting test cases and clustering failures; <strong>human verification</strong> gated everything it produced.</li>
           </ul>
-          <div class="tags"><span class="chip">LLM testing</span><span class="chip">Microservices</span><span class="chip">AI QA agent</span><span class="chip">7 test plans</span></div>
+          <div class="tags"><span class="chip">LLM testing</span><span class="chip">Microservices</span><span class="chip">Bug triage</span><span class="chip">Customer-case test data</span><span class="chip">AI QA agent</span></div>
         </div>
       </article>
+    <article class="case-study" aria-label="Case study: automation stability at Amazon">
+      <div class="cs-head"><span class="mono">Case study · <span class="am-word">Amazon</span></span><h3>Making a flaky suite trustworthy again</h3></div>
+      <div class="cs-grid">
+        <div><h4>Problem</h4><p>Only a third of automated runs finished green, so real regressions could hide inside routine failures.</p></div>
+        <div><h4>What I did</h4><p>Rebuilt trust check by check — no silent retries, real customer cases as test data, and every failure sorted into false positive, false negative, framework issue or product issue.</p></div>
+        <div><h4>Result</h4><p>Green meant green again: real regressions surfaced early, and triage reports sorted themselves by failure type. (Numbers up top.)</p></div>
+      </div>
+    </article>
 
       <article class="job">
         <div><div class="when">Feb 2025 — Aug 2025</div><div class="where">Bengaluru, India</div></div>
@@ -950,13 +400,116 @@ footer{margin-top:80px}
     </div>
     <div class="edu">
       <span><b>Jawaharlal Nehru Technological University</b><br><span>B.Tech — Computer Science &amp; Engineering · Andhra Pradesh</span></span>
+      <span><b>2018–2022</b></span>
     </div>
   </section>
 
+</div>
+<div class="lab-band skills-band" id="skills"><div class="wrap">
+    <div class="skills-head"><h3>Skills, rated honestly</h3><p>Core = daily driver. Familiar = can ramp — not claimed as core.</p></div>
+    <div class="skill-groups">
+      <div class="group"><h4>Core — daily drivers</h4><p class="plain">What I build with every week.</p>
+        <ul><li>Python · Pytest</li><li>Playwright (UI automation)</li><li>REST APIs · schema &amp; contract validation</li><li>LLM / AI-agent testing &amp; evals</li><li>Microservices &amp; integration testing</li></ul></div>
+      <div class="group"><h4>Strong — proven in production</h4><p class="plain">Shipped real suites with these.</p>
+        <ul><li>Selenium · Robot Framework</li><li>Page Object Model · fixtures · test-data setup</li><li>Postman · Requests</li><li>Jenkins · GitHub Actions · CI quality gates</li><li>SQL · Linux · log &amp; failure analysis</li></ul></div>
+      <div class="group"><h4>Familiar — honest depth</h4><p class="plain">Can read, use, ramp fast.</p>
+        <ul><li>Java · JavaScript · TypeScript</li><li>Cypress · TestNG · REST Assured</li><li>GitLab CI · JMeter · Grafana</li></ul></div>
+    </div>
+
+</div></div>
+<div class="wrap subpage-nav-wrap subpage-nav-bottom"><nav class="subpage-nav" aria-label="Experience page navigation (bottom)"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience" aria-current="page">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+</div>
+<div class="page-view" data-page="projects" id="page-projects" tabindex="-1" aria-label="Projects page" hidden>
+<div class="wrap subpage-nav-wrap subpage-nav-top"><nav class="subpage-nav" aria-label="Projects page navigation"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects" aria-current="page">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+<div class="wrap">
+  <section id="projects" aria-labelledby="projects-heading">
+    <div class="sec-head">
+      <div><div class="no">Projects page · Open source</div><h2 id="projects-heading">Test projects, <em class="serif">open for inspection.</em></h2></div>
+      <p>Four focused repositories: UI automation, API contracts, CLI checks and AI-assisted testing with human verification.</p>
+    </div>
+  <section class="gh-early" aria-label="Open-source test projects" style="padding-top:8px">
+    <div class="gh-head">
+      <h3>Four open-source test projects — proof, up front</h3>
+      <a href="https://github.com/nagaraju76" target="_blank" rel="noopener" aria-label="All Nagaraju Gandu projects on GitHub" title="GitHub profile"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>All GitHub ↗</a>
+    </div>
+    <div class="gh-grid">
+      <a class="gh-card" href="https://github.com/nagaraju76/playwright-python-ui-automation" target="_blank" rel="noopener" aria-label="Playwright Python UI Automation on GitHub" title="Playwright Python UI Automation on GitHub">
+        <span><b>Playwright Python UI Automation</b><p>Page objects, fixtures &amp; parallel UI checks in Python.</p><span class="gh-stack">Python · Playwright · Pytest</span></span>
+        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
+      </a>
+      <a class="gh-card" href="https://github.com/nagaraju76/api-contract-automation-python" target="_blank" rel="noopener" aria-label="API Contract Automation on GitHub" title="API Contract Automation on GitHub">
+        <span><b>API Contract Automation</b><p>Schema &amp; contract checks that catch breaking API changes.</p><span class="gh-stack">Python · REST APIs · schema &amp; contract checks</span></span>
+        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
+      </a>
+      <a class="gh-card" href="https://github.com/nagaraju76/cli-automation-python" target="_blank" rel="noopener" aria-label="CLI Automation on GitHub" title="CLI Automation on GitHub">
+        <span><b>CLI Automation</b><p>Command-line tests for exit codes, output &amp; edge cases.</p><span class="gh-stack">Python · CLI · exit-code &amp; output checks</span></span>
+        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
+      </a>
+      <a class="gh-card" href="https://github.com/nagaraju76/agentic-testing-lab" target="_blank" rel="noopener" aria-label="Agentic Testing Lab on GitHub" title="Agentic Testing Lab on GitHub">
+        <span><b>Agentic Testing Lab</b><p>AI-assisted test generation with human verification gates.</p><span class="gh-stack">Python · AI agents · human verification</span></span>
+        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
+      </a>
+    </div>
+  </section>
+
+  </section>
+</div>
+<div class="wrap subpage-nav-wrap subpage-nav-bottom"><nav class="subpage-nav" aria-label="Projects page navigation (bottom)"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects" aria-current="page">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+</div>
+<div class="page-view" data-page="test-lab" id="page-test-lab" tabindex="-1" aria-label="Test Lab page" hidden>
+<div class="wrap subpage-nav-wrap subpage-nav-top"><nav class="subpage-nav" aria-label="Test Lab page navigation"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab" aria-current="page">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+<!-- TEST LAB -->
+<div class="lab-band" id="lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="no">Test Lab page · try it yourself</div><h2>Four checks before any app update <em class="serif">goes live.</em></h2></div>
+      <p>My job, in miniature: <b>pick a check, press run,</b> see if the update ships — or why it stops. Sample data.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab">
+        <div class="lab-head">
+          <div><h3>Try it: run the four checks</h3><div class="file" id="lab-file">Now showing: Check 1 — does the app still understand its server?</div></div>
+          <span class="demo-tag">Interactive demo · Sample data</span>
+        </div>
+        <p class="gate-score"><span class="gs-label">Your progress</span><span class="dots" id="gate-dots" aria-hidden="true"><span class="dot now">1</span><span class="dot">2</span><span class="dot">3</span><span class="dot">4</span></span><span><b id="gate-count">0 of 4</b> <span id="gate-suffix">checks done</span></span></p>
+        <ol class="lab-steps" id="lab-steps" aria-label="How the Test Lab works">
+          <li class="step is-now" data-step="1"><span class="step-n">1</span><span class="step-t"><b>Pick a check</b><small>Any card below</small></span></li>
+          <li class="step" data-step="2"><span class="step-n">2</span><span class="step-t"><b>Press “Run this check”</b><small>Line by line</small></span></li>
+          <li class="step" data-step="3"><span class="step-n">3</span><span class="step-t"><b>See the verdict</b><small>Pass, fix first, or hold</small></span></li>
+        </ol>
+        <div class="verdict-legend" aria-label="What the three verdicts mean">
+          <span class="vl vl-lead">Verdicts:</span>
+          <span class="vl vl-pass"><b>✓ PASS</b> safe to release</span>
+          <span class="vl vl-fix"><b>⚠ FIX</b> fix this first</span>
+          <span class="vl vl-hold"><b>× HOLD</b> do not release</span>
+        </div>
+        <div class="scenarios" id="scenarios" role="group" aria-label="Four release checks — pick one"><button type="button" class="scenario active" aria-pressed="true"><span class="s-top"><span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span><span class="s-no">Check 1 · App ↔ server (API)</span><span class="s-done" aria-hidden="true"></span></span><b>API check</b><span class="sub"><strong>Catches:</strong> the app and server stop understanding each other.</span><span class="s-eg"><span class="s-eg-tag">Example</span>Price arrives as the text “499” instead of the number 499 — checkout breaks.</span></button><button type="button" class="scenario" aria-pressed="false"><span class="s-top"><span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4M21 7H8a4 4 0 0 0-4 4v1M7 21l-4-4 4-4M3 17h13a4 4 0 0 0 4-4v-1"/></svg></span><span class="s-no">Check 2 · Unreliable tests</span><span class="s-done" aria-hidden="true"></span></span><b>Flaky-test check</b><span class="sub"><strong>Catches:</strong> a test passes and fails randomly — nobody trusts it.</span><span class="s-eg"><span class="s-eg-tag">Example</span>The checkout test failed 3 of 20 runs — with zero code changes.</span></button><button type="button" class="scenario" aria-pressed="false"><span class="s-top"><span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="s-no">Check 3 · AI answers</span><span class="s-done" aria-hidden="true"></span></span><b>AI answer check</b><span class="sub"><strong>Catches:</strong> confident AI answers that are simply wrong.</span><span class="s-eg"><span class="s-eg-tag">Example</span>The AI invents a 30-day refund window that doesn't exist.</span></button><button type="button" class="scenario" aria-pressed="false"><span class="s-top"><span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="18" rx="2"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="s-no">Check 4 · Release day</span><span class="s-done" aria-hidden="true"></span></span><b>Ship-or-hold decision</b><span class="sub"><strong>Catches:</strong> releasing too early — or delaying for no reason.</span><span class="s-eg"><span class="s-eg-tag">Example</span>1,370 checks pass and no serious bugs are open. Safe to release?</span></button></div>
+        <p class="mission" id="lab-mission"><b>Situation:</b> order data format changed. <b>Your job:</b> did anything break for shoppers?</p>
+        <p class="term-cap">What the check finds, line by line</p>
+        <div class="term" id="term"><div class="dim">Check 1 of 4 ready — the API check.</div><div class="dim">Press “Run this check” for your verdict.</div></div>
+        <div class="progress" aria-hidden="true"><i id="lab-progress"></i></div>
+        <div class="lab-controls">
+          <button class="run-btn" id="run-btn" type="button">▶ Run this check</button>
+          <button class="next-btn" id="next-btn" type="button" hidden>Try check 2 →</button>
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite"><p class="v-wait">⬆ Verdict appears here — <b>✓ pass</b>, <b>⚠ fix</b> or <b>× hold</b>, and why.</p></div>
+        <div class="lab-complete" id="lab-complete" hidden aria-hidden="true">✓ All 4 checks done — that's the job in miniature.<span>Evidence first, decision second.</span></div>
+        <p class="lab-note">Sample data — same thinking as my real work. “Flaky” = randomly passes and fails.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="wrap subpage-nav-wrap subpage-nav-bottom"><nav class="subpage-nav" aria-label="Test Lab page navigation (bottom)"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab" aria-current="page">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+</div>
+<div class="page-view" data-page="built" id="page-built" tabindex="-1" aria-label="Built page" hidden>
+<div class="wrap subpage-nav-wrap subpage-nav-top"><nav class="subpage-nav" aria-label="Built page navigation"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built" aria-current="page">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+<div class="wrap">
   <!-- BUILT -->
   <section id="built">
     <div class="sec-head">
-      <div><div class="no">§ 05 — Things I built</div><h2>Products, <em class="serif">not just test cases.</em></h2></div>
+      <div><div class="no">Built page · Things I built</div><h2>Products, <em class="serif">not just test cases.</em></h2></div>
     </div>
     <div class="built">
       <article class="built-row">
@@ -973,33 +526,31 @@ footer{margin-top:80px}
       </article>
       <article class="built-row">
         <span class="n">03</span>
-        <div><div class="for">At Amazon · internal tooling</div><h3>AI QA Agent</h3></div>
-        <p>Drafts test cases from requirements and clusters failure logs by likely root cause — so triage starts from evidence, not a blank page. <strong>Human verification stayed in the loop:</strong> no generated case or diagnosis was trusted until an engineer reviewed it.</p>
-        <a class="open-link" href="#experience">See it in Experience ↓</a>
-      </article>
-      <article class="built-row">
-        <span class="n">04</span>
         <div><div class="for">For any tester planning a release</div><h3>The Perfect Test Plan</h3></div>
         <p>“Memory is not a strategy. A test plan is.” Risk canvas, entry/exit criteria, filled examples, blank templates.</p>
         <a class="open-link" href="https://topmate.io/nagaraju_gandu76/2486193" target="_blank" rel="noopener">Get it free ↗</a>
       </article>
     </div>
+
   </section>
 
+</div>
+<div class="wrap subpage-nav-wrap subpage-nav-bottom"><nav class="subpage-nav" aria-label="Built page navigation (bottom)"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built" aria-current="page">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+</div>
+<div class="page-view" data-page="mentoring" id="page-mentoring" tabindex="-1" aria-label="Mentoring page" hidden>
+<div class="wrap subpage-nav-wrap subpage-nav-top"><nav class="subpage-nav" aria-label="Mentoring page navigation"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring" aria-current="page">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+<div class="wrap">
   <!-- MENTORING -->
   <section id="mentoring">
     <div class="sec-head">
-      <div><div class="no">§ 06 — Mentoring on Topmate</div><h2>QA today. <em class="serif">SDET next.</em></h2></div>
-      <p>Every item opens its own Topmate page — cover, details, price and slots.</p>
+      <div><div class="no">Mentoring page · Topmate</div><h2>QA today. <em class="serif">SDET next.</em></h2></div>
+      <p>Three ways to start. Everything else lives on Topmate.</p>
     </div>
     <div class="mentor-hero mentor-band">
       <div>
         <h3>Honest feedback. <em class="serif">A plan you can follow.</em></h3>
-        <p>Not just QA → SDET. Pick exactly what you need:</p>
-        <div class="mentor-scope" aria-label="Mentoring topics">
-          <span>QA → SDET</span><span>Amazon QAE mocks</span><span>Coding / DSA</span><span>Framework / API</span><span>GenAI QA</span><span>Resume / LinkedIn / Naukri audit</span><span>Roadmap</span>
-        </div>
-        <a class="btn btn-bright" href="https://topmate.io/nagaraju_gandu76" target="_blank" rel="noopener">View all on Topmate ↗</a>
+        <p>Online help for QA &amp; SDET career growth — mocks, roadmap and honest feedback.</p>
+        <a class="btn btn-bright" href="https://topmate.io/nagaraju_gandu76" target="_blank" rel="noopener"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg>View all on Topmate ↗</a>
       </div>
       <div class="how">
         <h4>How booking works</h4>
@@ -1011,501 +562,193 @@ footer{margin-top:80px}
       </div>
     </div>
 
-    <div class="catalog">
+    <div class="catalog catalog-3">
       <div class="catalog-group">
-        <h3>1:1 sessions</h3><p>Live, with Raju.</p>
         <a href="https://topmate.io/nagaraju_gandu76/2410250" target="_blank" rel="noopener"><span><b>Discovery Call</b><span class="desc">Don't know where to start? Start here.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2411107" target="_blank" rel="noopener"><span><b>Amazon QAE Mock Interview</b><span class="desc">Amazon-style QAE loop practice.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2410243" target="_blank" rel="noopener"><span><b>Full QA / SDET Mock</b><span class="desc">Coding, automation, system rounds.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2479163" target="_blank" rel="noopener"><span><b>Coding &amp; DSA Mock</b><span class="desc">Timed coding with feedback.</span></span><span class="go">→</span></a>
+      </div>
+      <div class="catalog-group">
+        <a href="https://topmate.io/nagaraju_gandu76/2411107" target="_blank" rel="noopener"><span><b><span class="am-word">Amazon</span> QAE Mock Interview</b><span class="desc">Amazon-style QAE loop practice, with honest feedback.</span></span><span class="go">→</span></a>
+      </div>
+      <div class="catalog-group">
         <a href="https://topmate.io/nagaraju_gandu76/2410246" target="_blank" rel="noopener"><span><b>QA → SDET Roadmap</b><span class="desc">Your gap, mapped to a timeline.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2410245" target="_blank" rel="noopener"><span><b>Framework Prep</b><span class="desc">Playwright / Selenium framework rounds.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2410241" target="_blank" rel="noopener"><span><b>Amazon Strategy Call</b><span class="desc">Plan your Amazon QAE attempt.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2410244" target="_blank" rel="noopener"><span><b>LinkedIn + Naukri + Resume Audit</b><span class="desc">How recruiters actually see you.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2410249/pay" target="_blank" rel="noopener"><span><b>Priority DM</b><span class="desc">One question, answered first.</span></span><span class="go">→</span></a>
-      </div>
-      <div class="catalog-group">
-        <h3>Packages &amp; bundles</h3><p>More than one session, for less.</p>
-        <a href="https://topmate.io/nagaraju_gandu76/2494042" target="_blank" rel="noopener"><span><b>QA → SDET 1-Month Mentorship</b><span class="desc">4 sessions + DM support.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2484439" target="_blank" rel="noopener"><span><b>Amazon QAE Sprint</b><span class="desc">Mocks, strategy call, workbook, DMs.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2484512" target="_blank" rel="noopener"><span><b>Product-Company QA / SDET Kit</b><span class="desc">The full prep kit in one package.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2494024" target="_blank" rel="noopener"><span><b>Amazon QAE Prep Bundle</b><span class="desc">Guide + LP workbook + Last-Minute 50.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2494025" target="_blank" rel="noopener"><span><b>Roadmap + 60-Day Planner Bundle</b><span class="desc">Roadmap session plus the planner.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2494026" target="_blank" rel="noopener"><span><b>Audit + ATS Template Bundle</b><span class="desc">Profile audit plus ATS template.</span></span><span class="go">→</span></a>
-      </div>
-      <div class="catalog-group">
-        <h3>Digital products</h3><p>Download and start today.</p>
-        <a href="https://topmate.io/nagaraju_gandu76/2486193" target="_blank" rel="noopener"><span><b>The Perfect Test Plan<span class="free-tag">FREE</span></b><span class="desc">Templates + filled examples.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2494054" target="_blank" rel="noopener"><span><b>GenAI for QA Workbook</b><span class="desc">LLM, RAG and agent testing.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2483840" target="_blank" rel="noopener"><span><b>Last-Minute 50 SDET Scenarios</b><span class="desc">50 frequent scenario questions.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2484362" target="_blank" rel="noopener"><span><b>Amazon QAE LP + Test Strategy Workbook</b><span class="desc">Leadership Principles, QA-style.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2484568" target="_blank" rel="noopener"><span><b>QA → SDET 60-Day Sprint Planner</b><span class="desc">Day-by-day, 60 days.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2410779" target="_blank" rel="noopener"><span><b>Amazon QAE Practice Guide</b><span class="desc">Practice Q&amp;A for the QAE loop.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2410897" target="_blank" rel="noopener"><span><b>Python Coding Notes</b><span class="desc">Patterns for coding rounds.</span></span><span class="go">→</span></a>
-        <a href="https://topmate.io/nagaraju_gandu76/2410735" target="_blank" rel="noopener"><span><b>ATS Resume Template</b><span class="desc">A resume parsers can read.</span></span><span class="go">→</span></a>
       </div>
     </div>
+    <p class="mentor-more">Also on Topmate: coding &amp; DSA mocks, framework prep, profile audits, packages and digital products.</p>
   </section>
 
-  <!-- ASK RAJU -->
-  <section id="ask">
-    <div class="ask-grid">
-      <div class="ask-copy">
-        <div class="no">§ 07 — Ask Raju</div>
-        <h2>Questions? <em class="serif">Instant answers.</em></h2>
-        <p>Tap a topic or type a question — you get a proper, detailed answer here. Want Raju himself? Use <b>Send to Raju</b> below the chat and it lands in his inbox with your details.</p>
-        <div class="guard">Instant answers are pre-written from his public profile — no confidential employer details. Anything personal goes through the form below, straight to <a href="mailto:nagarajugandu76@gmail.com">nagarajugandu76<wbr>@gmail.com</a></div>
-      </div>
-      <div class="chat">
-        <div class="chat-head">
-          <span class="avatar">NG</span>
-          <span><b>Ask Raju</b><span>From his public profile</span></span>
-          <span class="faq-tag">● FAQ</span>
+</div>
+<div class="wrap subpage-nav-wrap subpage-nav-bottom"><nav class="subpage-nav" aria-label="Mentoring page navigation (bottom)"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring" aria-current="page">Mentoring</a><a href="#/quality" data-subpage-link="quality">Quality Lab</a></div></nav></div>
+</div>
+<div class="page-view" data-page="quality" id="page-quality" tabindex="-1" aria-label="Quality Lab page" hidden>
+<div class="wrap subpage-nav-wrap subpage-nav-top"><nav class="subpage-nav" aria-label="Quality Lab page navigation"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality" aria-current="page">Quality Lab</a></div></nav></div>
+<div class="wrap">
+  <!-- QUALITY LAB -->
+  <section class="quality" id="quality" aria-labelledby="quality-heading">
+    <div class="sec-head">
+      <div><div class="no">Quality Lab page · the special bit</div><h2 id="quality-heading">This portfolio page, <em class="serif">tested.</em> <span class="passed-stamp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>PASSED</span></h2></div>
+      <p><b>This portfolio page</b> is tested like a real product: <b>115 checks, 11 test types</b>. Tests auto-run weekly; latest results auto-update below on this page. Now run 40 here, live.</p>
+    </div>
+    <div class="quality-grid">
+      <div class="qrun" id="qrun">
+        <div class="qrun-top">
+          <div>
+            <p class="q-tag">Your turn · test this portfolio page</p>
+            <h3>Help me test <em class="serif">this portfolio page.</em></h3>
+            <p class="qrun-lede">One press runs <b>40 real checks on this portfolio page, in your browser</b> — accessibility, links, forms, SEO, security, layout. <b>~30 seconds.</b> <b>Keep exploring</b>; a timer follows you, verdict lands here.</p>
+            <ul class="qrun-facts">
+              <li><b>40</b> live checks</li>
+              <li><b>~30 sec</b> countdown</li>
+              <li><b>11</b> test types</li>
+              <li><b>115-check</b> weekly suite</li>
+              <li><b>↻ Tests auto-run weekly</b> · results auto-update on this page</li>
+            </ul>
+          </div>
+          <div class="qrun-action">
+            <button class="qrun-btn" id="qrun-btn" type="button">▶ Run 40 tests on this portfolio page</button>
+            <ol class="qrun-steps">
+              <li><span class="n">1</span><span><b>Press</b> — tests start on this page.</span></li>
+              <li><span class="n">2</span><span><b>Explore</b> — timer follows you. × shrinks it to a small pill; tap the pill to reopen. Tests keep running.</span></li>
+              <li><span class="n">3</span><span><b>Verdict here</b> — pass, warnings, failures, named.</span></li>
+            </ol>
+            <p class="qrun-parallel"><b>Two people at once?</b> No clash. Each run lives only in that visitor's browser — own timer, own result, nothing shared. Your button locks while running, so a second click can't restart it.</p>
+          </div>
         </div>
-        <div class="chat-body" id="chat-body" aria-live="polite"><div class="msg bot">Hi — ask about QA → SDET, Amazon QAE prep, GenAI QA, his career or projects. Tap a topic for a detailed answer, or send your question to Raju himself with the form below.</div></div>
-        <div class="ask-chips" id="ask-chips"><button type="button" class="ask-chip">QA → SDET roadmap</button><button type="button" class="ask-chip">Amazon QAE prep</button><button type="button" class="ask-chip">GenAI QA</button><button type="button" class="ask-chip">Resume / LinkedIn / Naukri audit</button><button type="button" class="ask-chip">Career story</button><button type="button" class="ask-chip">Technical strengths</button><button type="button" class="ask-chip">Current projects</button><button type="button" class="ask-chip">Mentoring &amp; Topmate</button><button type="button" class="ask-chip">Get in touch</button></div>
-        <form class="chat-form" id="chat-form">
-          <input id="chat-input" type="text" placeholder="Ask about Raju's work…" autocomplete="off" aria-label="Ask about Raju's work">
-          <button type="submit">Ask</button>
-        </form>
+        <div class="qrun-live" id="qrun-live">
+          <div class="qrun-live-head">
+            <div class="qrun-clock"><span id="qrun-clock">0:30</span><small>time remaining</small></div>
+            <div class="qrun-now">
+              <b id="qrun-now-title">Starting the run…</b>
+              <span id="qrun-now-sub">Keep scrolling — timer follows. × shrinks it; tests keep running.</span>
+            </div>
+          </div>
+          <div class="qrun-bar" aria-hidden="true"><i id="qrun-bar"></i></div>
+          <ul class="qrun-log" id="qrun-log" aria-hidden="true"></ul>
+          <p class="qrun-tip" id="qrun-tip"></p>
+          <div class="qrun-live-actions">
+            <button class="qrun-ghost" id="qrun-finish" type="button">Finish now — show my result</button>
+            <button class="qrun-ghost" id="qrun-cancel" type="button">Cancel run</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="qresult" id="qresult" aria-live="off">
+        <p><b>Your verdict appears here.</b> Run the 40 tests, explore ~30 seconds, return — failures and warnings named.</p>
+      </div>
+
+      <div class="quality-verdict">
+        <p class="q-tag">Latest weekly auto-run · results auto-updated on this page</p>
+        <p class="quality-headline"><span class="q-big">109/115</span> passing on this portfolio page · <b>0 failures</b> · 6 warnings — Topmate blocks automated link checks (fine for humans) · identical twice in a row · <b>tests auto-run every Monday; latest results auto-update here.</b></p>
+      </div>
+      <div class="quality-table-wrap">
+        <h3>What is tested on this page</h3>
+        <table class="quality-table">
+          <caption>Passing checks, by test type</caption>
+          <thead>
+            <tr><th scope="col">Test type</th><th scope="col" class="q-result">Result</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Functional</th><td class="q-result">24/24</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Content regression</th><td class="q-result">12/12</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Accessibility (WCAG 2.2 AA)</th><td class="q-result">25/25</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">SEO &amp; social</th><td class="q-result">12/12</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Performance</th><td class="q-result">6/6</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Security</th><td class="q-result">9/9</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Form / API contract</th><td class="q-result">4/4</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Responsive</th><td class="q-result">4/4</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Compatibility</th><td class="q-result">2/2</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Error handling</th><td class="q-result">2/2</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Link integrity</th><td class="q-result">9/15</td><td class="q-status q-warn">⚠ 6 warnings</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="quality-fixes">
+        <div>
+          <h3>Defects found on this page — and fixed</h3>
+          <p>Early runs caught real gaps. Fixed — now guarded by the suite:</p>
+          <ul>
+            <li>Skip-to-content link</li>
+            <li>Canonical URL</li>
+            <li>robots.txt</li>
+            <li>sitemap.xml</li>
+            <li>Security headers (CSP, nosniff, referrer, clickjacking)</li>
+          </ul>
+        </div>
+        <a class="btn btn-solid q-link" href="https://github.com/nagaraju76/nagaraju-gandu-portfolio/tree/main/quality-lab" target="_blank" rel="noopener"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>Test plan &amp; full results on GitHub ↗</a>
       </div>
     </div>
-
-    <form class="send-card" id="send-form" action="mailto:nagarajugandu76@gmail.com" method="post" enctype="text/plain">
-      <h3>Still want Raju himself? <em class="serif">Send it to his inbox.</em></h3>
-      <p>Add your details and question, then press <b>Enter</b> or <b>Send to Raju</b>. Your email app opens with everything pre-filled to <b>nagarajugandu76@gmail.com</b> — just press send there.</p>
-      <div class="send-grid">
-        <label>Your name
-          <input name="name" type="text" required autocomplete="name" placeholder="e.g. Priya Sharma">
-        </label>
-        <label>Your email or phone
-          <input name="contact" type="text" required autocomplete="email" placeholder="Email, or phone / WhatsApp number">
-        </label>
-        <label class="full">Topic
-          <select name="topic" required>
-            <option>QA → SDET roadmap</option>
-            <option>Amazon QAE mock interview</option>
-            <option>Coding / DSA</option>
-            <option>Framework / API</option>
-            <option>GenAI QA</option>
-            <option>Resume / LinkedIn / Naukri audit</option>
-            <option>Hiring / a role for Raju</option>
-            <option>Something else</option>
-          </select>
-        </label>
-        <label class="full">Your question
-          <textarea name="question" required placeholder="Ask it properly — where you are now, what you want, and your timeline help Raju answer well."></textarea>
-        </label>
-      </div>
-      <div class="send-row">
-        <button type="submit">Send to Raju →</button>
-        <p class="send-note">Opens your email app, pre-filled. Nothing is stored on this page — Raju replies to the email or phone you share.</p>
-      </div>
-      <p class="send-status" id="send-status" aria-live="polite"></p>
-    </form>
   </section>
+</div>
+<div class="wrap subpage-nav-wrap subpage-nav-bottom"><nav class="subpage-nav" aria-label="Quality Lab page navigation (bottom)"><a class="back-main" href="#/" data-back-main>← Back to main page</a><div class="subpage-links" aria-label="Other subpages"><a href="#/experience" data-subpage-link="experience">Experience</a><a href="#/projects" data-subpage-link="projects">Projects</a><a href="#/test-lab" data-subpage-link="test-lab">Test Lab</a><a href="#/built" data-subpage-link="built">Built</a><a href="#/mentoring" data-subpage-link="mentoring">Mentoring</a><a href="#/quality" data-subpage-link="quality" aria-current="page">Quality Lab</a></div></nav></div>
+</div>
 </main>
-
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
+        <div class="foot-brand"><span class="mark"><svg aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg></span><span><b>Nagaraju Gandu</b><small>SDET · <span class="sf">SALESFORCE</span> · EX-<span class="am">AMAZON</span></small></span></div>
         <h2>AI drafts. Humans own the release. <em class="serif">Let's verify yours.</em></h2>
         <p class="sign"><b>Share what you know. Lift as you climb.</b><br>
-          — Nagaraju Gandu, Bengaluru · ✉ <a href="mailto:nagarajugandu76@gmail.com">nagarajugandu76<wbr>@gmail.com</a></p>
+          — Nagaraju Gandu, Bengaluru · <a href="mailto:nagarajugandu76@gmail.com" aria-label="Email Nagaraju Gandu" title="Email">nagarajugandu76@gmail.com</a></p>
         <div class="cta-row">
-          <a class="btn btn-bright" href="https://topmate.io/nagaraju_gandu76" target="_blank" rel="noopener">Book mentoring ↗</a>
-          <a class="btn btn-ghost-light" href="https://linkedin.com/in/hi-this-is-nagaraju-gandu" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          <a class="btn btn-bright" href="https://topmate.io/nagaraju_gandu76" target="_blank" rel="noopener"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg>Book mentoring ↗</a>
+          <a class="btn btn-ghost-light" href="https://linkedin.com/in/hi-this-is-nagaraju-gandu" target="_blank" rel="noopener" aria-label="Connect on LinkedIn" title="LinkedIn">Connect on <svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-linkedin"></use></svg> ↗</a>
         </div>
       </div>
       <nav class="foot-links" aria-label="Footer">
-        <a href="#start">Start here</a>
-        <a href="#work">How I work</a>
-        <a href="#lab">Test Lab</a>
-        <a href="#experience">Experience</a>
-        <a href="#built">Things I built</a>
-        <a href="#mentoring">Mentoring</a>
-        <a href="https://github.com/nagaraju76" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#/">Main page</a>
+        <a href="#/experience">Experience</a>
+        <a href="#/projects">Projects</a>
+        <a href="#/test-lab">Test Lab</a>
+        <a href="#/built">Things I built</a>
+        <a href="#/mentoring">Mentoring</a>
+        <a href="#/quality">Quality Lab</a>
+        <a class="foot-icon" href="https://github.com/nagaraju76" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</a>
+        <a class="foot-icon" href="https://linkedin.com/in/hi-this-is-nagaraju-gandu" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-linkedin"></use></svg>↗</a>
+        <a class="foot-icon" href="mailto:nagarajugandu76@gmail.com" aria-label="Email Nagaraju Gandu" title="Email"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>↗</a>
       </nav>
     </div>
     <div class="copyright">
-      <span>© 2026 Nagaraju Gandu</span>
+      <span>© 2027 Nagaraju Gandu</span>
       <span class="mono">suite: passing · judgement: human ✓</span>
     </div>
   </div>
 </footer>
 
+<!-- Live test run dock: compact countdown popup, follows the visitor -->
+<div class="qdock" id="qdock" role="region" aria-label="Live test run progress">
+  <div class="qdock-top">
+    <svg class="qclock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+    <b class="qdock-title" id="qdock-title">Tests running · 0:30 left</b>
+    <button class="qdock-close" id="qdock-close" type="button" aria-label="Shrink timer to a small pill — tests keep running" title="Shrink to small timer — tests keep running">×</button>
+  </div>
+  <div class="qdock-progress">
+    <div class="qdock-bar" aria-hidden="true"><i id="qdock-bar"></i></div>
+    <span class="qdock-count" id="qdock-count">0 of 40 checks</span>
+  </div>
+  <div class="qdock-bottom">
+    <span class="qdock-tip" id="qdock-sub">Meanwhile: <a href="#/test-lab">try the Test Lab</a></span>
+    <span class="qdock-actions">
+      <button class="qdock-view" id="qdock-view" type="button">Finish now</button>
+      <button class="qdock-cancel" id="qdock-cancel" type="button">Cancel</button>
+    </span>
+  </div>
+</div>
+<!-- Small timer pill: x shrinks the dock to this; follows while scrolling -->
+<div class="qtimer" id="qtimer" role="region" aria-label="Test run timer">
+  <button class="qtimer-main" id="qtimer-main" type="button" aria-label="Reopen the full test run timer">
+    <svg class="qclock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+    <span class="qtimer-label" id="qtimer-label">0:30 left · 0/40</span>
+    <span class="qtimer-bar" aria-hidden="true"><i id="qtimer-bar"></i></span>
+  </button>
+  <button class="qtimer-close" id="qtimer-close" type="button" aria-label="Dismiss the finished test result timer" hidden>×</button>
+</div>
+<p class="sr-only" id="qrun-announce" aria-live="polite"></p>
 
-<script>
-(function(){
-  "use strict";
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+<p class="sr-only" id="page-announce" aria-live="polite"></p>
+<script src="router.js"></script>
 
-  /* Bengaluru clock */
-  var clock = document.getElementById("ist-clock");
-  function tickClock(){
-    try{
-      clock.textContent = new Intl.DateTimeFormat("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).format(new Date()).toUpperCase();
-    }catch(e){ clock.textContent = "--:--"; }
-  }
-  tickClock(); setInterval(tickClock, 30000);
-
-  /* Portfolio visits — live counter (Abacus, no cookies). The framed box always
-     shows; the number is only ever the real count (— until it loads). */
-  (function(){
-    var num = document.getElementById("visits-count");
-    var box = document.getElementById("visits");
-    if(!num || !box || !window.fetch){ if(box) box.remove(); return; }
-    var host = window.location.hostname || "";
-    var isLocal = host === "localhost" || host === "127.0.0.1" || host === "";
-    var verb = (isLocal || navigator.webdriver) ? "get" : "hit";
-    fetch("https://abacus.jasoncameron.dev/" + verb + "/nagaraju-gandu-portfolio.vercel.app/visits", {cache:"no-store"})
-      .then(function(r){ if(!r.ok) throw new Error("counter"); return r.json(); })
-      .then(function(d){
-        if(!d || typeof d.value !== "number" || d.value <= 0){ box.remove(); return; }
-        box.classList.add("show");
-        var target = d.value;
-        if(reduceMotion || target < 2){ num.textContent = target.toLocaleString("en-IN"); return; }
-        var start = null;
-        function step(ts){
-          if(!start) start = ts;
-          var p = Math.min((ts - start) / 900, 1);
-          num.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN");
-          if(p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      })
-      .catch(function(){ box.remove(); /* no count, no broken-looking box */ });
-  })();
-
-  /* How I work — five hats */
-  var roles = [
-    {name:"Risk Hunter", plain:"I look for what could hurt users, first.",
-     desc:"A green suite can still hide a broken product. I start from risk — what can break, who it hurts, what just changed — and aim testing there."},
-    {name:"Automation Architect", plain:"I build test frameworks teams actually maintain.",
-     desc:"Playwright and Pytest frameworks built for the next engineer: reusable page objects, fixtures, API-based data setup, CI gates on every merge."},
-    {name:"AI Verifier", plain:"AI drafts. I check whether it's right.",
-     desc:"AI generates tests and answers at machine speed — somebody still has to verify the answer is true. Intent, extracted details, fallbacks, relevance, guardrails."},
-    {name:"Release Gatekeeper", plain:"I give a calm, evidence-backed ship / no-ship call.",
-     desc:"Entry and exit criteria, stability trends, honest quality reporting. Ship or hold — backed by numbers the whole room can inspect."},
-    {name:"Mentor", plain:"QA → SDET, and everything around it.",
-     desc:"Amazon QAE mocks · coding · framework/API · GenAI QA · resume / LinkedIn / Naukri audit · roadmap. Honest feedback early enough to fix it, on Topmate."}
-  ];
-  var stage = document.getElementById("role-stage");
-  var list = document.getElementById("role-list");
-  function renderRole(i){
-    var r = roles[i];
-    stage.innerHTML = '<span class="idx">HAT 0'+(i+1)+' / 0'+roles.length+'</span><h3>'+r.name+'</h3><div class="plain">'+r.plain+'</div><p>'+r.desc+'</p>';
-    Array.prototype.forEach.call(list.children, function(btn, j){
-      btn.classList.toggle("active", j===i);
-      btn.setAttribute("aria-pressed", j===i ? "true" : "false");
-    });
-  }
-  list.innerHTML = "";
-  roles.forEach(function(r, i){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "role-btn";
-    b.innerHTML = '<span class="n">0'+(i+1)+'</span><span><b>'+r.name+'</b><span class="sub">'+r.plain+'</span></span><span class="arrow">→</span>';
-    b.addEventListener("click", function(){ renderRole(i); });
-    list.appendChild(b);
-  });
-  renderRole(0);
-
-  /* Skills, rated honestly */
-  var skills = [
-    {name:"Playwright", level:"Core · daily driver", desc:"Reusable components, fixtures, parallel runs, CI integration."},
-    {name:"Python + Pytest", level:"Core · daily driver", desc:"API and UI frameworks, test-data utilities, AI QA agent work."},
-    {name:"LLM / AI Testing", level:"Core · specialism", desc:"Intent, slot accuracy, fallbacks, search relevance; evals and guardrails."},
-    {name:"API & Microservices", level:"Strong", desc:"Schemas, contracts and business rules across connected services."},
-    {name:"Selenium", level:"Strong", desc:"Page Object Model frameworks in Python across roles — 450+ cases at Gigamon, API + UI at Apna."},
-    {name:"CI/CD & Quality Gates", level:"Strong", desc:"Regression wired into every merge — fast, honest feedback."},
-    {name:"Robot Framework", level:"Strong", desc:"Keyword-driven suites across UI, API and backend layers at Gigamon."},
-    {name:"SQL · Linux · Logs", level:"Strong", desc:"Backend validation, log analysis and failure triage when the UI just says “something went wrong”."},
-    {name:"Java · JS / TS · Cypress", level:"Familiar · honest depth", desc:"Can read, use and ramp fast — including TestNG and REST Assured. Python is my main language; I don't claim these as core."}
-  ];
-  var chips = document.getElementById("skill-chips");
-  var detail = document.getElementById("skill-detail");
-  function renderSkill(i){
-    var s = skills[i];
-    detail.innerHTML = '<div class="level">'+s.level+'</div><h4>'+s.name+'</h4><p>'+s.desc+'</p>';
-    Array.prototype.forEach.call(chips.children, function(c, j){ c.classList.toggle("active", j===i); });
-  }
-  chips.innerHTML = "";
-  skills.forEach(function(s, i){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "skill-chip"; b.textContent = s.name;
-    b.addEventListener("click", function(){ renderSkill(i); });
-    chips.appendChild(b);
-  });
-  renderSkill(0);
-
-  /* Test Lab — four gates: choose, run, evidence verdict (simulation, demo data) */
-  var gates = [
-    {name:"API Contract", sub:"A service changed its response. Who breaks?",
-     mission:"<b>Mission:</b> the orders service shipped a change. Check the contract before mobile and web break in production.",
-     file:"$ pytest tests/contracts -k orders",
-     lines:[
-       ["cmd","$ pytest tests/contracts -k orders"],
-       ["dim","loading consumer contracts: web · mobile · partner-api"],
-       ["pass","✓ POST /orders        201 · schema matches"],
-       ["fail","✕ GET /orders/{id}    price: \"499\" (string) — contract expects number"],
-       ["warn","⚠ breaking change: 2 consumers parse price as a number"],
-       ["info","✦ diff pinned to commit a41f9c2 · owner notified with the exact field"],
-       ["cmd","1 contract broken · merge blocked before release"]
-     ],
-     stamp:"✕ Hold", stampClass:"hold", headline:"Merge blocked — contract broken, caught pre-release.",
-     evidence:["<b>Schema diff:</b> price changed number → string, no version bump","<b>Blast radius:</b> web + mobile checkout parsing would fail","<b>Fix path:</b> restore number, or ship /v2 with a migration window"],
-     proves:"APIs are promises. I test the promise, not just the status code."},
-    {name:"Flaky-Test RCA", sub:"Passes, fails, passes. Retry is not a fix.",
-     mission:"<b>Mission:</b> checkout.retry_flow failed 3 of the last 20 runs. Find the root cause — don't just re-run it green.",
-     file:"$ pytest tests/checkout --reruns 0 --trace",
-     lines:[
-       ["cmd","$ pytest tests/checkout --reruns 0 --trace"],
-       ["warn","⚠ checkout.retry_flow   FLAKY — 17 pass / 3 fail, same code"],
-       ["dim","reading trace: click → assert total → screenshot at failure"],
-       ["info","✦ timeline: assertion ran 180ms before the total finished updating"],
-       ["info","✦ root cause: fixed sleep, not wait-for-state. Race condition."],
-       ["pass","✓ fix: wait for total == expected · sleep deleted"],
-       ["pass","✓ re-ran 20× in parallel: 20 / 20 green"],
-       ["cmd","flaky quarantined → fixed → stability you can trust"]
-     ],
-     stamp:"✓ Fixed", stampClass:"fix", headline:"Root cause found and fixed — not retried into silence.",
-     evidence:["<b>Evidence:</b> failure trace + timeline, not a guess","<b>Fix:</b> wait-for-state replaces the fixed sleep","<b>Proof:</b> 20/20 parallel re-runs before un-quarantining"],
-     proves:"Retry is not a fix. It is hiding evidence. I read the trace."},
-    {name:"AI Eval", sub:"Confident answer. Still wrong. Catch it.",
-     mission:"<b>Mission:</b> an AI assistant answers policy questions. It sounds certain — verify it is actually right before users trust it.",
-     file:"$ evals run --suite policy-qa --grounded",
-     lines:[
-       ["cmd","$ evals run --suite policy-qa --grounded"],
-       ["dim","120 prompts · intent · extracted details · groundedness · fallback"],
-       ["pass","✓ intent accuracy        96%"],
-       ["fail","✕ groundedness           71% — 9 answers invented a refund window"],
-       ["warn","⚠ confident + wrong = the most dangerous failure mode"],
-       ["info","✦ guardrail: answer only from retrieved policy · else safe fallback"],
-       ["pass","✓ re-eval: groundedness 94% · fallback fires when unsure"],
-       ["cmd","eval gate: PASS only after the guardrail — not before"]
-     ],
-     stamp:"✕ Hold → ✓ Pass", stampClass:"hold", headline:"Held until the guardrail proved itself on the eval set.",
-     evidence:["<b>Measured, not vibes:</b> 120-prompt eval, scored per dimension","<b>Failure named:</b> hallucinated policy detail, 9 cases","<b>Gate:</b> groundedness 71% → 94% before release"],
-     proves:"AI drafts. Humans own the release. Evals are how I verify."},
-    {name:"Release Gate", sub:"Ship or hold? Evidence decides.",
-     mission:"<b>Mission:</b> release day. Regression, stability, open defects, risk — one calm, evidence-backed call.",
-     file:"$ release-gate check --env staging",
-     lines:[
-       ["cmd","$ release-gate check --env staging"],
-       ["pass","✓ regression            1,370 scenarios · 0 critical failures"],
-       ["pass","✓ suite stability       88% and rising (was 33%)"],
-       ["pass","✓ open Sev-1 / Sev-2    0 / 0 · 3 Sev-3 with workarounds"],
-       ["warn","⚠ 1 flaky test quarantined with an owner + fix date"],
-       ["info","✦ entry/exit criteria: all met · rollback plan rehearsed"],
-       ["cmd","verdict: SHIP ✓ — with the quarantined test tracked, not hidden"]
-     ],
-     stamp:"✓ Ship", stampClass:"", headline:"Ship — every criterion met, risks named out loud.",
-     evidence:["<b>Coverage:</b> critical paths green across 10+ services","<b>Stability:</b> 88% — green finally means trustworthy","<b>Honesty:</b> the one quarantined flake is tracked, not buried"],
-     proves:"A ship call the whole room can inspect. No drama, just evidence."}
-  ];
-  var term = document.getElementById("term");
-  var runBtn = document.getElementById("run-btn");
-  var progress = document.getElementById("lab-progress");
-  var missionEl = document.getElementById("lab-mission");
-  var fileEl = document.getElementById("lab-file");
-  var verdictEl = document.getElementById("verdict");
-  var scenariosEl = document.getElementById("scenarios");
-  var gateCountEl = document.getElementById("gate-count");
-  var gateDots = document.getElementById("gate-dots").children;
-  var completeEl = document.getElementById("lab-complete");
-  var currentGate = 0, running = false, verified = [false,false,false,false];
-  function renderGateButtons(){
-    Array.prototype.forEach.call(scenariosEl.children, function(btn, j){
-      btn.classList.toggle("active", j === currentGate);
-      btn.classList.toggle("done", verified[j]);
-      btn.setAttribute("aria-pressed", j === currentGate ? "true" : "false");
-    });
-    var n = verified.filter(Boolean).length;
-    gateCountEl.textContent = n + " / 4";
-    Array.prototype.forEach.call(gateDots, function(dot, j){ dot.classList.toggle("done", verified[j]); });
-    completeEl.classList.toggle("show", n === 4);
-  }
-  function selectGate(i){
-    if(running) return;
-    currentGate = i;
-    var g = gates[i];
-    missionEl.innerHTML = g.mission;
-    fileEl.textContent = g.file;
-    term.innerHTML = '<div class="dim">Gate 0' + (i+1) + ' of 4 ready — ' + g.name + '.</div><div class="dim">Press “Run gate” and watch the evidence land line by line.</div><div class="dim">The verdict stamp appears below when the run finishes.</div>';
-    progress.style.width = "0%";
-    runBtn.textContent = verified[i] ? "↻ Run gate again" : "▶ Run gate";
-    verdictEl.innerHTML = '<p class="v-wait">Evidence verdict appears here after the run — stamp, proof points, and what it means.</p>';
-    renderGateButtons();
-  }
-  scenariosEl.innerHTML = "";
-  gates.forEach(function(g, i){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "scenario";
-    b.innerHTML = '<span class="s-no"><span>Gate 0'+(i+1)+'</span><span class="s-done">✓ verified</span></span><b>'+g.name+'</b><span class="sub">'+g.sub+'</span>';
-    b.addEventListener("click", function(){ selectGate(i); });
-    scenariosEl.appendChild(b);
-  });
-  function showVerdict(g){
-    var items = g.evidence.map(function(e){ return "<li>"+e+"</li>"; }).join("");
-    verdictEl.innerHTML =
-      '<div class="verdict-head"><span class="verdict-stamp '+g.stampClass+'">'+g.stamp+'</span><b>'+g.headline+'</b></div>' +
-      "<ul>"+items+"</ul>" +
-      '<p class="proves"><b>What this proves:</b> '+g.proves+"</p>";
-  }
-  runBtn.addEventListener("click", function(){
-    if(running) return;
-    running = true; runBtn.disabled = true; runBtn.textContent = "Running…";
-    var g = gates[currentGate];
-    term.innerHTML = ""; progress.style.width = "0%";
-    verdictEl.innerHTML = '<p class="v-wait">Running… evidence lands when the gate finishes.</p>';
-    var seq = g.lines, i = 0;
-    var stepMs = reduceMotion ? 0 : 400;
-    (function next(){
-      if(i >= seq.length){
-        running = false; runBtn.disabled = false; runBtn.textContent = "↻ Run gate again";
-        progress.style.width = "100%";
-        verified[currentGate] = true;
-        showVerdict(g);
-        renderGateButtons();
-        return;
-      }
-      var div = document.createElement("div");
-      div.className = seq[i][0]; div.textContent = seq[i][1];
-      term.appendChild(div);
-      i++;
-      progress.style.width = Math.round(i/seq.length*100) + "%";
-      setTimeout(next, stepMs);
-    })();
-  });
-  selectGate(0);
-
-  /* Ask Raju — pre-written FAQ */
-  var body = document.getElementById("chat-body");
-  var form = document.getElementById("chat-form");
-  var input = document.getElementById("chat-input");
-  var TOPMATE = "https://topmate.io/nagaraju_gandu76";
-  var LINKEDIN = "https://linkedin.com/in/hi-this-is-nagaraju-gandu";
-  var TM = TOPMATE + "/";
-  var faqs = [
-    {chip:false, keys:["mock","interview practice","coding round","dsa"],
-     a:"Pick your mock — each opens its own page:\n• Amazon QAE Mock: " + TM + "2411107\n• Full QA / SDET Mock: " + TM + "2410243\n• Coding & DSA Mock: " + TM + "2479163"},
-    {chip:false, keys:["audit","resume","linkedin profile","naukri","ats"],
-     a:"• LinkedIn + Naukri + Resume Audit: " + TM + "2410244\n• Audit + ATS Template Bundle: " + TM + "2494026\n• ATS Resume Template alone: " + TM + "2410735"},
-    {chip:false, keys:["mentorship","1-month","one month","roadmap","discovery","where to start"],
-     a:"• Discovery Call (start here): " + TM + "2410250\n• QA → SDET Roadmap: " + TM + "2410246\n• QA → SDET 1-Month Mentorship: " + TM + "2494042"},
-    {chip:false, keys:["sprint","kit","bundle","package","priority dm","dm"],
-     a:"• Amazon QAE Sprint: " + TM + "2484439\n• Product-Company QA / SDET Kit: " + TM + "2484512\n• Amazon QAE Prep Bundle: " + TM + "2494024\n• Priority DM: " + TM + "2410249/pay"},
-    {chip:false, keys:["workbook","planner","python notes","guide","last-minute","last minute","scenarios","leadership principle"," lp ","digital","download","product"],
-     a:"Digital products, each direct:\n• GenAI for QA Workbook: " + TM + "2494054\n• Last-Minute 50 SDET Scenarios: " + TM + "2483840\n• Amazon QAE LP Workbook: " + TM + "2484362\n• 60-Day Sprint Planner: " + TM + "2484568\n• Amazon QAE Practice Guide: " + TM + "2410779\n• Python Coding Notes: " + TM + "2410897"},
-    {chip:false, keys:["framework prep","strategy call","amazon strategy"],
-     a:"• Framework Prep: " + TM + "2410245\n• Amazon Strategy Call: " + TM + "2410241"},
-    {q:"QA → SDET roadmap", keys:["qa to sdet","qa \u2192 sdet","become sdet","switch","transition","roadmap for","sdet roadmap"],
-     a:"The honest order:\n1. One language properly — Python or Java, with DSA basics.\n2. API testing + one UI framework (Playwright first choice) you can explain end to end.\n3. CI/CD, SQL, logs — the SDET layer most QA resumes miss.\n4. Mocks before real loops, not after rejections.\nWant it mapped to your timeline? QA \u2192 SDET Roadmap: " + TM + "2410246\nOr 1-Month Mentorship (4 sessions + DM): " + TM + "2494042"},
-    {q:"Amazon QAE prep", keys:["amazon qae","qae prep","qae interview","qae loop"],
-     a:"Amazon QAE loops test three things: coding, test strategy / scenarios, and Leadership Principles with real examples. Raju has sat on the inside of that bar as an Amazon QAE.\n• Mock interview: " + TM + "2411107\n• Strategy call: " + TM + "2410241\n• LP + Test Strategy Workbook: " + TM + "2484362\n• Full Sprint (mocks + strategy + workbook): " + TM + "2484439"},
-    {q:"GenAI QA", keys:["genai qa","genai","llm testing","ai qa","rag","agent testing","prompt"],
-     a:"Testing AI is not testing screens. You verify: intent, extracted details, fallbacks when the model is unsure, relevance of answers, and guardrails when it is confidently wrong. Raju did this on AI-powered features at Amazon — including building an AI QA agent that drafts test cases from requirements and clusters failure logs by likely root cause, with human verification before anything entered the suite or drove triage — and wrote it down:\n• GenAI for QA Workbook (24 pages, 30 interview questions): " + TM + "2494054\nTry Gate 03 (AI Eval) in the Test Lab above — run it and read the evidence verdict."},
-    {q:"Resume / LinkedIn / Naukri audit", keys:["resume audit","linkedin audit","naukri audit","profile audit","not getting calls","shortlist"],
-     a:"If you are not getting calls, it is usually positioning, not effort: title, keywords, proof numbers, and whether LinkedIn, Naukri and resume tell the same story. The audit checks all three the way a recruiter sees them — guidance only, no shortlisting promises.\n• Book the audit: " + TM + "2410244\n• Audit + ATS Template Bundle: " + TM + "2494026"},
-    {q:"Career story", keys:["career","story","journey","experience","background","worked","companies","salesforce","amazon","apna","gigamon"],
-     a:"Gigamon, Chennai (2022–25): network-security products, 450+ automated cases, 90% critical-module coverage.\nApna (2025): SDET — API + UI frameworks, 50+ endpoints automated.\nAmazon (2025–26): QAE on AI-powered features — 1,370+ scenarios across 10+ services, automation stability up 33% \u2192 88%, 10 critical defects caught pre-release.\nSalesforce (Nov 2026–present): Software Engineering MTS, Quality — Python + Playwright automation, REST API validation, AI-assisted test design and failure analysis with human review, CI quality gates and release readiness. Full detail in Experience above."},
-    {q:"Technical strengths", keys:["skill","strength","tech","stack","tools","playwright","python","selenium","automation","api","llm","ai testing","genai"],
-     a:"Core, daily (interview-deep): Python + Pytest, Playwright, REST APIs & microservices, LLM/AI testing (intent, details, fallbacks, relevance).\nStrong, proven in production: Selenium, Robot Framework, CI/CD quality gates (Jenkins, GitHub Actions), SQL, Linux, log analysis.\nFamiliar, honest depth: Java, JavaScript/TypeScript, Cypress, TestNG, REST Assured, JMeter — can read and ramp, not claimed as core. Python is the main language.\nTap the skills in the Test Lab above for the honest rating of each."},
-    {q:"Current projects", keys:["project","built","building","war room","test plan"],
-     a:"• Job Hunt War Room — career pages, resume-to-JD matching, tracker, interview countdown: https://job-hunt-war-room-beta.vercel.app\n• GenAI for QA Workbook — LLM / RAG / agent testing, 30 interview questions: " + TM + "2494054\n• The Perfect Test Plan — free templates + filled examples: " + TM + "2486193"},
-    {q:"Mentoring & Topmate", keys:["mentor","mentoring","topmate","session","book","price","cost","charge"],
-     a:"Mentoring covers: QA \u2192 SDET · Amazon QAE mocks · coding/DSA · framework/API · GenAI QA · resume / LinkedIn / Naukri audit · roadmap.\nNot sure where to start? Discovery Call: " + TM + "2410250\nFree first step — The Perfect Test Plan: " + TM + "2486193\nEvery service, direct: " + TOPMATE},
-    {q:"Get in touch", keys:["contact","touch","reach","connect","hire","hiring","job","opportunit","collaborat","talk","email","mail"],
-     a:"Fastest: the Send to Raju form just below this chat — your details + question land in his inbox.\n• Email: nagarajugandu76@gmail.com\n• LinkedIn: " + LINKEDIN + "\n• GitHub: https://github.com/nagaraju76\n• Mentoring: " + TOPMATE}
-  ];
-  var guardKeys = ["phone","salary","ctc","password","internal","confidential","source code","address","whatsapp"];
-  function addMsg(text, who){
-    var d = document.createElement("div");
-    d.className = "msg " + who;
-    text.split(/(https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.]+)/g).forEach(function(part){
-      if(/^https?:\/\//.test(part) || /^[^\s@]+@[^\s@]+$/.test(part)){
-        var trail = "";
-        while(/[.)\]]$/.test(part)){ trail = part.slice(-1) + trail; part = part.slice(0,-1); }
-        var a = document.createElement("a");
-        if(/^https?:\/\//.test(part)){ a.href = part; a.target = "_blank"; a.rel = "noopener"; }
-        else { a.href = "mailto:" + part; }
-        a.textContent = /topmate\.io\/nagaraju_gandu76\/\d/.test(part) ? "Open on Topmate \u2197"
-          : part.indexOf("topmate.io") !== -1 ? "View all on Topmate \u2197"
-          : part.indexOf("linkedin.com") !== -1 ? "LinkedIn \u2197"
-          : part.indexOf("github.com") !== -1 ? "GitHub \u2197"
-          : part.indexOf("vercel.app") !== -1 ? "Open War Room \u2197"
-          : part.replace("https://","");
-        d.appendChild(a);
-        if(trail) d.appendChild(document.createTextNode(trail));
-      } else {
-        d.appendChild(document.createTextNode(part));
-      }
-    });
-    body.appendChild(d);
-    body.scrollTop = body.scrollHeight;
-  }
-  function answer(raw){
-    var q = raw.toLowerCase();
-    for(var g=0; g<guardKeys.length; g++){
-      if(q.indexOf(guardKeys[g]) !== -1){
-        return "That stays private. Email nagarajugandu76@gmail.com or connect on LinkedIn: " + LINKEDIN;
-      }
-    }
-    var best = null, bestScore = 0;
-    faqs.forEach(function(f){
-      var score = 0;
-      f.keys.forEach(function(k){ if(q.indexOf(k) !== -1) score++; });
-      if(score > bestScore){ bestScore = score; best = f; }
-    });
-    if(best) return best.a;
-    return "That one needs Raju himself. Use the Send to Raju form just below — add your name, email or phone, and the question; pressing Enter opens your email app pre-filled to nagarajugandu76@gmail.com. Or tap a topic below for an instant answer.";
-  }
-  function ask(text){
-    if(!text.trim()) return;
-    addMsg(text, "me");
-    setTimeout(function(){ addMsg(answer(text), "bot"); }, reduceMotion ? 0 : 350);
-  }
-  var askChips = document.getElementById("ask-chips");
-  askChips.innerHTML = "";
-  faqs.forEach(function(f){
-    if(f.chip === false) return;
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "ask-chip"; b.textContent = f.q;
-    b.addEventListener("click", function(){ ask(f.q); });
-    askChips.appendChild(b);
-  });
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    ask(input.value);
-    input.value = "";
-    input.focus();
-  });
-  /* Send to Raju — opens the visitor's email app, pre-filled */
-  var sendForm = document.getElementById("send-form");
-  var sendStatus = document.getElementById("send-status");
-  if(sendForm){
-    sendForm.addEventListener("submit", function(e){
-      e.preventDefault();
-      var f = new FormData(sendForm);
-      var name = String(f.get("name") || "").trim();
-      var contact = String(f.get("contact") || "").trim();
-      var topic = String(f.get("topic") || "Something else").trim();
-      var question = String(f.get("question") || "").trim();
-      if(!name || !contact || !question) return;
-      var subject = "[Portfolio] " + topic + " — " + name;
-      var bodyText = "Hi Raju,\n\n" + question + "\n\n—\nName: " + name + "\nEmail / phone: " + contact + "\nTopic: " + topic + "\nSent from your portfolio (Ask Raju).";
-      window.location.href = "mailto:nagarajugandu76@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
-      if(sendStatus){
-        sendStatus.textContent = "Your email app should open now, pre-filled — just press send there and it reaches Raju.";
-        sendStatus.style.display = "block";
-      }
-    });
-  }
-
-  body.innerHTML = "";
-  addMsg("Hi — ask about QA \u2192 SDET, Amazon QAE prep, GenAI QA, his career or projects. Tap a topic for a detailed answer, or send your question to Raju himself with the form below.", "bot");
-})();
-</script>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="quality-run.js"></script>
 </body>
 </html>

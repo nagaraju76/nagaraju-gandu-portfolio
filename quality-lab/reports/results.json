@@ -1,29 +1,29 @@
 {
   "target": "https://nagaraju-gandu-portfolio.vercel.app",
-  "run_at_utc": "2026-12-31T22:37:37.612793+00:00",
+  "run_at_utc": "2027-01-01T02:52:37.839824+00:00",
   "summary": {
-    "total": 104,
-    "pass": 98,
+    "total": 115,
+    "pass": 109,
     "warn": 6,
     "fail": 0,
-    "pass_rate_pct": 94.2
+    "pass_rate_pct": 94.8
   },
   "by_category": {
     "Functional": {
-      "total": 17,
-      "pass": 17,
+      "total": 24,
+      "pass": 24,
       "warn": 0,
       "fail": 0
     },
     "Content": {
-      "total": 11,
-      "pass": 11,
+      "total": 12,
+      "pass": 12,
       "warn": 0,
       "fail": 0
     },
     "Accessibility": {
-      "total": 23,
-      "pass": 23,
+      "total": 25,
+      "pass": 25,
       "warn": 0,
       "fail": 0
     },
@@ -52,8 +52,8 @@
       "fail": 0
     },
     "Responsive": {
-      "total": 3,
-      "pass": 3,
+      "total": 4,
+      "pass": 4,
       "warn": 0,
       "fail": 0
     },
@@ -262,16 +262,72 @@
     {
       "id": "F37",
       "category": "Functional",
-      "name": "All in-page anchors resolve",
+      "name": "All hash routes and in-page anchors resolve",
       "status": "PASS",
-      "detail": "20 anchors OK"
+      "detail": "111 route/anchor links OK"
     },
     {
       "id": "F38",
       "category": "Functional",
       "name": "Duplicate IDs: none",
       "status": "PASS",
-      "detail": "53 ids"
+      "detail": "98 ids"
+    },
+    {
+      "id": "F39",
+      "category": "Functional",
+      "name": "Main + 6 subpage page views exist",
+      "status": "PASS",
+      "detail": "['main', 'experience', 'projects', 'test-lab', 'built', 'mentoring', 'quality']"
+    },
+    {
+      "id": "F40",
+      "category": "Functional",
+      "name": "Deep-link route for every subpage is linked",
+      "status": "PASS",
+      "detail": "experience/projects/test-lab/built/mentoring/quality"
+    },
+    {
+      "id": "F41",
+      "category": "Functional",
+      "name": "Back to main page: top + bottom on every subpage",
+      "status": "PASS",
+      "detail": "12 back buttons"
+    },
+    {
+      "id": "F42",
+      "category": "Functional",
+      "name": "Other-subpage buttons: all 6 on every subpage, top + bottom",
+      "status": "PASS",
+      "detail": "72 subpage buttons"
+    },
+    {
+      "id": "F43",
+      "category": "Functional",
+      "name": "Old anchors map to subpages (#lab/#quality/#experience)",
+      "status": "PASS",
+      "detail": "legacy anchor aliases present"
+    },
+    {
+      "id": "F44",
+      "category": "Functional",
+      "name": "Deep link + browser Back + exact main-scroll restore wired",
+      "status": "PASS",
+      "detail": "router/history/session return point present"
+    },
+    {
+      "id": "F45",
+      "category": "Functional",
+      "name": "Short main page has experience/Test Lab/built/quality teasers",
+      "status": "PASS",
+      "detail": "top teaser blocks present"
+    },
+    {
+      "id": "F46",
+      "category": "Content",
+      "name": "Displayed weekly-suite total is consistent everywhere",
+      "status": "PASS",
+      "detail": "totals shown: ['115']"
     },
     {
       "id": "A01",
@@ -292,7 +348,7 @@
       "category": "Accessibility",
       "name": "Heading order has no skipped levels",
       "status": "PASS",
-      "detail": "34 headings"
+      "detail": "44 headings"
     },
     {
       "id": "A04",
@@ -313,14 +369,14 @@
       "category": "Accessibility",
       "name": "Every link has an accessible name",
       "status": "PASS",
-      "detail": "47 links"
+      "detail": "139 links"
     },
     {
       "id": "A07",
       "category": "Accessibility",
       "name": "Every button has an accessible name",
       "status": "PASS",
-      "detail": "23 buttons"
+      "detail": "31 buttons"
     },
     {
       "id": "A08",
@@ -383,7 +439,7 @@
       "category": "Accessibility",
       "name": "Live regions for dynamic status (aria-live)",
       "status": "PASS",
-      "detail": "5 live regions"
+      "detail": "8 live regions"
     },
     {
       "id": "A17",
@@ -435,6 +491,20 @@
       "detail": "5.41:1"
     },
     {
+      "id": "A27",
+      "category": "Accessibility",
+      "name": "Heading outline clean on main and every subpage",
+      "status": "PASS",
+      "detail": "main:13h/0skip experience:15h/0skip projects:2h/0skip test-lab:2h/0skip built:4h/0skip mentoring:3h/0skip quality:5h/0skip"
+    },
+    {
+      "id": "A28",
+      "category": "Accessibility",
+      "name": "Tap targets >=44px in CSS (top bar, Back, subpage buttons)",
+      "status": "PASS",
+      "detail": "nav 44px \u00b7 back 48px \u00b7 subpage 44px"
+    },
+    {
       "id": "S01",
       "category": "SEO",
       "name": "Title present, 10-70 chars",
@@ -446,7 +516,7 @@
       "category": "SEO",
       "name": "Meta description 50-170 chars",
       "status": "PASS",
-      "detail": "133 chars"
+      "detail": "145 chars"
     },
     {
       "id": "S11",
@@ -495,7 +565,7 @@
       "category": "SEO",
       "name": "Canonical link",
       "status": "PASS",
-      "detail": "missing canonical"
+      "detail": "present"
     },
     {
       "id": "S31",
@@ -521,23 +591,23 @@
     {
       "id": "P01",
       "category": "Performance",
-      "name": "Home HTML < 150 KB",
+      "name": "Self-contained home HTML < 300 KB",
       "status": "PASS",
-      "detail": "86 KB"
+      "detail": "33 KB"
     },
     {
       "id": "P02",
       "category": "Performance",
-      "name": "style.css < 120 KB",
+      "name": "CSS (inline or style.css) < 150 KB",
       "status": "PASS",
-      "detail": "88 KB"
+      "detail": "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap+style.css+style-extra.css: 115 KB"
     },
     {
       "id": "P03",
       "category": "Performance",
       "name": "Median TTFB+download < 2.5s (3 runs)",
       "status": "PASS",
-      "detail": "median 0.33s runs [0.42, 0.33, 0.32]"
+      "detail": "median 0.58s runs [0.81, 0.58, 0.54]"
     },
     {
       "id": "P04",
@@ -565,7 +635,7 @@
       "category": "Security",
       "name": "Content-Security-Policy header",
       "status": "PASS",
-      "detail": "missing"
+      "detail": "present"
     },
     {
       "id": "SEC02",
@@ -579,14 +649,14 @@
       "category": "Security",
       "name": "Referrer-Policy header",
       "status": "PASS",
-      "detail": "missing"
+      "detail": "present"
     },
     {
       "id": "SEC04",
       "category": "Security",
       "name": "Clickjacking protection (XFO / frame-ancestors)",
       "status": "PASS",
-      "detail": "missing"
+      "detail": "present"
     },
     {
       "id": "SEC05",
@@ -663,7 +733,7 @@
       "category": "Responsive",
       "name": "CSS media queries for breakpoints (>=5)",
       "status": "PASS",
-      "detail": "52 media queries"
+      "detail": "65 media queries"
     },
     {
       "id": "R03",
@@ -685,6 +755,13 @@
       "name": "No obsolete tags (font/center/marquee)",
       "status": "PASS",
       "detail": ""
+    },
+    {
+      "id": "R06",
+      "category": "Responsive",
+      "name": "Every page view clips sideways overflow; subpage nav wraps",
+      "status": "PASS",
+      "detail": "page-view overflow-x:clip + wrapping subpage nav"
     },
     {
       "id": "E01",
