@@ -214,8 +214,8 @@
       </article>
       <article class="teaser-column">
         <h3>Open-source projects</h3>
-        <ul><li><b>Playwright Python</b><span>UI automation with page objects and fixtures</span></li><li><b>API Contract Automation</b><span>Schema checks for breaking changes</span></li><li><b>CLI + Agentic Testing</b><span>Exit codes, output, AI with human gates</span></li></ul>
-        <a class="teaser-link" href="#/projects">Open Projects →</a>
+        <ul><li><b>Playwright Python</b><span>UI automation with page objects and fixtures</span></li><li><b>API Contract Automation</b><span>Schema checks for breaking changes</span></li><li><b>Agentic Testing Lab</b><span>AI-assisted checks with human verification gates</span></li></ul>
+        <a class="teaser-link" href="#/projects">Top 3 projects + More info →</a>
       </article>
       <article class="teaser-column mentor-teaser">
         <h3>Mentoring <span class="rating">★ 5.0 · 23+ sessions</span></h3>
@@ -297,14 +297,14 @@
       <div>
         <div class="no">06 — Quality Lab · the special bit at the end</div>
         <h2 id="quality-teaser-heading">This portfolio, <em class="serif">tested like a product.</em> <span class="passed-stamp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>PASSED</span></h2>
-        <p><b>115 checks, 11 test types.</b> Tests auto-run weekly and the latest results auto-update on the Quality Lab page. You can also run 40 of them here, live, in your browser.</p>
+        <p><b>121 checks, 11 test types.</b> Tests auto-run weekly and the latest results auto-update on the Quality Lab page. You can also run 40 of them here, live, in your browser.</p>
         <div class="teaser-actions">
           <a class="btn btn-bright" href="#/quality" data-run-quality>▶ Run 40 tests live</a>
           <a class="btn btn-ghost-light" href="#/quality">Open Quality Lab →</a>
         </div>
       </div>
-      <div class="quality-teaser-score" aria-label="Latest weekly suite result: 109 of 115 passing, zero failures, six warnings">
-        <b>109/115</b><span>passing · 0 failures</span><small>6 Topmate bot-wall warnings · auto-run weekly</small>
+      <div class="quality-teaser-score" aria-label="Latest weekly suite result: 115 of 121 passing, zero failures, six warnings">
+        <b>115/121</b><span>passing · 0 failures</span><small>6 Topmate bot-wall warnings · auto-run weekly</small>
       </div>
     </div>
   </section>
@@ -327,13 +327,20 @@
   <section id="experience">
     <div class="sec-head">
       <div><div class="no">Experience page · Roles &amp; impact</div><h2>Experience <em class="serif">&amp; impact</em></h2></div>
+      <p>Current role open. Tap any company card to expand its full impact, bullets and skills.</p>
     </div>
     <div class="jobs">
-      <article class="job current">
-        <div><div class="when">Nov 2026 — <span class="now">Present</span></div><div class="where">Bengaluru, India</div><span class="now-tag">Current role</span></div>
-        <div>
-          <h3><span class="sr-only">Salesforce</span><img class="co-cloud" src="assets/salesforce-logo.png" alt="" aria-hidden="true" title="Salesforce" width="960" height="672"></h3>
-          <div class="role">Software Engineering MTS — Quality (Member of Technical Staff)</div>
+      <article class="job job-card current is-expanded" data-job-card="salesforce" data-default-expanded="true">
+        <h3 class="job-card-heading"><button class="job-toggle" id="job-salesforce-toggle" type="button" aria-expanded="true" aria-controls="job-salesforce-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="job-summary-main">
+            <span class="job-company"><img class="co-cloud" src="assets/salesforce-logo.png" alt="" aria-hidden="true" title="Salesforce" width="960" height="672"><span>Salesforce</span></span>
+            <span class="job-role">Software Engineering MTS — Quality (Member of Technical Staff)</span>
+            <span class="job-highlight">Enterprise quality across UI, API and integrations — Python, Playwright and AI-assisted checks in CI.</span>
+          </span>
+          <span class="job-summary-meta"><span class="when">Nov 2026 — <span class="now">Present</span></span><span class="where">Bengaluru, India</span><span class="now-tag">Current role</span></span>
+          <span class="job-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h3>
+        <div class="job-detail" id="job-salesforce-detail" role="region" aria-labelledby="job-salesforce-toggle">
           <ul>
             <li>Enterprise application quality across <strong>UI, API and integration</strong> layers — test planning, regression scope, defect triage.</li>
             <li><strong>Python + Playwright</strong> checks with page objects, fixtures and API-based test data, run in CI.</li>
@@ -344,11 +351,17 @@
         </div>
       </article>
 
-      <article class="job">
-        <div><div class="when">Sep 2025 — Nov 2026</div><div class="where">Bengaluru, India</div></div>
-        <div>
-          <h3><span class="sr-only">Amazon</span><span aria-hidden="true" title="Amazon" style="display:inline-flex"><svg class="amzn-full" aria-hidden="true" focusable="false"><use href="#icon-amazon-full"></use></svg></span></h3>
-          <div class="role">Quality Assurance Engineer (SDET)</div>
+      <article class="job job-card" data-job-card="amazon" data-default-expanded="false">
+        <h3 class="job-card-heading"><button class="job-toggle" id="job-amazon-toggle" type="button" aria-expanded="true" aria-controls="job-amazon-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="job-summary-main">
+            <span class="job-company"><span class="sr-only">Amazon</span><span aria-hidden="true" title="Amazon" style="display:inline-flex"><svg class="amzn-full" aria-hidden="true" focusable="false"><use href="#icon-amazon-full"></use></svg></span></span>
+            <span class="job-role">Quality Assurance Engineer (SDET)</span>
+            <span class="job-highlight">1,370+ scenarios across 10+ services; automation stability lifted from 33% to 88%.</span>
+          </span>
+          <span class="job-summary-meta"><span class="when">Sep 2025 — Nov 2026</span><span class="where">Bengaluru, India</span></span>
+          <span class="job-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h3>
+        <div class="job-detail" id="job-amazon-detail" role="region" aria-labelledby="job-amazon-toggle">
           <ul>
             <li>Owned quality for <strong>podcast &amp; search</strong> — AI-powered features across 10+ connected services.</li>
             <li>Built <strong>regression + integration automation</strong> across 10+ microservices (podcast &amp; search).</li>
@@ -359,8 +372,6 @@
             <li>Built an <strong>AI QA agent</strong> drafting test cases and clustering failures; <strong>human verification</strong> gated everything it produced.</li>
           </ul>
           <div class="tags"><span class="chip">LLM testing</span><span class="chip">Microservices</span><span class="chip">Bug triage</span><span class="chip">Customer-case test data</span><span class="chip">AI QA agent</span></div>
-        </div>
-      </article>
     <article class="case-study" aria-label="Case study: automation stability at Amazon">
       <div class="cs-head"><span class="mono">Case study · <span class="am-word">Amazon</span></span><h3>Making a flaky suite trustworthy again</h3></div>
       <div class="cs-grid">
@@ -369,12 +380,20 @@
         <div><h4>Result</h4><p>Green meant green again: real regressions surfaced early, and triage reports sorted themselves by failure type. (Numbers up top.)</p></div>
       </div>
     </article>
+        </div>
+      </article>
 
-      <article class="job">
-        <div><div class="when">Feb 2025 — Aug 2025</div><div class="where">Bengaluru, India</div></div>
-        <div>
-          <h3>Apna (ApnaTime Tech)</h3>
-          <div class="role">SDET — Software Development Engineer in Test</div>
+      <article class="job job-card" data-job-card="apna" data-default-expanded="false">
+        <h3 class="job-card-heading"><button class="job-toggle" id="job-apna-toggle" type="button" aria-expanded="true" aria-controls="job-apna-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="job-summary-main">
+            <span class="job-company"><span>Apna (ApnaTime Tech)</span></span>
+            <span class="job-role">SDET — Software Development Engineer in Test</span>
+            <span class="job-highlight">50+ REST endpoints automated; bug-fix turnaround down 30%.</span>
+          </span>
+          <span class="job-summary-meta"><span class="when">Feb 2025 — Aug 2025</span><span class="where">Bengaluru, India</span></span>
+          <span class="job-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h3>
+        <div class="job-detail" id="job-apna-detail" role="region" aria-labelledby="job-apna-toggle">
           <ul>
             <li>Built API + UI frameworks — Python, Pytest, Selenium, Page Object Model, Jenkins.</li>
             <li>Automated <strong>50+ REST endpoints</strong>: payloads, schemas, status codes, business rules.</li>
@@ -384,11 +403,17 @@
         </div>
       </article>
 
-      <article class="job">
-        <div><div class="when">Sep 2022 — Jan 2025</div><div class="where">Chennai, India</div></div>
-        <div>
-          <h3>Gigamon</h3>
-          <div class="role">Software QA Engineer — network-security products</div>
+      <article class="job job-card" data-job-card="gigamon" data-default-expanded="false">
+        <h3 class="job-card-heading"><button class="job-toggle" id="job-gigamon-toggle" type="button" aria-expanded="true" aria-controls="job-gigamon-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="job-summary-main">
+            <span class="job-company"><span>Gigamon</span></span>
+            <span class="job-role">Software QA Engineer — network-security products</span>
+            <span class="job-highlight">450+ cases automated across network-security products; 90% critical-module coverage.</span>
+          </span>
+          <span class="job-summary-meta"><span class="when">Sep 2022 — Jan 2025</span><span class="where">Chennai, India</span></span>
+          <span class="job-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h3>
+        <div class="job-detail" id="job-gigamon-detail" role="region" aria-labelledby="job-gigamon-toggle">
           <ul>
             <li>Tested network-security products across UI, API and backend layers.</li>
             <li>Automated <strong>450+ cases</strong>, 90% critical-module coverage (Python, Robot Framework, Selenium).</li>
@@ -425,14 +450,13 @@
   <section id="projects" aria-labelledby="projects-heading">
     <div class="sec-head">
       <div><div class="no">Projects page · Open source</div><h2 id="projects-heading">Test projects, <em class="serif">open for inspection.</em></h2></div>
-      <p>Four focused repositories: UI automation, API contracts, CLI checks and AI-assisted testing with human verification.</p>
+      <p>Top 3 first: UI automation, API contracts and AI-assisted testing with human verification. More info reveals the CLI project and every GitHub link.</p>
     </div>
   <section class="gh-early" aria-label="Open-source test projects" style="padding-top:8px">
     <div class="gh-head">
-      <h3>Four open-source test projects — proof, up front</h3>
-      <a href="https://github.com/nagaraju76" target="_blank" rel="noopener" aria-label="All Nagaraju Gandu projects on GitHub" title="GitHub profile"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>All GitHub ↗</a>
+      <h3>Top 3 open-source test projects — proof, up front</h3>
     </div>
-    <div class="gh-grid">
+    <div class="gh-grid projects-top-grid" data-projects-top="3">
       <a class="gh-card" href="https://github.com/nagaraju76/playwright-python-ui-automation" target="_blank" rel="noopener" aria-label="Playwright Python UI Automation on GitHub" title="Playwright Python UI Automation on GitHub">
         <span><b>Playwright Python UI Automation</b><p>Page objects, fixtures &amp; parallel UI checks in Python.</p><span class="gh-stack">Python · Playwright · Pytest</span></span>
         <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
@@ -441,14 +465,27 @@
         <span><b>API Contract Automation</b><p>Schema &amp; contract checks that catch breaking API changes.</p><span class="gh-stack">Python · REST APIs · schema &amp; contract checks</span></span>
         <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
       </a>
-      <a class="gh-card" href="https://github.com/nagaraju76/cli-automation-python" target="_blank" rel="noopener" aria-label="CLI Automation on GitHub" title="CLI Automation on GitHub">
-        <span><b>CLI Automation</b><p>Command-line tests for exit codes, output &amp; edge cases.</p><span class="gh-stack">Python · CLI · exit-code &amp; output checks</span></span>
-        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
-      </a>
       <a class="gh-card" href="https://github.com/nagaraju76/agentic-testing-lab" target="_blank" rel="noopener" aria-label="Agentic Testing Lab on GitHub" title="Agentic Testing Lab on GitHub">
         <span><b>Agentic Testing Lab</b><p>AI-assisted test generation with human verification gates.</p><span class="gh-stack">Python · AI agents · human verification</span></span>
         <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
       </a>
+    </div>
+    <button class="projects-more-toggle" id="projects-more-toggle" type="button" aria-expanded="true" aria-controls="projects-more" data-disclosure-toggle data-default-expanded="false" data-expanded-label="Show less ↑" data-collapsed-label="More info →">
+      <span><span data-toggle-label>Show less ↑</span><small>CLI Automation + all GitHub projects</small></span>
+      <span class="job-chevron" aria-hidden="true">▾</span>
+    </button>
+    <div class="projects-more" id="projects-more" role="region" aria-labelledby="projects-more-toggle">
+      <div class="projects-more-grid">
+      <a class="gh-card" href="https://github.com/nagaraju76/cli-automation-python" target="_blank" rel="noopener" aria-label="CLI Automation on GitHub" title="CLI Automation on GitHub">
+        <span><b>CLI Automation</b><p>Command-line tests for exit codes, output &amp; edge cases.</p><span class="gh-stack">Python · CLI · exit-code &amp; output checks</span></span>
+        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
+      </a>
+        <a class="gh-card" href="https://github.com/nagaraju76" target="_blank" rel="noopener" aria-label="All Nagaraju Gandu projects on GitHub" title="GitHub profile">
+          <span><b>All GitHub projects</b><p>Every public repository, including the portfolio Quality Lab.</p><span class="gh-stack">github.com/nagaraju76</span></span>
+          <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
+        </a>
+      </div>
+      <p class="projects-more-note">Four focused repositories in total: UI automation, API contracts, CLI checks and AI-assisted testing with human verification.</p>
     </div>
   </section>
 
@@ -586,7 +623,7 @@
   <section class="quality" id="quality" aria-labelledby="quality-heading">
     <div class="sec-head">
       <div><div class="no">Quality Lab page · the special bit</div><h2 id="quality-heading">This portfolio page, <em class="serif">tested.</em> <span class="passed-stamp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>PASSED</span></h2></div>
-      <p><b>This portfolio page</b> is tested like a real product: <b>115 checks, 11 test types</b>. Tests auto-run weekly; latest results auto-update below on this page. Now run 40 here, live.</p>
+      <p><b>This portfolio page</b> is tested like a real product: <b>121 checks, 11 test types</b>. Tests auto-run weekly; latest results auto-update below on this page. Now run 40 here, live.</p>
     </div>
     <div class="quality-grid">
       <div class="qrun" id="qrun">
@@ -599,7 +636,7 @@
               <li><b>40</b> live checks</li>
               <li><b>~30 sec</b> countdown</li>
               <li><b>11</b> test types</li>
-              <li><b>115-check</b> weekly suite</li>
+              <li><b>121-check</b> weekly suite</li>
               <li><b>↻ Tests auto-run weekly</b> · results auto-update on this page</li>
             </ul>
           </div>
@@ -637,7 +674,7 @@
 
       <div class="quality-verdict">
         <p class="q-tag">Latest weekly auto-run · results auto-updated on this page</p>
-        <p class="quality-headline"><span class="q-big">109/115</span> passing on this portfolio page · <b>0 failures</b> · 6 warnings — Topmate blocks automated link checks (fine for humans) · identical twice in a row · <b>tests auto-run every Monday; latest results auto-update here.</b></p>
+        <p class="quality-headline"><span class="q-big">115/121</span> passing on this portfolio page · <b>0 failures</b> · 6 warnings — Topmate blocks automated link checks (fine for humans) · identical twice in a row · <b>tests auto-run every Monday; latest results auto-update here.</b></p>
       </div>
       <div class="quality-table-wrap">
         <h3>What is tested on this page</h3>
@@ -647,14 +684,14 @@
             <tr><th scope="col">Test type</th><th scope="col" class="q-result">Result</th><th scope="col">Status</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Functional</th><td class="q-result">24/24</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Functional</th><td class="q-result">27/27</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Content regression</th><td class="q-result">12/12</td><td class="q-status q-pass">✓ Pass</td></tr>
-            <tr><th scope="row">Accessibility (WCAG 2.2 AA)</th><td class="q-result">25/25</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Accessibility (WCAG 2.2 AA)</th><td class="q-result">27/27</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">SEO &amp; social</th><td class="q-result">12/12</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Performance</th><td class="q-result">6/6</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Security</th><td class="q-result">9/9</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Form / API contract</th><td class="q-result">4/4</td><td class="q-status q-pass">✓ Pass</td></tr>
-            <tr><th scope="row">Responsive</th><td class="q-result">4/4</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Responsive</th><td class="q-result">5/5</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Compatibility</th><td class="q-result">2/2</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Error handling</th><td class="q-result">2/2</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Link integrity</th><td class="q-result">9/15</td><td class="q-status q-warn">⚠ 6 warnings</td></tr>

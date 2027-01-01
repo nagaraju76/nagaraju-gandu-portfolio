@@ -1,19 +1,19 @@
 # Portfolio Quality Lab — Results
 
 Target: https://nagaraju-gandu-portfolio.vercel.app  
-Run (UTC): 2027-01-01T02:52:37.839824+00:00  
-**109/115 passed (94.8%) · 6 warnings · 0 failures**
+Run (UTC): 2027-01-01T03:29:49.861320+00:00  
+**115/121 passed (95.0%) · 6 warnings · 0 failures**
 
 | Category | Pass | Warn | Fail | Total |
 |---|---:|---:|---:|---:|
-| Functional | 24 | 0 | 0 | 24 |
+| Functional | 27 | 0 | 0 | 27 |
 | Content | 12 | 0 | 0 | 12 |
-| Accessibility | 25 | 0 | 0 | 25 |
+| Accessibility | 27 | 0 | 0 | 27 |
 | SEO | 12 | 0 | 0 | 12 |
 | Performance | 6 | 0 | 0 | 6 |
 | Security | 9 | 0 | 0 | 9 |
 | Form/API | 4 | 0 | 0 | 4 |
-| Responsive | 4 | 0 | 0 | 4 |
+| Responsive | 5 | 0 | 0 | 5 |
 | Compatibility | 2 | 0 | 0 | 2 |
 | Error handling | 2 | 0 | 0 | 2 |
 | Link integrity | 9 | 6 | 0 | 15 |
@@ -47,7 +47,7 @@ Run (UTC): 2027-01-01T02:52:37.839824+00:00
 | F35 | Functional | Test Lab has 4 scenario checks + Run button | PASS | 5 scenarios |
 | F36 | Functional | Ask Raju topic chips present (>=5) | PASS | 10 chips |
 | F37 | Functional | All hash routes and in-page anchors resolve | PASS | 111 route/anchor links OK |
-| F38 | Functional | Duplicate IDs: none | PASS | 98 ids |
+| F38 | Functional | Duplicate IDs: none | PASS | 108 ids |
 | F39 | Functional | Main + 6 subpage page views exist | PASS | ['main', 'experience', 'projects', 'test-lab', 'built', 'mentoring', 'quality'] |
 | F40 | Functional | Deep-link route for every subpage is linked | PASS | experience/projects/test-lab/built/mentoring/quality |
 | F41 | Functional | Back to main page: top + bottom on every subpage | PASS | 12 back buttons |
@@ -55,14 +55,17 @@ Run (UTC): 2027-01-01T02:52:37.839824+00:00
 | F43 | Functional | Old anchors map to subpages (#lab/#quality/#experience) | PASS | legacy anchor aliases present |
 | F44 | Functional | Deep link + browser Back + exact main-scroll restore wired | PASS | router/history/session return point present |
 | F45 | Functional | Short main page has experience/Test Lab/built/quality teasers | PASS | top teaser blocks present |
-| F46 | Content | Displayed weekly-suite total is consistent everywhere | PASS | totals shown: ['115'] |
+| F46 | Content | Displayed weekly-suite total is consistent everywhere | PASS | totals shown: ['121'] |
+| F47 | Functional | Experience: 4 expandable cards, Salesforce open and 3 collapsed by default | PASS | cards/defaults: [('salesforce', 'true'), ('amazon', 'false'), ('apna', 'false'), ('gigamon', 'false')] |
+| F48 | Functional | Projects: top 3 first, More info reveals CLI + All GitHub | PASS | top 3: ['playwright-python-ui-automation', 'api-contract-automation-python', 'agentic-testing-lab']; More info panel contains CLI + profile |
+| F49 | Functional | Disclosure JS toggles aria/hidden/label; Amazon case study stays in expanded detail | PASS | shared disclosure handler + case study inside Amazon detail |
 | A01 | Accessibility | <html lang> set | PASS |  |
 | A02 | Accessibility | Exactly one <h1> | PASS |  |
-| A03 | Accessibility | Heading order has no skipped levels | PASS | 44 headings |
+| A03 | Accessibility | Heading order has no skipped levels | PASS | 40 headings |
 | A04 | Accessibility | Every <img> has alt attribute | PASS | 2 images |
 | A05 | Accessibility | Images declare width/height (no CLS) | PASS |  |
 | A06 | Accessibility | Every link has an accessible name | PASS | 139 links |
-| A07 | Accessibility | Every button has an accessible name | PASS | 31 buttons |
+| A07 | Accessibility | Every button has an accessible name | PASS | 36 buttons |
 | A08 | Accessibility | Every form field is labelled | PASS | 5 fields, 4 labels |
 | A09 | Accessibility | Autocomplete on name/contact fields | PASS |  |
 | A10 | Accessibility | Toggle buttons expose aria-pressed | PASS | 9 toggles |
@@ -81,6 +84,8 @@ Run (UTC): 2027-01-01T02:52:37.839824+00:00
 | A26 | Accessibility | Contrast AA (>=4.5:1): green on white | PASS | 5.41:1 |
 | A27 | Accessibility | Heading outline clean on main and every subpage | PASS | main:13h/0skip experience:15h/0skip projects:2h/0skip test-lab:2h/0skip built:4h/0skip mentoring:3h/0skip quality:5h/0skip |
 | A28 | Accessibility | Tap targets >=44px in CSS (top bar, Back, subpage buttons) | PASS | nav 44px · back 48px · subpage 44px |
+| A29 | Accessibility | Expandable controls are native buttons with aria, focus and >=44px targets | PASS | 5 disclosure buttons · job header 96px · action 48px · More info 56px |
+| A30 | Accessibility | Collapsed detail stays in DOM and readable without JS / in print | PASS | 5 detail regions ship expanded in markup; JS applies defaults; print expands all |
 | S01 | SEO | Title present, 10-70 chars | PASS | Nagaraju Gandu — SDET, Salesforce · Ex-Amazon |
 | S02 | SEO | Meta description 50-170 chars | PASS | 145 chars |
 | S11 | SEO | og:title present | PASS |  |
@@ -93,9 +98,9 @@ Run (UTC): 2027-01-01T02:52:37.839824+00:00
 | S31 | SEO | /robots.txt reachable | PASS | 200 |
 | S32 | SEO | /sitemap.xml reachable | PASS | 200 |
 | S40 | SEO | og:image loads as image | PASS | 200 image/png 51972B |
-| P01 | Performance | Self-contained home HTML < 300 KB | PASS | 33 KB |
-| P02 | Performance | CSS (inline or style.css) < 150 KB | PASS | https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap+style.css+style-extra.css: 115 KB |
-| P03 | Performance | Median TTFB+download < 2.5s (3 runs) | PASS | median 0.58s runs [0.81, 0.58, 0.54] |
+| P01 | Performance | Self-contained home HTML < 300 KB | PASS | 35 KB |
+| P02 | Performance | CSS (inline or style.css) < 150 KB | PASS | https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap+style.css+style-extra.css: 119 KB |
+| P03 | Performance | Median TTFB+download < 2.5s (3 runs) | PASS | median 0.62s runs [0.5, 0.62, 0.67] |
 | P04 | Performance | Compression/cache headers present | PASS | public, max-age=0, must-revalidate |
 | P05 | Performance | Font preconnect + display=swap | PASS |  |
 | P06 | Performance | Resume PDF loads, is PDF, < 1 MB | PASS | 200 8 KB |
@@ -113,11 +118,12 @@ Run (UTC): 2027-01-01T02:52:37.839824+00:00
 | API03 | Form/API | Toast/status region exists for success+failure | PASS |  |
 | API04 | Form/API | Client JS handles fetch failure (no fake success) | PASS |  |
 | R01 | Responsive | Viewport meta with width=device-width | PASS |  |
-| R02 | Responsive | CSS media queries for breakpoints (>=5) | PASS | 65 media queries |
+| R02 | Responsive | CSS media queries for breakpoints (>=5) | PASS | 69 media queries |
 | R03 | Responsive | Mobile breakpoint present (max-width <= 768px) | PASS |  |
 | R04 | Compatibility | HTML5 doctype + UTF-8 charset | PASS |  |
 | R05 | Compatibility | No obsolete tags (font/center/marquee) | PASS |  |
 | R06 | Responsive | Every page view clips sideways overflow; subpage nav wraps | PASS | page-view overflow-x:clip + wrapping subpage nav |
+| R07 | Responsive | Experience cards and Projects top 3 reflow without sideways scroll | PASS | desktop top-3 grid; phone single-column cards/projects |
 | E01 | Error handling | Unknown path returns 404 | PASS | 404 |
 | E02 | Error handling | Salesforce logo asset loads | PASS | 200 |
 | L01 | Link integrity | github.com/nagaraju76 | PASS | HTTP 200 |

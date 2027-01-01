@@ -2,6 +2,35 @@
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Expandable experience cards + Projects More info.
+     Markup ships expanded so every detail is readable without JS;
+     this applies each control's intended default state, then toggles
+     aria-expanded, hidden and the visible hint together. Native
+     buttons provide Enter/Space keyboard operation. */
+  (function(){
+    var toggles = document.querySelectorAll("[data-disclosure-toggle]");
+    Array.prototype.forEach.call(toggles,function(btn){
+      var panel = document.getElementById(btn.getAttribute("aria-controls") || "");
+      if(!panel) return;
+      var card = btn.closest ? btn.closest("[data-job-card]") : null;
+      var label = btn.querySelector("[data-toggle-label]");
+      function setExpanded(expanded){
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        panel.hidden = !expanded;
+        if(card) card.classList.toggle("is-expanded", expanded);
+        if(label) label.textContent = expanded ?
+          (btn.getAttribute("data-expanded-label") || "Tap to collapse") :
+          (btn.getAttribute("data-collapsed-label") || "Tap to expand");
+      }
+      var defaultExpanded = btn.getAttribute("data-default-expanded");
+      if(defaultExpanded === null && card) defaultExpanded = card.getAttribute("data-default-expanded");
+      setExpanded(defaultExpanded !== "false");
+      btn.addEventListener("click",function(){
+        setExpanded(btn.getAttribute("aria-expanded") !== "true");
+      });
+    });
+  })();
+
   /* Bengaluru clock */
   var clock = document.getElementById("ist-clock");
   function tickClock(){

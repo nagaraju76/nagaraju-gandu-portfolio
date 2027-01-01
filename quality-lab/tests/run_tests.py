@@ -159,6 +159,42 @@ def main():
     check("F46","Content","Displayed weekly-suite total is consistent everywhere",
           len(suite_totals)==1,f"totals shown: {sorted(suite_totals)}")
 
+    job_cards=re.findall(r'data-job-card="([^"]+)" data-default-expanded="([^"]+)"',html)
+    job_summaries=all(x in html for x in [
+        "Salesforce","Software Engineering MTS — Quality","Nov 2026","Bengaluru, India",
+        "Quality Assurance Engineer (SDET)","Sep 2025 — Nov 2026",
+        "Apna (ApnaTime Tech)","Feb 2025 — Aug 2025",
+        "Gigamon","Sep 2022 — Jan 2025","Chennai, India",
+        "Tap to expand","Tap to collapse"])
+    job_wiring=all(f'id="job-{name}-toggle"' in html and
+                   f'aria-controls="job-{name}-detail"' in html and
+                   f'id="job-{name}-detail"' in html
+                   for name in ["salesforce","amazon","apna","gigamon"])
+    check("F47","Functional","Experience: 4 expandable cards, Salesforce open and 3 collapsed by default",
+          job_cards==[("salesforce","true"),("amazon","false"),("apna","false"),("gigamon","false")]
+          and job_summaries and job_wiring,
+          f"cards/defaults: {job_cards}")
+    top_start=html.find('data-projects-top="3"'); more_start=html.find('id="projects-more-toggle"')
+    top_segment=html[top_start:more_start] if 0<=top_start<more_start else ""
+    top_repos=re.findall(r'github\.com/nagaraju76/([a-z0-9-]+)',top_segment)
+    more_segment=html[more_start:html.find('data-page="test-lab"',more_start)] if more_start>=0 else ""
+    check("F48","Functional","Projects: top 3 first, More info reveals CLI + All GitHub",
+          top_repos==["playwright-python-ui-automation","api-contract-automation-python","agentic-testing-lab"]
+          and 'data-default-expanded="false"' in more_segment
+          and 'data-collapsed-label="More info →"' in more_segment
+          and 'data-expanded-label="Show less ↑"' in more_segment
+          and "cli-automation-python" in more_segment
+          and 'href="https://github.com/nagaraju76"' in more_segment,
+          f"top 3: {top_repos}; More info panel contains CLI + profile")
+    amazon_start=html.find('data-job-card="amazon"'); apna_start=html.find('data-job-card="apna"')
+    amazon_segment=html[amazon_start:apna_start] if 0<=amazon_start<apna_start else ""
+    check("F49","Functional","Disclosure JS toggles aria/hidden/label; Amazon case study stays in expanded detail",
+          all(x in js for x in ["data-disclosure-toggle","setExpanded","aria-expanded","panel.hidden",
+                                "data-default-expanded","addEventListener(\"click\""])
+          and "Making a flaky suite trustworthy again" in amazon_segment
+          and "false positive, false negative, framework issue or product issue" in amazon_segment,
+          "shared disclosure handler + case study inside Amazon detail")
+
     # Accessibility (WCAG 2.2 AA, static checks)
     check("A01","Accessibility","<html lang> set",bool(re.search(r'<html[^>]+lang="[a-z-]+',html)))
     check("A02","Accessibility","Exactly one <h1>",sum(1 for h in doc.headings if h[0]==1)==1)
@@ -208,6 +244,26 @@ def main():
           bool(re.search(r"\.back-main\{[^}]*min-height:48px",css)) and
           bool(re.search(r"\.subpage-links a\{[^}]*min-height:44px",css)),
           "nav 44px · back 48px · subpage 44px")
+
+    disclosure_buttons=[a for a,t in doc.buttons if "data-disclosure-toggle" in a]
+    check("A29","Accessibility","Expandable controls are native buttons with aria, focus and >=44px targets",
+          len(disclosure_buttons)==5
+          and all(a.get("type")=="button" and a.get("aria-expanded") in ("true","false")
+                  and a.get("aria-controls") in doc.ids for a in disclosure_buttons)
+          and ".job-toggle:focus-visible" in css and ".projects-more-toggle:focus-visible" in css
+          and bool(re.search(r"\.job-toggle\{[^}]*min-height:96px",css))
+          and bool(re.search(r"\.job-action\{[^}]*min-height:48px",css))
+          and bool(re.search(r"\.projects-more-toggle\{[^}]*min-height:56px",css))
+          and "@media(prefers-reduced-motion:reduce){.job-chevron{transition:none}}" in css,
+          f"{len(disclosure_buttons)} disclosure buttons · job header 96px · action 48px · More info 56px")
+    detail_panels=[a for t,a in doc.tags if "job-detail" in a.get("class","").split() or "projects-more" in a.get("class","").split()]
+    check("A30","Accessibility","Collapsed detail stays in DOM and readable without JS / in print",
+          len(detail_panels)==5 and all("hidden" not in a for a in detail_panels)
+          and all(x in text for x in ["Enterprise application quality","Owned quality for podcast",
+                                      "Built API + UI frameworks","Tested network-security products",
+                                      "Making a flaky suite trustworthy again","CLI Automation"])
+          and ".job-detail[hidden],.projects-more[hidden]{display:block!important}" in css,
+          "5 detail regions ship expanded in markup; JS applies defaults; print expands all")
 
     # SEO / social
     title=re.search(r"<title>(.*?)</title>",html,re.S)
@@ -265,6 +321,13 @@ def main():
     check("R06","Responsive","Every page view clips sideways overflow; subpage nav wraps",
           ".page-view{overflow-x:clip" in css and ".subpage-links{display:flex;flex-wrap:wrap" in css,
           "page-view overflow-x:clip + wrapping subpage nav")
+
+    check("R07","Responsive","Experience cards and Projects top 3 reflow without sideways scroll",
+          ".projects-top-grid{grid-template-columns:repeat(3,minmax(0,1fr))}" in css
+          and ".projects-top-grid{grid-template-columns:minmax(0,1fr)}" in css
+          and ".job-toggle{grid-template-columns:minmax(0,1fr);min-height:44px}" in css
+          and ".projects-more-grid{grid-template-columns:minmax(0,1fr)}" in css,
+          "desktop top-3 grid; phone single-column cards/projects")
 
     # Error handling
     st,_,_,_=fetch(base+"/this-page-does-not-exist-quality-lab")

@@ -535,7 +535,7 @@ footer .sign a{white-space:nowrap;word-break:normal;overflow-wrap:normal;
    The visitor presses one button; real checks run against this page as
    loaded on their device over ~30 seconds while a sticky dock keeps the
    countdown on screen wherever they scroll. The verdict lands back here.
-   This live run is a subset — the full 115-check suite stays a weekly
+   This live run is a subset — the full 121-check suite stays a weekly
    automated suite, and the copy says so plainly. */
 .qrun{grid-column:1/-1;background:#050505;color:#fff;border:2px solid #050505;
   box-shadow:10px 10px 0 var(--blue);padding:30px}
@@ -874,3 +874,55 @@ html{scroll-behavior:auto}
 }
 @media(max-width:340px){.subpage-links{grid-template-columns:repeat(2,minmax(0,1fr))}.teaser-metrics{grid-template-columns:minmax(0,1fr)}}
 @media print{.subpage-nav-wrap{display:none}.page-view[hidden]{display:block!important}}
+/* ---------- expandable experience cards + projects top 3 ---------- */
+.jobs{display:grid;gap:14px;border-top:0}
+.job.job-card{display:block;padding:0;border:2px solid var(--ink);background:#fff;overflow:hidden}
+.job.job-card.current{padding:0;margin:0;box-shadow:8px 8px 0 rgba(0,71,224,.22)}
+.job-card-heading{margin:0}
+.job-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;width:100%;min-height:96px;padding:20px 24px;border:0;background:#fff;color:var(--ink);text-align:left}
+.job-toggle:hover{background:var(--blue-pale,#eaf1ff)}
+.job-toggle:focus-visible{outline:3px solid var(--blue,#0047e0);outline-offset:-3px}
+.job-summary-main{display:block;min-width:0}
+.job-company{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-family:Archivo,sans-serif;font-size:clamp(24px,3.2vw,34px);font-weight:900;line-height:1.05;text-transform:uppercase}
+.job-company .co-cloud{width:72px;height:50px;flex:none}
+.job-company .amzn-full{width:132px;height:auto;flex:none}
+.job-role{display:block;font-family:Newsreader,serif;font-style:italic;font-size:19px;line-height:1.35;color:var(--blue,#0047e0);font-weight:600;margin-top:5px;text-transform:none;letter-spacing:0}
+.job-highlight{display:block;font-family:"Public Sans",sans-serif;font-size:15px;line-height:1.55;color:var(--muted);font-weight:600;margin-top:7px;text-transform:none;letter-spacing:0;max-width:720px}
+.job-summary-meta{display:block;text-align:right;min-width:150px}
+.job-summary-meta .when{display:block}
+.job-summary-meta .where{display:block}
+.job-action{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 14px;border:2px solid var(--ink);background:#fff;font-family:"Public Sans",sans-serif;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}
+.job-chevron{display:inline-block;font-size:22px;line-height:1;transition:transform .2s ease}
+.job-toggle[aria-expanded="true"] .job-chevron{transform:rotate(180deg)}
+.job-detail{padding:4px 24px 26px;border-top:1px dashed var(--line)}
+.job-detail[hidden],.projects-more[hidden]{display:none!important}
+.job-detail ul{max-width:860px}
+.job-detail .case-study{margin:24px 0 2px}
+.projects-top-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.projects-more-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:56px;margin-top:14px;padding:14px 18px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-align:left;font-weight:900}
+.projects-more-toggle:hover{background:var(--blue,#0047e0);border-color:var(--blue,#0047e0)}
+.projects-more-toggle:focus-visible{outline:3px solid var(--blue,#0047e0);outline-offset:3px}
+.projects-more-toggle small{display:block;color:#c9d4e8;font-size:13.5px;font-weight:600;margin-top:2px}
+.projects-more-toggle .job-chevron{font-size:24px}
+.projects-more-toggle[aria-expanded="true"] .job-chevron{transform:rotate(180deg)}
+.projects-more{margin-top:12px}
+.projects-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.projects-more-note{margin:14px 2px 0;color:var(--muted);font-size:14.5px}
+@media(max-width:860px){
+  .projects-top-grid{grid-template-columns:minmax(0,1fr)}
+  .job-toggle{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;padding:18px}
+  .job-summary-meta{grid-column:1;text-align:left;min-width:0}
+  .job-action{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .job-detail{padding:4px 18px 22px}
+}
+@media(max-width:560px){
+  .job-toggle{grid-template-columns:minmax(0,1fr);min-height:44px}
+  .job-summary-meta,.job-action{grid-column:1;grid-row:auto}
+  .job-action{justify-self:start}
+  .job-company .co-cloud{width:54px;height:38px}
+  .job-company .amzn-full{width:112px}
+  .projects-more-grid{grid-template-columns:minmax(0,1fr)}
+  .projects-more-toggle{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.job-chevron{transition:none}}
+@media print{.job-detail[hidden],.projects-more[hidden]{display:block!important}.job-action,.projects-more-toggle{display:none!important}}

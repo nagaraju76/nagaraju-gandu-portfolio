@@ -4,7 +4,7 @@
    rotating "discover this" tip on screen wherever they scroll. Nothing
    is faked: every result below is measured from the live DOM, and the
    verdict distinguishes this in-browser subset from the full weekly
-   115-check automated suite. */
+   121-check automated suite. */
 (function(){
   "use strict";
   var btn = document.getElementById("qrun-btn");
@@ -92,16 +92,32 @@
       return ok(bad.length === 0,
         "Each subpage has Back to main (top + bottom) and buttons to all subpages",
         "Navigation incomplete on: " + bad.join(", ")); }},
-    {cat:"Functional", name:"Old anchors, browser Back and exact main-scroll restore are wired", run:function(){
+    {cat:"Functional", name:"Old anchors, browser Back, scroll restore and expandable cards are wired", run:function(){
       var router = window.PortfolioRouter;
       var oldOk = router && router.parseHash("#lab").page === "test-lab" &&
         router.parseHash("#quality").page === "quality" &&
         router.parseHash("#experience").page === "experience";
       var restoreOk = router && typeof router.backToMain === "function" &&
         typeof router.mainReturn === "function" && "pushState" in history;
-      return ok(oldOk && restoreOk,
-        "#lab/#quality/#experience still land correctly; history + saved main position restore Back",
-        "Legacy anchor mapping or scroll-restore wiring is missing"); }},
+      var jobs = all("[data-job-card]");
+      var jobsOk = jobs.length === 4 && jobs.every(function(card){
+        var btn = card.querySelector("[data-disclosure-toggle]");
+        var panel = btn && document.getElementById(btn.getAttribute("aria-controls") || "");
+        return btn && panel && btn.getAttribute("aria-expanded") === String(!panel.hidden);
+      });
+      var defaultsOk = one('[data-job-card="salesforce"]').getAttribute("data-default-expanded") === "true" &&
+        ["amazon","apna","gigamon"].every(function(name){
+          return one('[data-job-card="' + name + '"]').getAttribute("data-default-expanded") === "false";
+        });
+      var more = one("#projects-more-toggle");
+      var morePanel = one("#projects-more");
+      var top = all("[data-projects-top] .gh-card").map(function(a){ return a.getAttribute("href") || ""; });
+      var projectsOk = top.length === 3 && top[2].indexOf("agentic-testing-lab") > -1 &&
+        more && morePanel && more.getAttribute("aria-expanded") === String(!morePanel.hidden) &&
+        !!morePanel.querySelector('a[href*="cli-automation-python"]');
+      return ok(oldOk && restoreOk && jobsOk && defaultsOk && projectsOk,
+        "Routes/restore wired; Salesforce defaults open, 3 roles default collapsed, Projects top 3 + More info state matches its panel",
+        "Route, scroll-restore, experience-card or Projects More info wiring is inconsistent"); }},
     /* Content regression */
     {cat:"Content regression", name:"Name headline reads “Nagaraju Gandu”", run:function(){
       var h = one(".hero-name");
@@ -109,8 +125,8 @@
         "Hero headline is intact", "Hero headline changed or missing"); }},
     {cat:"Content regression", name:"Salesforce, ex-Amazon and latest suite result are stated", run:function(){
       var t = pageText();
-      return ok(t.indexOf("Salesforce") > -1 && t.indexOf("Amazon") > -1 && t.indexOf("109/115") > -1,
-        "Both employers and 109/115 are named across main + subpages", "An employer name or the suite result is missing"); }},
+      return ok(t.indexOf("Salesforce") > -1 && t.indexOf("Amazon") > -1 && t.indexOf("115/121") > -1,
+        "Both employers and 115/121 are named across main + subpages", "An employer name or the suite result is missing"); }},
     {cat:"Content regression", name:"No placeholder or lorem-ipsum text", run:function(){
       var t = pageText().toLowerCase();
       return ok(t.indexOf("lorem ipsum") === -1 && t.indexOf("todo:") === -1,
@@ -258,7 +274,7 @@
       return ok(sw <= iw + 1 && clipped,
         "Current page " + sw + "px in a " + iw + "px viewport; main + subpages clip sideways overflow",
         "Overflow: " + sw + "px in a " + iw + "px viewport, clipped=" + clipped); }},
-    {cat:"Responsive", name:"Key tap targets are finger-sized (run, book, back, subpage)", run:function(){
+    {cat:"Responsive", name:"Key tap targets are finger-sized (run, book, back, subpage, expanders)", run:function(){
       function targetH(el){
         if(!el) return 0;
         var rectH = Math.round(el.getBoundingClientRect().height);
@@ -269,10 +285,14 @@
       var bookH = targetH(one("a.nav-book"));
       var backH = targetH(one("#page-quality [data-back-main]"));
       var subH = targetH(one("#page-quality [data-subpage-link]"));
-      return ok(runH >= 48 && bookH >= 44 && backH >= 44 && subH >= 44,
-        "Run " + runH + "px, Book " + bookH + "px, Back " + backH + "px, subpage " + subH + "px",
+      var jobH = Math.min.apply(null, all(".job-toggle").map(targetH));
+      var moreH = targetH(one("#projects-more-toggle"));
+      return ok(runH >= 48 && bookH >= 44 && backH >= 44 && subH >= 44 && jobH >= 44 && moreH >= 44,
+        "Run " + runH + "px, Book " + bookH + "px, Back " + backH + "px, subpage " + subH +
+          "px, experience cards " + jobH + "px, More info " + moreH + "px",
         "A key tap target is too small (run " + runH + "px, book " + bookH +
-          "px, back " + backH + "px, subpage " + subH + "px)"); }},
+          "px, back " + backH + "px, subpage " + subH + "px, experience " + jobH +
+          "px, More info " + moreH + "px)"); }},
     /* Compatibility */
     {cat:"Compatibility", name:"Your browser supports the layout engine used", run:function(){
       var grid = !!(window.CSS && CSS.supports && CSS.supports("display:grid"));
@@ -320,11 +340,16 @@
       }).length;
       return ok(bad === 0, as.length + " links — HTTPS, mail, in-page or local files only",
         bad + " link(s) with an unexpected destination"); }},
-    {cat:"Link integrity", name:"Resume PDF and full GitHub test suite are linked", run:function(){
+    {cat:"Link integrity", name:"Resume PDF, all 4 projects and full GitHub test suite are linked", run:function(){
       var resume = one("a[href*=\"Nagaraju_Gandu_SDET_Resume.pdf\"]");
       var suite = one("a[href*=\"quality-lab\"]");
-      return ok(!!resume && !!suite, "Resume download and test plan/suite/results are linked",
-        "Resume PDF or GitHub quality-lab link is missing"); }}
+      var projects = ["playwright-python-ui-automation","api-contract-automation-python",
+        "agentic-testing-lab","cli-automation-python"].filter(function(name){
+          return one('a[href*="' + name + '"]');
+        }).length;
+      return ok(!!resume && !!suite && projects === 4,
+        "Resume, test plan/suite/results and all 4 project repositories are linked",
+        "Resume PDF, GitHub quality-lab link or a project repository is missing"); }}
   ];
 
   var tips = [
@@ -556,7 +581,7 @@
       "</div>" +
       "<div class=\"qresult-foot\">" +
         "<p>Live: " + total + " checks on this page, in your browser. " +
-        "Full suite: 115 checks auto-run weekly; latest results auto-update on this page (latest 109/115, 0 failures, 6 Topmate warnings): " +
+        "Full suite: 121 checks auto-run weekly; latest results auto-update on this page (latest 115/121, 0 failures, 6 Topmate warnings): " +
         "<a href=\"https://github.com/nagaraju76/nagaraju-gandu-portfolio/tree/main/quality-lab\" target=\"_blank\" rel=\"noopener\">test plan, suite &amp; full results ↗</a></p>" +
         "<button class=\"qrun-again\" id=\"qrun-again\" type=\"button\">▶ Run them on this page again</button>" +
       "</div>";

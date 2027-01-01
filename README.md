@@ -6,6 +6,7 @@ Open `index.html`, or `python3 -m http.server 8000` then visit http://localhost:
 ## Highlights
 - Short main page (top highlights only) + hash-routed subpages: Experience, Projects, Test Lab, Built, Mentoring, Quality Lab
 - Every subpage has Back to main page (top + bottom, exact scroll restoration) and buttons to the other subpages; old section anchors still work
+- Experience roles are expandable cards (Salesforce open by default); Projects shows top 3 + More info for CLI/All GitHub
 - Interactive Test Lab: API contract, flaky RCA, AI eval, release gate
-- Quality Lab: weekly automated suite plus 40 live in-browser checks with timer pill and verdict
+- Quality Lab: 121-check weekly automated suite plus 40 live in-browser checks with timer pill and verdict
 - Sticky page navigation + Email / LinkedIn / Book session; direct Topmate service links and public email

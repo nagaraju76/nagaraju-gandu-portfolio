@@ -22,14 +22,14 @@ internals (contract + fallback only; no spam submissions), employer-confidential
 | # | Type | What is checked | Method |
 |---|---|---|---|
 | 1 | Smoke | Page loads, 200, HTTPS/HSTS | Automated |
-| 2 | Functional | Main + 6 subpage routes, Back/other-subpage buttons, old anchors, deep links, browser Back, exact main-scroll restore, Test Lab 4 checks + Run, Ask chips, resume link | Automated + browser |
+| 2 | Functional | Main + 6 subpage routes, Back/other-subpage buttons, old anchors, deep links, browser Back, exact main-scroll restore, Experience expandable cards (Salesforce open; Amazon/Apna/Gigamon collapsed; Amazon case study inside), Projects top 3 + More info (CLI + All GitHub), Test Lab 4 checks + Run, Ask chips, resume link | Automated + browser |
 | 3 | Content / regression | Metrics (1,370+, 33%→88%, 80%→90%), B.Tech 2018–2022, no "Alexa", no phone number | Automated |
-| 4 | Accessibility (WCAG 2.2 AA) | lang, single h1, heading order per page, alt text, accessible names, labels, autocomplete, aria-pressed, focus-visible, reduced-motion, zoom allowed, skip link, landmarks, live regions, no positive tabindex, contrast ≥4.5:1 (6 colour pairs), tap targets ≥44px incl. Back/subpage buttons | Automated static + browser + manual AT |
+| 4 | Accessibility (WCAG 2.2 AA) | lang, single h1, heading order per page, alt text, accessible names, labels, autocomplete, aria-pressed, focus-visible, reduced-motion, zoom allowed, skip link, landmarks, live regions, no positive tabindex, contrast ≥4.5:1 (6 colour pairs), tap targets ≥44px incl. Back/subpage buttons and disclosure controls, aria-expanded/aria-controls, keyboard operation, no-JS/print detail availability | Automated static + browser + manual AT |
 | 5 | SEO / social | Title, description, Open Graph, Twitter card, canonical, robots.txt, sitemap.xml, og:image loads | Automated |
 | 6 | Performance | HTML/CSS budgets, median load time (3 runs), cache headers, font preconnect/swap, PDF size | Automated |
 | 7 | Security | CSP, nosniff, Referrer-Policy, clickjacking, mixed content, rel=noopener, HTTPS form, honeypot, key present (never logged) | Automated |
 | 8 | Form / API contract | Required fields, fallbacks (Gmail/mailto/copy), toast/status, failure handling, no fake success | Automated static + manual submit |
-| 9 | Responsive | Viewport, breakpoints, no horizontal overflow on main/every subpage (desktop + mobile), sticky nav fit | Automated + browser device matrix |
+| 9 | Responsive | Viewport, breakpoints, no horizontal overflow on main/every subpage (desktop + mobile), expandable-card/Projects reflow, sticky nav fit | Automated + browser device matrix |
 | 10 | Compatibility | HTML5 doctype, UTF-8, no obsolete tags; browser matrix below | Automated + manual |
 | 11 | Error handling | Unknown path → 404, assets load | Automated |
 | 12 | Link integrity | Every external HTTPS link reachable (bot walls = WARN, verified manually) | Automated |
