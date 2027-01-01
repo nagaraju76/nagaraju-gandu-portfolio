@@ -195,6 +195,21 @@ def main():
           and "false positive, false negative, framework issue or product issue" in amazon_segment,
           "shared disclosure handler + case study inside Amazon detail")
 
+    project_cards=re.findall(r'data-project-card="([^"]+)" data-default-expanded="([^"]+)"',html)
+    project_wiring=all(f'id="project-{name}-toggle"' in html and
+                       f'aria-controls="project-{name}-detail"' in html and
+                       f'id="project-{name}-detail"' in html
+                       for name in ["playwright","api-contract","agentic","cli","all-github"])
+    project_links=all(x in html for x in [
+        "playwright-python-ui-automation","api-contract-automation-python","agentic-testing-lab",
+        "cli-automation-python",'href="https://github.com/nagaraju76"',"What it checks / proves:",
+        "Open repository","Tap to expand","Tap to collapse"])
+    check("F50","Functional","Projects: every card click-expands to detail + GitHub link, collapsed by default",
+          project_cards==[("playwright","false"),("api-contract","false"),("agentic","false"),
+                          ("cli","false"),("all-github","false")]
+          and project_wiring and project_links,
+          f"project cards/defaults: {project_cards}")
+
     # Accessibility (WCAG 2.2 AA, static checks)
     check("A01","Accessibility","<html lang> set",bool(re.search(r'<html[^>]+lang="[a-z-]+',html)))
     check("A02","Accessibility","Exactly one <h1>",sum(1 for h in doc.headings if h[0]==1)==1)
@@ -247,7 +262,7 @@ def main():
 
     disclosure_buttons=[a for a,t in doc.buttons if "data-disclosure-toggle" in a]
     check("A29","Accessibility","Expandable controls are native buttons with aria, focus and >=44px targets",
-          len(disclosure_buttons)==5
+          len(disclosure_buttons)==10
           and all(a.get("type")=="button" and a.get("aria-expanded") in ("true","false")
                   and a.get("aria-controls") in doc.ids for a in disclosure_buttons)
           and ".job-toggle:focus-visible" in css and ".projects-more-toggle:focus-visible" in css
@@ -256,14 +271,26 @@ def main():
           and bool(re.search(r"\.projects-more-toggle\{[^}]*min-height:56px",css))
           and "@media(prefers-reduced-motion:reduce){.job-chevron{transition:none}}" in css,
           f"{len(disclosure_buttons)} disclosure buttons · job header 96px · action 48px · More info 56px")
-    detail_panels=[a for t,a in doc.tags if "job-detail" in a.get("class","").split() or "projects-more" in a.get("class","").split()]
+    detail_panels=[a for t,a in doc.tags if {"job-detail","project-detail","projects-more"} & set(a.get("class","").split())]
     check("A30","Accessibility","Collapsed detail stays in DOM and readable without JS / in print",
-          len(detail_panels)==5 and all("hidden" not in a for a in detail_panels)
+          len(detail_panels)==10 and all("hidden" not in a for a in detail_panels)
           and all(x in text for x in ["Enterprise application quality","Owned quality for podcast",
                                       "Built API + UI frameworks","Tested network-security products",
                                       "Making a flaky suite trustworthy again","CLI Automation"])
           and ".job-detail[hidden],.projects-more[hidden]{display:block!important}" in css,
-          "5 detail regions ship expanded in markup; JS applies defaults; print expands all")
+          "10 detail regions ship expanded in markup; JS applies defaults; print expands all")
+
+    project_buttons=[a for a,t in doc.buttons if "project-toggle" in a.get("class","").split()]
+    check("A31","Accessibility","Project cards: native aria buttons, focus, >=44px, no-JS/print detail",
+          len(project_buttons)==5
+          and all(a.get("type")=="button" and a.get("aria-expanded") in ("true","false")
+                  and a.get("aria-controls") in doc.ids for a in project_buttons)
+          and ".project-toggle:focus-visible" in css
+          and bool(re.search(r"\.project-toggle\{[^}]*min-height:132px",css))
+          and bool(re.search(r"\.project-action\{[^}]*min-height:48px",css))
+          and ".project-detail[hidden]{display:block!important}" in css
+          and ".gh-card.project-card:hover p{color:var(--ink2)}" in css,
+          "5 project toggles · header 132px desktop / 44px floor mobile · action 48px")
 
     # SEO / social
     title=re.search(r"<title>(.*?)</title>",html,re.S)
@@ -328,6 +355,12 @@ def main():
           and ".job-toggle{grid-template-columns:minmax(0,1fr);min-height:44px}" in css
           and ".projects-more-grid{grid-template-columns:minmax(0,1fr)}" in css,
           "desktop top-3 grid; phone single-column cards/projects")
+
+    check("R08","Responsive","Expandable project cards reflow single-column on phones",
+          ".projects-top-grid,.projects-more-grid{align-items:start}" in css
+          and ".project-toggle{grid-template-columns:minmax(0,1fr);min-height:44px}" in css
+          and ".projects-more-grid{grid-template-columns:minmax(0,1fr)}" in css,
+          "top-3 and More-info project cards stack without sideways scroll")
 
     # Error handling
     st,_,_,_=fetch(base+"/this-page-does-not-exist-quality-lab")

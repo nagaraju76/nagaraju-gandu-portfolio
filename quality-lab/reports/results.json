@@ -1,17 +1,17 @@
 {
   "target": "https://nagaraju-gandu-portfolio.vercel.app",
-  "run_at_utc": "2027-01-01T03:29:49.861320+00:00",
+  "run_at_utc": "2027-01-01T03:34:28.827342+00:00",
   "summary": {
-    "total": 121,
-    "pass": 115,
+    "total": 124,
+    "pass": 118,
     "warn": 6,
     "fail": 0,
-    "pass_rate_pct": 95.0
+    "pass_rate_pct": 95.2
   },
   "by_category": {
     "Functional": {
-      "total": 27,
-      "pass": 27,
+      "total": 28,
+      "pass": 28,
       "warn": 0,
       "fail": 0
     },
@@ -22,8 +22,8 @@
       "fail": 0
     },
     "Accessibility": {
-      "total": 27,
-      "pass": 27,
+      "total": 28,
+      "pass": 28,
       "warn": 0,
       "fail": 0
     },
@@ -52,8 +52,8 @@
       "fail": 0
     },
     "Responsive": {
-      "total": 5,
-      "pass": 5,
+      "total": 6,
+      "pass": 6,
       "warn": 0,
       "fail": 0
     },
@@ -271,7 +271,7 @@
       "category": "Functional",
       "name": "Duplicate IDs: none",
       "status": "PASS",
-      "detail": "108 ids"
+      "detail": "118 ids"
     },
     {
       "id": "F39",
@@ -327,7 +327,7 @@
       "category": "Content",
       "name": "Displayed weekly-suite total is consistent everywhere",
       "status": "PASS",
-      "detail": "totals shown: ['121']"
+      "detail": "totals shown: ['124']"
     },
     {
       "id": "F47",
@@ -349,6 +349,13 @@
       "name": "Disclosure JS toggles aria/hidden/label; Amazon case study stays in expanded detail",
       "status": "PASS",
       "detail": "shared disclosure handler + case study inside Amazon detail"
+    },
+    {
+      "id": "F50",
+      "category": "Functional",
+      "name": "Projects: every card click-expands to detail + GitHub link, collapsed by default",
+      "status": "PASS",
+      "detail": "project cards/defaults: [('playwright', 'false'), ('api-contract', 'false'), ('agentic', 'false'), ('cli', 'false'), ('all-github', 'false')]"
     },
     {
       "id": "A01",
@@ -397,7 +404,7 @@
       "category": "Accessibility",
       "name": "Every button has an accessible name",
       "status": "PASS",
-      "detail": "36 buttons"
+      "detail": "41 buttons"
     },
     {
       "id": "A08",
@@ -516,7 +523,7 @@
       "category": "Accessibility",
       "name": "Heading outline clean on main and every subpage",
       "status": "PASS",
-      "detail": "main:13h/0skip experience:15h/0skip projects:2h/0skip test-lab:2h/0skip built:4h/0skip mentoring:3h/0skip quality:5h/0skip"
+      "detail": "main:13h/0skip experience:15h/0skip projects:7h/0skip test-lab:2h/0skip built:4h/0skip mentoring:3h/0skip quality:5h/0skip"
     },
     {
       "id": "A28",
@@ -530,14 +537,21 @@
       "category": "Accessibility",
       "name": "Expandable controls are native buttons with aria, focus and >=44px targets",
       "status": "PASS",
-      "detail": "5 disclosure buttons \u00b7 job header 96px \u00b7 action 48px \u00b7 More info 56px"
+      "detail": "10 disclosure buttons \u00b7 job header 96px \u00b7 action 48px \u00b7 More info 56px"
     },
     {
       "id": "A30",
       "category": "Accessibility",
       "name": "Collapsed detail stays in DOM and readable without JS / in print",
       "status": "PASS",
-      "detail": "5 detail regions ship expanded in markup; JS applies defaults; print expands all"
+      "detail": "10 detail regions ship expanded in markup; JS applies defaults; print expands all"
+    },
+    {
+      "id": "A31",
+      "category": "Accessibility",
+      "name": "Project cards: native aria buttons, focus, >=44px, no-JS/print detail",
+      "status": "PASS",
+      "detail": "5 project toggles \u00b7 header 132px desktop / 44px floor mobile \u00b7 action 48px"
     },
     {
       "id": "S01",
@@ -628,21 +642,21 @@
       "category": "Performance",
       "name": "Self-contained home HTML < 300 KB",
       "status": "PASS",
-      "detail": "35 KB"
+      "detail": "36 KB"
     },
     {
       "id": "P02",
       "category": "Performance",
       "name": "CSS (inline or style.css) < 150 KB",
       "status": "PASS",
-      "detail": "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap+style.css+style-extra.css: 119 KB"
+      "detail": "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap+style.css+style-extra.css: 122 KB"
     },
     {
       "id": "P03",
       "category": "Performance",
       "name": "Median TTFB+download < 2.5s (3 runs)",
       "status": "PASS",
-      "detail": "median 0.62s runs [0.5, 0.62, 0.67]"
+      "detail": "median 0.55s runs [0.7, 0.45, 0.55]"
     },
     {
       "id": "P04",
@@ -768,7 +782,7 @@
       "category": "Responsive",
       "name": "CSS media queries for breakpoints (>=5)",
       "status": "PASS",
-      "detail": "69 media queries"
+      "detail": "71 media queries"
     },
     {
       "id": "R03",
@@ -804,6 +818,13 @@
       "name": "Experience cards and Projects top 3 reflow without sideways scroll",
       "status": "PASS",
       "detail": "desktop top-3 grid; phone single-column cards/projects"
+    },
+    {
+      "id": "R08",
+      "category": "Responsive",
+      "name": "Expandable project cards reflow single-column on phones",
+      "status": "PASS",
+      "detail": "top-3 and More-info project cards stack without sideways scroll"
     },
     {
       "id": "E01",

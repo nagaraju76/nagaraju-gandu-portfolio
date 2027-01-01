@@ -4,7 +4,7 @@
    rotating "discover this" tip on screen wherever they scroll. Nothing
    is faked: every result below is measured from the live DOM, and the
    verdict distinguishes this in-browser subset from the full weekly
-   121-check automated suite. */
+   124-check automated suite. */
 (function(){
   "use strict";
   var btn = document.getElementById("qrun-btn");
@@ -111,12 +111,20 @@
         });
       var more = one("#projects-more-toggle");
       var morePanel = one("#projects-more");
-      var top = all("[data-projects-top] .gh-card").map(function(a){ return a.getAttribute("href") || ""; });
-      var projectsOk = top.length === 3 && top[2].indexOf("agentic-testing-lab") > -1 &&
+      var top = all("[data-projects-top] [data-project-card]").map(function(c){ return c.getAttribute("data-project-card"); });
+      var projectCards = all("[data-project-card]");
+      var projectCardsOk = projectCards.length === 5 && projectCards.every(function(card){
+        var btn = card.querySelector("[data-disclosure-toggle]");
+        var panel = btn && document.getElementById(btn.getAttribute("aria-controls") || "");
+        return card.getAttribute("data-default-expanded") === "false" && btn && panel &&
+          btn.getAttribute("aria-expanded") === String(!panel.hidden) &&
+          !!panel.querySelector('a[href^="https://github.com/nagaraju76"]');
+      });
+      var projectsOk = top.join(",") === "playwright,api-contract,agentic" && projectCardsOk &&
         more && morePanel && more.getAttribute("aria-expanded") === String(!morePanel.hidden) &&
         !!morePanel.querySelector('a[href*="cli-automation-python"]');
       return ok(oldOk && restoreOk && jobsOk && defaultsOk && projectsOk,
-        "Routes/restore wired; Salesforce defaults open, 3 roles default collapsed, Projects top 3 + More info state matches its panel",
+        "Routes/restore wired; Salesforce defaults open, roles/projects default collapsed, Projects top 3 + More info state matches its panel",
         "Route, scroll-restore, experience-card or Projects More info wiring is inconsistent"); }},
     /* Content regression */
     {cat:"Content regression", name:"Name headline reads “Nagaraju Gandu”", run:function(){
@@ -125,8 +133,8 @@
         "Hero headline is intact", "Hero headline changed or missing"); }},
     {cat:"Content regression", name:"Salesforce, ex-Amazon and latest suite result are stated", run:function(){
       var t = pageText();
-      return ok(t.indexOf("Salesforce") > -1 && t.indexOf("Amazon") > -1 && t.indexOf("115/121") > -1,
-        "Both employers and 115/121 are named across main + subpages", "An employer name or the suite result is missing"); }},
+      return ok(t.indexOf("Salesforce") > -1 && t.indexOf("Amazon") > -1 && t.indexOf("118/124") > -1,
+        "Both employers and 118/124 are named across main + subpages", "An employer name or the suite result is missing"); }},
     {cat:"Content regression", name:"No placeholder or lorem-ipsum text", run:function(){
       var t = pageText().toLowerCase();
       return ok(t.indexOf("lorem ipsum") === -1 && t.indexOf("todo:") === -1,
@@ -286,13 +294,14 @@
       var backH = targetH(one("#page-quality [data-back-main]"));
       var subH = targetH(one("#page-quality [data-subpage-link]"));
       var jobH = Math.min.apply(null, all(".job-toggle").map(targetH));
+      var projectH = Math.min.apply(null, all(".project-toggle").map(targetH));
       var moreH = targetH(one("#projects-more-toggle"));
-      return ok(runH >= 48 && bookH >= 44 && backH >= 44 && subH >= 44 && jobH >= 44 && moreH >= 44,
+      return ok(runH >= 48 && bookH >= 44 && backH >= 44 && subH >= 44 && jobH >= 44 && projectH >= 44 && moreH >= 44,
         "Run " + runH + "px, Book " + bookH + "px, Back " + backH + "px, subpage " + subH +
-          "px, experience cards " + jobH + "px, More info " + moreH + "px",
+          "px, experience cards " + jobH + "px, project cards " + projectH + "px, More info " + moreH + "px",
         "A key tap target is too small (run " + runH + "px, book " + bookH +
           "px, back " + backH + "px, subpage " + subH + "px, experience " + jobH +
-          "px, More info " + moreH + "px)"); }},
+          "px, projects " + projectH + "px, More info " + moreH + "px)"); }},
     /* Compatibility */
     {cat:"Compatibility", name:"Your browser supports the layout engine used", run:function(){
       var grid = !!(window.CSS && CSS.supports && CSS.supports("display:grid"));
@@ -581,7 +590,7 @@
       "</div>" +
       "<div class=\"qresult-foot\">" +
         "<p>Live: " + total + " checks on this page, in your browser. " +
-        "Full suite: 121 checks auto-run weekly; latest results auto-update on this page (latest 115/121, 0 failures, 6 Topmate warnings): " +
+        "Full suite: 124 checks auto-run weekly; latest results auto-update on this page (latest 118/124, 0 failures, 6 Topmate warnings): " +
         "<a href=\"https://github.com/nagaraju76/nagaraju-gandu-portfolio/tree/main/quality-lab\" target=\"_blank\" rel=\"noopener\">test plan, suite &amp; full results ↗</a></p>" +
         "<button class=\"qrun-again\" id=\"qrun-again\" type=\"button\">▶ Run them on this page again</button>" +
       "</div>";

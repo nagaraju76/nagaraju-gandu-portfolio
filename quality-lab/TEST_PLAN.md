@@ -22,7 +22,7 @@ internals (contract + fallback only; no spam submissions), employer-confidential
 | # | Type | What is checked | Method |
 |---|---|---|---|
 | 1 | Smoke | Page loads, 200, HTTPS/HSTS | Automated |
-| 2 | Functional | Main + 6 subpage routes, Back/other-subpage buttons, old anchors, deep links, browser Back, exact main-scroll restore, Experience expandable cards (Salesforce open; Amazon/Apna/Gigamon collapsed; Amazon case study inside), Projects top 3 + More info (CLI + All GitHub), Test Lab 4 checks + Run, Ask chips, resume link | Automated + browser |
+| 2 | Functional | Main + 6 subpage routes, Back/other-subpage buttons, old anchors, deep links, browser Back, exact main-scroll restore, Experience expandable cards (Salesforce open; Amazon/Apna/Gigamon collapsed; Amazon case study inside), Projects top 3 click-to-expand cards + More info (CLI + All GitHub expandable cards), Test Lab 4 checks + Run, Ask chips, resume link | Automated + browser |
 | 3 | Content / regression | Metrics (1,370+, 33%→88%, 80%→90%), B.Tech 2018–2022, no "Alexa", no phone number | Automated |
 | 4 | Accessibility (WCAG 2.2 AA) | lang, single h1, heading order per page, alt text, accessible names, labels, autocomplete, aria-pressed, focus-visible, reduced-motion, zoom allowed, skip link, landmarks, live regions, no positive tabindex, contrast ≥4.5:1 (6 colour pairs), tap targets ≥44px incl. Back/subpage buttons and disclosure controls, aria-expanded/aria-controls, keyboard operation, no-JS/print detail availability | Automated static + browser + manual AT |
 | 5 | SEO / social | Title, description, Open Graph, Twitter card, canonical, robots.txt, sitemap.xml, og:image loads | Automated |

@@ -535,7 +535,7 @@ footer .sign a{white-space:nowrap;word-break:normal;overflow-wrap:normal;
    The visitor presses one button; real checks run against this page as
    loaded on their device over ~30 seconds while a sticky dock keeps the
    countdown on screen wherever they scroll. The verdict lands back here.
-   This live run is a subset — the full 121-check suite stays a weekly
+   This live run is a subset — the full 124-check suite stays a weekly
    automated suite, and the copy says so plainly. */
 .qrun{grid-column:1/-1;background:#050505;color:#fff;border:2px solid #050505;
   box-shadow:10px 10px 0 var(--blue);padding:30px}
@@ -926,3 +926,32 @@ html{scroll-behavior:auto}
 }
 @media(prefers-reduced-motion:reduce){.job-chevron{transition:none}}
 @media print{.job-detail[hidden],.projects-more[hidden]{display:block!important}.job-action,.projects-more-toggle{display:none!important}}
+/* Project cards use the same click-to-expand pattern as Experience. */
+.projects-top-grid,.projects-more-grid{align-items:start}
+.gh-card.project-card{display:block;padding:0;overflow:hidden}
+.gh-card.project-card:hover{background:#fff;color:var(--ink);transform:none;box-shadow:none}
+.gh-card.project-card:hover p{color:var(--ink2)}
+.gh-card.project-card:hover .gh-stack{color:var(--blue,#0047e0)}
+.project-card-heading{margin:0}
+.project-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;width:100%;min-height:132px;padding:17px 18px;border:0;background:#fff;color:var(--ink);text-align:left}
+.project-toggle:hover{background:var(--blue-pale,#eaf1ff)}
+.project-toggle:focus-visible{outline:3px solid var(--blue,#0047e0);outline-offset:-3px}
+.project-summary{display:block;min-width:0}
+.project-name{display:block;font-family:Archivo,sans-serif;font-size:16px;font-weight:900;line-height:1.3}
+.project-line{display:block;color:var(--muted);font-family:"Public Sans",sans-serif;font-size:13.5px;font-weight:500;line-height:1.5;margin-top:4px}
+.project-summary .gh-stack{margin-top:9px}
+.project-action{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:9px 11px;border:1.5px solid var(--ink);background:#fff;font-family:"Public Sans",sans-serif;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+.project-toggle[aria-expanded="true"] .job-chevron{transform:rotate(180deg)}
+.project-detail{padding:2px 18px 18px;border-top:1px dashed var(--line);color:var(--ink2);font-size:14.5px;line-height:1.6}
+.project-detail[hidden]{display:none!important}
+.project-detail p{margin:14px 0 0;color:var(--ink2);font-size:14.5px}
+.project-detail ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.project-detail li{padding-left:24px;position:relative}
+.project-detail li::before{content:"✓";position:absolute;left:0;color:var(--blue,#0047e0);font-weight:900}
+.project-github{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:16px;padding:11px 15px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:800;text-decoration:none}
+.project-github:hover{background:var(--blue,#0047e0);border-color:var(--blue,#0047e0)}
+@media(max-width:560px){
+  .project-toggle{grid-template-columns:minmax(0,1fr);min-height:44px}
+  .project-action{justify-self:start}
+}
+@media print{.project-detail[hidden]{display:block!important}.project-action{display:none!important}}

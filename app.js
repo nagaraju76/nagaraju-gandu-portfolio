@@ -2,7 +2,7 @@
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Expandable experience cards + Projects More info.
+  /* Expandable experience/project cards + Projects More info.
      Markup ships expanded so every detail is readable without JS;
      this applies each control's intended default state, then toggles
      aria-expanded, hidden and the visible hint together. Native
@@ -12,7 +12,7 @@
     Array.prototype.forEach.call(toggles,function(btn){
       var panel = document.getElementById(btn.getAttribute("aria-controls") || "");
       if(!panel) return;
-      var card = btn.closest ? btn.closest("[data-job-card]") : null;
+      var card = btn.closest ? btn.closest("[data-job-card],[data-project-card]") : null;
       var label = btn.querySelector("[data-toggle-label]");
       function setExpanded(expanded){
         btn.setAttribute("aria-expanded", expanded ? "true" : "false");

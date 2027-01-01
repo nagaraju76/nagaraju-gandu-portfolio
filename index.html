@@ -297,14 +297,14 @@
       <div>
         <div class="no">06 — Quality Lab · the special bit at the end</div>
         <h2 id="quality-teaser-heading">This portfolio, <em class="serif">tested like a product.</em> <span class="passed-stamp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>PASSED</span></h2>
-        <p><b>121 checks, 11 test types.</b> Tests auto-run weekly and the latest results auto-update on the Quality Lab page. You can also run 40 of them here, live, in your browser.</p>
+        <p><b>124 checks, 11 test types.</b> Tests auto-run weekly and the latest results auto-update on the Quality Lab page. You can also run 40 of them here, live, in your browser.</p>
         <div class="teaser-actions">
           <a class="btn btn-bright" href="#/quality" data-run-quality>▶ Run 40 tests live</a>
           <a class="btn btn-ghost-light" href="#/quality">Open Quality Lab →</a>
         </div>
       </div>
-      <div class="quality-teaser-score" aria-label="Latest weekly suite result: 115 of 121 passing, zero failures, six warnings">
-        <b>115/121</b><span>passing · 0 failures</span><small>6 Topmate bot-wall warnings · auto-run weekly</small>
+      <div class="quality-teaser-score" aria-label="Latest weekly suite result: 118 of 124 passing, zero failures, six warnings">
+        <b>118/124</b><span>passing · 0 failures</span><small>6 Topmate bot-wall warnings · auto-run weekly</small>
       </div>
     </div>
   </section>
@@ -450,25 +450,46 @@
   <section id="projects" aria-labelledby="projects-heading">
     <div class="sec-head">
       <div><div class="no">Projects page · Open source</div><h2 id="projects-heading">Test projects, <em class="serif">open for inspection.</em></h2></div>
-      <p>Top 3 first: UI automation, API contracts and AI-assisted testing with human verification. More info reveals the CLI project and every GitHub link.</p>
+      <p>Top 3 first: UI automation, API contracts and AI-assisted testing with human verification. Tap any project card to expand what it checks and open its GitHub link. More info reveals the CLI project and every GitHub link.</p>
     </div>
   <section class="gh-early" aria-label="Open-source test projects" style="padding-top:8px">
     <div class="gh-head">
       <h3>Top 3 open-source test projects — proof, up front</h3>
     </div>
     <div class="gh-grid projects-top-grid" data-projects-top="3">
-      <a class="gh-card" href="https://github.com/nagaraju76/playwright-python-ui-automation" target="_blank" rel="noopener" aria-label="Playwright Python UI Automation on GitHub" title="Playwright Python UI Automation on GitHub">
-        <span><b>Playwright Python UI Automation</b><p>Page objects, fixtures &amp; parallel UI checks in Python.</p><span class="gh-stack">Python · Playwright · Pytest</span></span>
-        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
-      </a>
-      <a class="gh-card" href="https://github.com/nagaraju76/api-contract-automation-python" target="_blank" rel="noopener" aria-label="API Contract Automation on GitHub" title="API Contract Automation on GitHub">
-        <span><b>API Contract Automation</b><p>Schema &amp; contract checks that catch breaking API changes.</p><span class="gh-stack">Python · REST APIs · schema &amp; contract checks</span></span>
-        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
-      </a>
-      <a class="gh-card" href="https://github.com/nagaraju76/agentic-testing-lab" target="_blank" rel="noopener" aria-label="Agentic Testing Lab on GitHub" title="Agentic Testing Lab on GitHub">
-        <span><b>Agentic Testing Lab</b><p>AI-assisted test generation with human verification gates.</p><span class="gh-stack">Python · AI agents · human verification</span></span>
-        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
-      </a>
+      <article class="gh-card project-card" data-project-card="playwright" data-default-expanded="false">
+        <h4 class="project-card-heading"><button class="project-toggle" id="project-playwright-toggle" type="button" aria-expanded="true" aria-controls="project-playwright-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="project-summary"><span class="project-name">Playwright Python UI Automation</span><span class="project-line">Page objects, fixtures &amp; parallel UI checks in Python.</span><span class="gh-stack">Python · Playwright · Pytest</span></span>
+          <span class="project-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h4>
+        <div class="project-detail" id="project-playwright-detail" role="region" aria-labelledby="project-playwright-toggle">
+          <p><b>What it checks / proves:</b> Browser flows still work end to end, with maintainable page objects instead of brittle one-off scripts.</p>
+          <ul><li>User journeys exercised through the real UI</li><li>Fixtures keep setup repeatable and test data controlled</li><li>Parallel checks shorten the feedback loop</li></ul>
+          <a class="project-github" href="https://github.com/nagaraju76/playwright-python-ui-automation" target="_blank" rel="noopener" aria-label="Playwright Python UI Automation on GitHub" title="Playwright Python UI Automation on GitHub"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>Open repository ↗</a>
+        </div>
+      </article>
+      <article class="gh-card project-card" data-project-card="api-contract" data-default-expanded="false">
+        <h4 class="project-card-heading"><button class="project-toggle" id="project-api-contract-toggle" type="button" aria-expanded="true" aria-controls="project-api-contract-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="project-summary"><span class="project-name">API Contract Automation</span><span class="project-line">Schema &amp; contract checks that catch breaking API changes.</span><span class="gh-stack">Python · REST APIs · schema &amp; contract checks</span></span>
+          <span class="project-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h4>
+        <div class="project-detail" id="project-api-contract-detail" role="region" aria-labelledby="project-api-contract-toggle">
+          <p><b>What it checks / proves:</b> API responses keep the shape and rules clients depend on, so breaking changes surface before release.</p>
+          <ul><li>Status codes, payloads and schemas validated</li><li>Business rules checked beyond a bare 200 response</li><li>Contract drift caught as a test failure, not a customer bug</li></ul>
+          <a class="project-github" href="https://github.com/nagaraju76/api-contract-automation-python" target="_blank" rel="noopener" aria-label="API Contract Automation on GitHub" title="API Contract Automation on GitHub"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>Open repository ↗</a>
+        </div>
+      </article>
+      <article class="gh-card project-card" data-project-card="agentic" data-default-expanded="false">
+        <h4 class="project-card-heading"><button class="project-toggle" id="project-agentic-toggle" type="button" aria-expanded="true" aria-controls="project-agentic-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="project-summary"><span class="project-name">Agentic Testing Lab</span><span class="project-line">AI-assisted test generation with human verification gates.</span><span class="gh-stack">Python · AI agents · human verification</span></span>
+          <span class="project-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h4>
+        <div class="project-detail" id="project-agentic-detail" role="region" aria-labelledby="project-agentic-toggle">
+          <p><b>What it checks / proves:</b> AI can draft useful tests and analysis, but a human gate decides what is trusted and merged.</p>
+          <ul><li>AI-generated cases reviewed before they count as coverage</li><li>Failure analysis checked against real evidence</li><li>Human verification stays in the release decision</li></ul>
+          <a class="project-github" href="https://github.com/nagaraju76/agentic-testing-lab" target="_blank" rel="noopener" aria-label="Agentic Testing Lab on GitHub" title="Agentic Testing Lab on GitHub"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>Open repository ↗</a>
+        </div>
+      </article>
     </div>
     <button class="projects-more-toggle" id="projects-more-toggle" type="button" aria-expanded="true" aria-controls="projects-more" data-disclosure-toggle data-default-expanded="false" data-expanded-label="Show less ↑" data-collapsed-label="More info →">
       <span><span data-toggle-label>Show less ↑</span><small>CLI Automation + all GitHub projects</small></span>
@@ -476,14 +497,28 @@
     </button>
     <div class="projects-more" id="projects-more" role="region" aria-labelledby="projects-more-toggle">
       <div class="projects-more-grid">
-      <a class="gh-card" href="https://github.com/nagaraju76/cli-automation-python" target="_blank" rel="noopener" aria-label="CLI Automation on GitHub" title="CLI Automation on GitHub">
-        <span><b>CLI Automation</b><p>Command-line tests for exit codes, output &amp; edge cases.</p><span class="gh-stack">Python · CLI · exit-code &amp; output checks</span></span>
-        <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
-      </a>
-        <a class="gh-card" href="https://github.com/nagaraju76" target="_blank" rel="noopener" aria-label="All Nagaraju Gandu projects on GitHub" title="GitHub profile">
-          <span><b>All GitHub projects</b><p>Every public repository, including the portfolio Quality Lab.</p><span class="gh-stack">github.com/nagaraju76</span></span>
-          <span class="gh-go" aria-hidden="true"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>↗</span>
-        </a>
+      <article class="gh-card project-card" data-project-card="cli" data-default-expanded="false">
+        <h4 class="project-card-heading"><button class="project-toggle" id="project-cli-toggle" type="button" aria-expanded="true" aria-controls="project-cli-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="project-summary"><span class="project-name">CLI Automation</span><span class="project-line">Command-line tests for exit codes, output &amp; edge cases.</span><span class="gh-stack">Python · CLI · exit-code &amp; output checks</span></span>
+          <span class="project-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h4>
+        <div class="project-detail" id="project-cli-detail" role="region" aria-labelledby="project-cli-toggle">
+          <p><b>What it checks / proves:</b> Command-line tools behave correctly for scripts and operators, including the failure paths.</p>
+          <ul><li>Exit codes match success and failure outcomes</li><li>Output text checked for the signals users rely on</li><li>Edge cases covered beyond the happy path</li></ul>
+          <a class="project-github" href="https://github.com/nagaraju76/cli-automation-python" target="_blank" rel="noopener" aria-label="CLI Automation on GitHub" title="CLI Automation on GitHub"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>Open repository ↗</a>
+        </div>
+      </article>
+      <article class="gh-card project-card" data-project-card="all-github" data-default-expanded="false">
+        <h4 class="project-card-heading"><button class="project-toggle" id="project-all-github-toggle" type="button" aria-expanded="true" aria-controls="project-all-github-detail" data-disclosure-toggle data-expanded-label="Tap to collapse" data-collapsed-label="Tap to expand">
+          <span class="project-summary"><span class="project-name">All GitHub projects</span><span class="project-line">Every public repository, including the portfolio Quality Lab.</span><span class="gh-stack">github.com/nagaraju76</span></span>
+          <span class="project-action"><span data-toggle-label>Tap to collapse</span><span class="job-chevron" aria-hidden="true">▾</span></span>
+        </button></h4>
+        <div class="project-detail" id="project-all-github-detail" role="region" aria-labelledby="project-all-github-toggle">
+          <p><b>What it checks / proves:</b> The full public proof set in one place — automation projects plus this portfolio and its Quality Lab.</p>
+          <ul><li>All four focused test repositories</li><li>Portfolio source and weekly Quality Lab suite</li><li>Results and test plan kept with the code</li></ul>
+          <a class="project-github" href="https://github.com/nagaraju76" target="_blank" rel="noopener" aria-label="All Nagaraju Gandu projects on GitHub" title="All Nagaraju Gandu projects on GitHub"><svg class="brand-ico" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>Open GitHub profile ↗</a>
+        </div>
+      </article>
       </div>
       <p class="projects-more-note">Four focused repositories in total: UI automation, API contracts, CLI checks and AI-assisted testing with human verification.</p>
     </div>
@@ -623,7 +658,7 @@
   <section class="quality" id="quality" aria-labelledby="quality-heading">
     <div class="sec-head">
       <div><div class="no">Quality Lab page · the special bit</div><h2 id="quality-heading">This portfolio page, <em class="serif">tested.</em> <span class="passed-stamp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>PASSED</span></h2></div>
-      <p><b>This portfolio page</b> is tested like a real product: <b>121 checks, 11 test types</b>. Tests auto-run weekly; latest results auto-update below on this page. Now run 40 here, live.</p>
+      <p><b>This portfolio page</b> is tested like a real product: <b>124 checks, 11 test types</b>. Tests auto-run weekly; latest results auto-update below on this page. Now run 40 here, live.</p>
     </div>
     <div class="quality-grid">
       <div class="qrun" id="qrun">
@@ -636,7 +671,7 @@
               <li><b>40</b> live checks</li>
               <li><b>~30 sec</b> countdown</li>
               <li><b>11</b> test types</li>
-              <li><b>121-check</b> weekly suite</li>
+              <li><b>124-check</b> weekly suite</li>
               <li><b>↻ Tests auto-run weekly</b> · results auto-update on this page</li>
             </ul>
           </div>
@@ -674,7 +709,7 @@
 
       <div class="quality-verdict">
         <p class="q-tag">Latest weekly auto-run · results auto-updated on this page</p>
-        <p class="quality-headline"><span class="q-big">115/121</span> passing on this portfolio page · <b>0 failures</b> · 6 warnings — Topmate blocks automated link checks (fine for humans) · identical twice in a row · <b>tests auto-run every Monday; latest results auto-update here.</b></p>
+        <p class="quality-headline"><span class="q-big">118/124</span> passing on this portfolio page · <b>0 failures</b> · 6 warnings — Topmate blocks automated link checks (fine for humans) · identical twice in a row · <b>tests auto-run every Monday; latest results auto-update here.</b></p>
       </div>
       <div class="quality-table-wrap">
         <h3>What is tested on this page</h3>
@@ -684,14 +719,14 @@
             <tr><th scope="col">Test type</th><th scope="col" class="q-result">Result</th><th scope="col">Status</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Functional</th><td class="q-result">27/27</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Functional</th><td class="q-result">28/28</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Content regression</th><td class="q-result">12/12</td><td class="q-status q-pass">✓ Pass</td></tr>
-            <tr><th scope="row">Accessibility (WCAG 2.2 AA)</th><td class="q-result">27/27</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Accessibility (WCAG 2.2 AA)</th><td class="q-result">28/28</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">SEO &amp; social</th><td class="q-result">12/12</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Performance</th><td class="q-result">6/6</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Security</th><td class="q-result">9/9</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Form / API contract</th><td class="q-result">4/4</td><td class="q-status q-pass">✓ Pass</td></tr>
-            <tr><th scope="row">Responsive</th><td class="q-result">5/5</td><td class="q-status q-pass">✓ Pass</td></tr>
+            <tr><th scope="row">Responsive</th><td class="q-result">6/6</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Compatibility</th><td class="q-result">2/2</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Error handling</th><td class="q-result">2/2</td><td class="q-status q-pass">✓ Pass</td></tr>
             <tr><th scope="row">Link integrity</th><td class="q-result">9/15</td><td class="q-status q-warn">⚠ 6 warnings</td></tr>
