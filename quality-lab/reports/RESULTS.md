@@ -1,12 +1,12 @@
 # Portfolio Quality Lab — Results
 
 Target: https://nagaraju-gandu-portfolio.vercel.app  
-Run (UTC): 2027-01-01T03:34:28.827342+00:00  
-**118/124 passed (95.2%) · 6 warnings · 0 failures**
+Run (UTC): 2027-01-01T04:08:55.765554+00:00  
+**120/126 passed (95.2%) · 6 warnings · 0 failures**
 
 | Category | Pass | Warn | Fail | Total |
 |---|---:|---:|---:|---:|
-| Functional | 28 | 0 | 0 | 28 |
+| Functional | 30 | 0 | 0 | 30 |
 | Content | 12 | 0 | 0 | 12 |
 | Accessibility | 28 | 0 | 0 | 28 |
 | SEO | 12 | 0 | 0 | 12 |
@@ -22,14 +22,16 @@ Run (UTC): 2027-01-01T03:34:28.827342+00:00
 |---|---|---|---|---|
 | F01 | Functional | Home returns 200 | PASS | 200 |
 | F02 | Functional | HTTPS enforced (HSTS present) | PASS | max-age=63072000; includeSubDomains; preload |
-| F11 | Functional | Section #home exists | PASS |  |
-| F12 | Functional | Section #start exists | PASS |  |
-| F13 | Functional | Section #work exists | PASS |  |
-| F14 | Functional | Section #lab exists | PASS |  |
-| F15 | Functional | Section #experience exists | PASS |  |
-| F16 | Functional | Section #built exists | PASS |  |
-| F17 | Functional | Section #mentoring exists | PASS |  |
-| F18 | Functional | Section #ask exists | PASS |  |
+| F11 | Functional | Section #home exists on the single page | PASS |  |
+| F12 | Functional | Section #start exists on the single page | PASS |  |
+| F13 | Functional | Section #work exists on the single page | PASS |  |
+| F14 | Functional | Section #lab exists on the single page | PASS |  |
+| F15 | Functional | Section #experience exists on the single page | PASS |  |
+| F16 | Functional | Section #projects exists on the single page | PASS |  |
+| F17 | Functional | Section #built exists on the single page | PASS |  |
+| F18 | Functional | Section #mentoring exists on the single page | PASS |  |
+| F19 | Functional | Section #ask exists on the single page | PASS |  |
+| F20 | Functional | Section #quality exists on the single page | PASS |  |
 | F21 | Content | Key content present: Nagaraju Gandu | PASS |  |
 | F22 | Content | Key content present: Salesforce | PASS |  |
 | F23 | Content | Key content present: 1,370+ | PASS |  |
@@ -46,26 +48,26 @@ Run (UTC): 2027-01-01T03:34:28.827342+00:00
 | F34 | Functional | Topmate services link to own landing pages | PASS | 5 direct service links |
 | F35 | Functional | Test Lab has 4 scenario checks + Run button | PASS | 5 scenarios |
 | F36 | Functional | Ask Raju topic chips present (>=5) | PASS | 10 chips |
-| F37 | Functional | All hash routes and in-page anchors resolve | PASS | 111 route/anchor links OK |
-| F38 | Functional | Duplicate IDs: none | PASS | 118 ids |
-| F39 | Functional | Main + 6 subpage page views exist | PASS | ['main', 'experience', 'projects', 'test-lab', 'built', 'mentoring', 'quality'] |
-| F40 | Functional | Deep-link route for every subpage is linked | PASS | experience/projects/test-lab/built/mentoring/quality |
-| F41 | Functional | Back to main page: top + bottom on every subpage | PASS | 12 back buttons |
-| F42 | Functional | Other-subpage buttons: all 6 on every subpage, top + bottom | PASS | 72 subpage buttons |
-| F43 | Functional | Old anchors map to subpages (#lab/#quality/#experience) | PASS | legacy anchor aliases present |
-| F44 | Functional | Deep link + browser Back + exact main-scroll restore wired | PASS | router/history/session return point present |
-| F45 | Functional | Short main page has experience/Test Lab/built/quality teasers | PASS | top teaser blocks present |
-| F46 | Content | Displayed weekly-suite total is consistent everywhere | PASS | totals shown: ['124'] |
+| F37 | Functional | All in-page anchors resolve; no subpage routes remain | PASS | 21 in-page anchor links OK, 0 routed links |
+| F38 | Functional | Duplicate IDs: none | PASS | 102 ids |
+| F39 | Functional | All full sections on one scrolling page, in order, Quality Lab last | PASS | Start > Five Hats > Test Lab > Experience > Projects > Built > Mentoring > Ask > Quality Lab |
+| F40 | Functional | No subpage views, back buttons or teaser-only blocks remain | PASS | 0 page views · 0 back buttons · 0 teasers |
+| F41 | Functional | Top navigation scrolls to sections on this page | PASS | 7 nav anchors: work/lab/experience/projects/built/mentoring/quality |
+| F42 | Functional | Old subpage deep links map to sections (#/experience, #/quality, #/test-lab) | PASS | legacy #/… aliases resolve to single-page sections |
+| F43 | Functional | Old anchors map to sections (#lab/#quality/#experience) | PASS | legacy anchor aliases present |
+| F44 | Functional | Anchor navigation: smooth scroll, scroll-margin, scrollspy, history | PASS | same-page scrolling with active nav marking; Back/Forward handled |
+| F45 | Functional | Quality Lab is the special final section (PASSED stamp, weekly results, 40 live checks) | PASS | final section with stamp + live run; stale 118/124 total gone |
+| F46 | Content | Displayed weekly-suite total is consistent everywhere | PASS | totals shown: ['126'] |
 | F47 | Functional | Experience: 4 expandable cards, Salesforce open and 3 collapsed by default | PASS | cards/defaults: [('salesforce', 'true'), ('amazon', 'false'), ('apna', 'false'), ('gigamon', 'false')] |
 | F48 | Functional | Projects: top 3 first, More info reveals CLI + All GitHub | PASS | top 3: ['playwright-python-ui-automation', 'api-contract-automation-python', 'agentic-testing-lab']; More info panel contains CLI + profile |
 | F49 | Functional | Disclosure JS toggles aria/hidden/label; Amazon case study stays in expanded detail | PASS | shared disclosure handler + case study inside Amazon detail |
 | F50 | Functional | Projects: every card click-expands to detail + GitHub link, collapsed by default | PASS | project cards/defaults: [('playwright', 'false'), ('api-contract', 'false'), ('agentic', 'false'), ('cli', 'false'), ('all-github', 'false')] |
 | A01 | Accessibility | <html lang> set | PASS |  |
 | A02 | Accessibility | Exactly one <h1> | PASS |  |
-| A03 | Accessibility | Heading order has no skipped levels | PASS | 40 headings |
+| A03 | Accessibility | Heading order has no skipped levels | PASS | 32 headings |
 | A04 | Accessibility | Every <img> has alt attribute | PASS | 2 images |
 | A05 | Accessibility | Images declare width/height (no CLS) | PASS |  |
-| A06 | Accessibility | Every link has an accessible name | PASS | 139 links |
+| A06 | Accessibility | Every link has an accessible name | PASS | 49 links |
 | A07 | Accessibility | Every button has an accessible name | PASS | 41 buttons |
 | A08 | Accessibility | Every form field is labelled | PASS | 5 fields, 4 labels |
 | A09 | Accessibility | Autocomplete on name/contact fields | PASS |  |
@@ -75,7 +77,7 @@ Run (UTC): 2027-01-01T03:34:28.827342+00:00
 | A13 | Accessibility | Viewport allows zoom (no user-scalable=no) | PASS | width=device-width, initial-scale=1, viewport-fit=cover |
 | A14 | Accessibility | Skip-to-content link (target exists) | PASS | ->main-content |
 | A15 | Accessibility | Landmarks: header/nav/main/footer | PASS | ['footer', 'header', 'main', 'nav'] |
-| A16 | Accessibility | Live regions for dynamic status (aria-live) | PASS | 8 live regions |
+| A16 | Accessibility | Live regions for dynamic status (aria-live) | PASS | 7 live regions |
 | A17 | Accessibility | No positive tabindex (natural tab order) | PASS |  |
 | A21 | Accessibility | Contrast AA (>=4.5:1): body ink on white | PASS | 20.38:1 |
 | A22 | Accessibility | Contrast AA (>=4.5:1): royal blue on white | PASS | 7.05:1 |
@@ -83,8 +85,8 @@ Run (UTC): 2027-01-01T03:34:28.827342+00:00
 | A24 | Accessibility | Contrast AA (>=4.5:1): muted text on white | PASS | 9.49:1 |
 | A25 | Accessibility | Contrast AA (>=4.5:1): light blue on black | PASS | 8.45:1 |
 | A26 | Accessibility | Contrast AA (>=4.5:1): green on white | PASS | 5.41:1 |
-| A27 | Accessibility | Heading outline clean on main and every subpage | PASS | main:13h/0skip experience:15h/0skip projects:7h/0skip test-lab:2h/0skip built:4h/0skip mentoring:3h/0skip quality:5h/0skip |
-| A28 | Accessibility | Tap targets >=44px in CSS (top bar, Back, subpage buttons) | PASS | nav 44px · back 48px · subpage 44px |
+| A27 | Accessibility | Heading outline clean across the whole single page | PASS | 32 headings, 0 skipped levels |
+| A28 | Accessibility | Tap targets >=44px in CSS (top bar, paths, expanders) | PASS | nav 44px · path buttons 48px · expand actions 48px |
 | A29 | Accessibility | Expandable controls are native buttons with aria, focus and >=44px targets | PASS | 10 disclosure buttons · job header 96px · action 48px · More info 56px |
 | A30 | Accessibility | Collapsed detail stays in DOM and readable without JS / in print | PASS | 10 detail regions ship expanded in markup; JS applies defaults; print expands all |
 | A31 | Accessibility | Project cards: native aria buttons, focus, >=44px, no-JS/print detail | PASS | 5 project toggles · header 132px desktop / 44px floor mobile · action 48px |
@@ -100,9 +102,9 @@ Run (UTC): 2027-01-01T03:34:28.827342+00:00
 | S31 | SEO | /robots.txt reachable | PASS | 200 |
 | S32 | SEO | /sitemap.xml reachable | PASS | 200 |
 | S40 | SEO | og:image loads as image | PASS | 200 image/png 51972B |
-| P01 | Performance | Self-contained home HTML < 300 KB | PASS | 36 KB |
-| P02 | Performance | CSS (inline or style.css) < 150 KB | PASS | https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap+style.css+style-extra.css: 122 KB |
-| P03 | Performance | Median TTFB+download < 2.5s (3 runs) | PASS | median 0.55s runs [0.7, 0.45, 0.55] |
+| P01 | Performance | Self-contained home HTML < 300 KB | PASS | 35 KB |
+| P02 | Performance | CSS (inline or style.css) < 150 KB | PASS | https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap+style.css+style-extra.css: 114 KB |
+| P03 | Performance | Median TTFB+download < 2.5s (3 runs) | PASS | median 0.49s runs [0.43, 0.49, 0.55] |
 | P04 | Performance | Compression/cache headers present | PASS | public, max-age=0, must-revalidate |
 | P05 | Performance | Font preconnect + display=swap | PASS |  |
 | P06 | Performance | Resume PDF loads, is PDF, < 1 MB | PASS | 200 8 KB |
@@ -120,11 +122,11 @@ Run (UTC): 2027-01-01T03:34:28.827342+00:00
 | API03 | Form/API | Toast/status region exists for success+failure | PASS |  |
 | API04 | Form/API | Client JS handles fetch failure (no fake success) | PASS |  |
 | R01 | Responsive | Viewport meta with width=device-width | PASS |  |
-| R02 | Responsive | CSS media queries for breakpoints (>=5) | PASS | 71 media queries |
+| R02 | Responsive | CSS media queries for breakpoints (>=5) | PASS | 66 media queries |
 | R03 | Responsive | Mobile breakpoint present (max-width <= 768px) | PASS |  |
 | R04 | Compatibility | HTML5 doctype + UTF-8 charset | PASS |  |
 | R05 | Compatibility | No obsolete tags (font/center/marquee) | PASS |  |
-| R06 | Responsive | Every page view clips sideways overflow; subpage nav wraps | PASS | page-view overflow-x:clip + wrapping subpage nav |
+| R06 | Responsive | Single page clips sideways overflow; nav collapses on small screens | PASS | overflow-x:clip on main/bands/footer; nav links drop before they can overflow |
 | R07 | Responsive | Experience cards and Projects top 3 reflow without sideways scroll | PASS | desktop top-3 grid; phone single-column cards/projects |
 | R08 | Responsive | Expandable project cards reflow single-column on phones | PASS | top-3 and More-info project cards stack without sideways scroll |
 | E01 | Error handling | Unknown path returns 404 | PASS | 404 |

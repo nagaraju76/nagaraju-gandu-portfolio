@@ -4,7 +4,7 @@
    rotating "discover this" tip on screen wherever they scroll. Nothing
    is faked: every result below is measured from the live DOM, and the
    verdict distinguishes this in-browser subset from the full weekly
-   124-check automated suite. */
+   126-check automated suite. */
 (function(){
   "use strict";
   var btn = document.getElementById("qrun-btn");
@@ -71,34 +71,33 @@
       return ok(a && (a.getAttribute("href") || "").indexOf("topmate.io") > -1,
         "Booking link goes to topmate.io", "Booking link does not point to Topmate"); }},
 
-    {cat:"Functional", name:"Every subpage route opens as its own page view", run:function(){
-      var routes = ["experience","projects","test-lab","built","mentoring","quality"];
-      var missing = routes.filter(function(r){
-        return !one('.page-view[data-page="' + r + '"]') || !one('a[href="#/' + r + '"]');
+    {cat:"Functional", name:"Every full section lives on this one scrolling page", run:function(){
+      var ids = ["start","work","lab","experience","projects","built","mentoring","ask","quality"];
+      var els = ids.map(function(id){ return document.getElementById(id); });
+      var missing = ids.filter(function(id, n){ return !els[n]; });
+      var ordered = missing.length === 0 && els.every(function(el, n){
+        return n === 0 || (els[n-1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
       });
-      var deep = window.PortfolioRouter && window.PortfolioRouter.parseHash("#/quality").page === "quality";
-      return ok(missing.length === 0 && deep,
-        "Main + 6 subpages routed; #/quality deep link parses to Quality Lab",
-        "Missing route/page: " + missing.join(", ")); }},
-    {cat:"Functional", name:"Back + other-subpage buttons on every subpage", run:function(){
-      var routes = ["experience","projects","test-lab","built","mentoring","quality"];
-      var bad = routes.filter(function(r){
-        var view = one('.page-view[data-page="' + r + '"]');
-        if(!view) return true;
-        var backs = view.querySelectorAll("[data-back-main]").length;
-        var links = routes.filter(function(x){ return view.querySelector('a[href="#/' + x + '"]'); }).length;
-        return backs < 2 || links < routes.length;
+      var noPages = !one(".page-view") && !one("[data-back-main]");
+      return ok(ordered && noPages,
+        "Start, Five Hats, Test Lab, Experience, Projects, Built, Mentoring, Ask and Quality Lab — in order, one page, no subpages or back buttons",
+        "Section missing/out of order (" + missing.join(", ") + ") or subpage markup remains"); }},
+    {cat:"Functional", name:"Top navigation scrolls to sections on this page", run:function(){
+      var want = ["#work","#lab","#experience","#projects","#built","#mentoring","#quality"];
+      var missing = want.filter(function(href){
+        return !one('.nav-links a[href="' + href + '"]') || !document.getElementById(href.slice(1));
       });
-      return ok(bad.length === 0,
-        "Each subpage has Back to main (top + bottom) and buttons to all subpages",
-        "Navigation incomplete on: " + bad.join(", ")); }},
-    {cat:"Functional", name:"Old anchors, browser Back, scroll restore and expandable cards are wired", run:function(){
-      var router = window.PortfolioRouter;
-      var oldOk = router && router.parseHash("#lab").page === "test-lab" &&
-        router.parseHash("#quality").page === "quality" &&
-        router.parseHash("#experience").page === "experience";
-      var restoreOk = router && typeof router.backToMain === "function" &&
-        typeof router.mainReturn === "function" && "pushState" in history;
+      var routed = all('a[href^="#/"]').length;
+      return ok(missing.length === 0 && routed === 0,
+        "All 7 nav links are in-page anchors; no subpage routes anywhere",
+        "Nav link/target missing: " + missing.join(", ") + "; routed links: " + routed); }},
+    {cat:"Functional", name:"Old deep links land right; expandable cards are wired", run:function(){
+      var anchors = window.PortfolioAnchors;
+      var oldOk = anchors && anchors.targetFor("#/experience") === "experience" &&
+        anchors.targetFor("#/quality") === "quality" &&
+        anchors.targetFor("#/test-lab") === "lab" &&
+        anchors.targetFor("#lab") === "lab" &&
+        anchors.targetFor("#quality") === "quality";
       var jobs = all("[data-job-card]");
       var jobsOk = jobs.length === 4 && jobs.every(function(card){
         var btn = card.querySelector("[data-disclosure-toggle]");
@@ -123,9 +122,9 @@
       var projectsOk = top.join(",") === "playwright,api-contract,agentic" && projectCardsOk &&
         more && morePanel && more.getAttribute("aria-expanded") === String(!morePanel.hidden) &&
         !!morePanel.querySelector('a[href*="cli-automation-python"]');
-      return ok(oldOk && restoreOk && jobsOk && defaultsOk && projectsOk,
-        "Routes/restore wired; Salesforce defaults open, roles/projects default collapsed, Projects top 3 + More info state matches its panel",
-        "Route, scroll-restore, experience-card or Projects More info wiring is inconsistent"); }},
+      return ok(oldOk && jobsOk && defaultsOk && projectsOk,
+        "Old #/… and #lab/#quality links map to sections; Salesforce defaults open, roles/projects default collapsed, Projects top 3 + More info state matches its panel",
+        "Deep-link mapping, experience-card or Projects More info wiring is inconsistent"); }},
     /* Content regression */
     {cat:"Content regression", name:"Name headline reads “Nagaraju Gandu”", run:function(){
       var h = one(".hero-name");
@@ -133,8 +132,8 @@
         "Hero headline is intact", "Hero headline changed or missing"); }},
     {cat:"Content regression", name:"Salesforce, ex-Amazon and latest suite result are stated", run:function(){
       var t = pageText();
-      return ok(t.indexOf("Salesforce") > -1 && t.indexOf("Amazon") > -1 && t.indexOf("118/124") > -1,
-        "Both employers and 118/124 are named across main + subpages", "An employer name or the suite result is missing"); }},
+      return ok(t.indexOf("Salesforce") > -1 && t.indexOf("Amazon") > -1 && t.indexOf("120/126") > -1,
+        "Both employers and 120/126 are named on this single page", "An employer name or the suite result is missing"); }},
     {cat:"Content regression", name:"No placeholder or lorem-ipsum text", run:function(){
       var t = pageText().toLowerCase();
       return ok(t.indexOf("lorem ipsum") === -1 && t.indexOf("todo:") === -1,
@@ -170,17 +169,13 @@
       }).length;
       return ok(bad === 0, fields.length + " visible fields, all labelled",
         bad + " field(s) without a label"); }},
-    {cat:"Accessibility", name:"Heading levels never skip on main or any subpage", run:function(){
-      var bad = 0, total = 0;
-      all(".page-view").forEach(function(view){
-        var levels = Array.prototype.map.call(view.querySelectorAll("h1, h2, h3, h4, h5, h6"),
-          function(h){ return parseInt(h.tagName.charAt(1), 10); });
-        total += levels.length;
-        if(view.getAttribute("data-page") !== "main" && !view.querySelector("h2")) bad++;
-        for(var i = 1; i < levels.length; i++){ if(levels[i] > levels[i-1] + 1) bad++; }
-      });
-      return ok(bad === 0, total + " headings across main + subpages, clean outline per page",
-        bad + " heading problem(s) found across page views"); }},
+    {cat:"Accessibility", name:"Heading levels never skip on this page", run:function(){
+      var levels = all("main h1, main h2, main h3, main h4, main h5, main h6, footer h2")
+        .map(function(h){ return parseInt(h.tagName.charAt(1), 10); });
+      var bad = levels.length && levels[0] !== 1 ? 1 : 0;
+      for(var n = 1; n < levels.length; n++){ if(levels[n] > levels[n-1] + 1) bad++; }
+      return ok(bad === 0, levels.length + " headings, one clean outline for the whole page",
+        bad + " heading problem(s) found on the page"); }},
     /* SEO & social */
     {cat:"SEO & social", name:"Page title is present and a sensible length", run:function(){
       var t = document.title || "";
@@ -272,17 +267,17 @@
       var c = m ? (m.getAttribute("content") || "") : "";
       return ok(c.indexOf("width=device-width") > -1, "width=device-width is set",
         "Viewport meta missing or wrong"); }},
-    {cat:"Responsive", name:"No sideways scrolling on this page; every page view clips overflow", run:function(){
+    {cat:"Responsive", name:"No sideways scrolling anywhere on this page", run:function(){
       var sw = document.documentElement.scrollWidth;
       var iw = window.innerWidth;
-      var clipped = all(".page-view").every(function(v){
+      var clipped = [document.documentElement, document.body, one("main")].every(function(v){
         var cs = window.getComputedStyle(v);
         return cs.overflowX === "clip" || cs.overflowX === "hidden";
       });
       return ok(sw <= iw + 1 && clipped,
-        "Current page " + sw + "px in a " + iw + "px viewport; main + subpages clip sideways overflow",
+        "Page is " + sw + "px in a " + iw + "px viewport; sideways overflow is clipped",
         "Overflow: " + sw + "px in a " + iw + "px viewport, clipped=" + clipped); }},
-    {cat:"Responsive", name:"Key tap targets are finger-sized (run, book, back, subpage, expanders)", run:function(){
+    {cat:"Responsive", name:"Key tap targets are finger-sized (run, book, nav, expanders)", run:function(){
       function targetH(el){
         if(!el) return 0;
         var rectH = Math.round(el.getBoundingClientRect().height);
@@ -291,16 +286,15 @@
       }
       var runH = targetH(btn);
       var bookH = targetH(one("a.nav-book"));
-      var backH = targetH(one("#page-quality [data-back-main]"));
-      var subH = targetH(one("#page-quality [data-subpage-link]"));
+      var navH = targetH(one('.nav-links a[href="#experience"]'));
       var jobH = Math.min.apply(null, all(".job-toggle").map(targetH));
       var projectH = Math.min.apply(null, all(".project-toggle").map(targetH));
       var moreH = targetH(one("#projects-more-toggle"));
-      return ok(runH >= 48 && bookH >= 44 && backH >= 44 && subH >= 44 && jobH >= 44 && projectH >= 44 && moreH >= 44,
-        "Run " + runH + "px, Book " + bookH + "px, Back " + backH + "px, subpage " + subH +
+      return ok(runH >= 48 && bookH >= 44 && navH >= 44 && jobH >= 44 && projectH >= 44 && moreH >= 44,
+        "Run " + runH + "px, Book " + bookH + "px, nav " + navH +
           "px, experience cards " + jobH + "px, project cards " + projectH + "px, More info " + moreH + "px",
         "A key tap target is too small (run " + runH + "px, book " + bookH +
-          "px, back " + backH + "px, subpage " + subH + "px, experience " + jobH +
+          "px, nav " + navH + "px, experience " + jobH +
           "px, projects " + projectH + "px, More info " + moreH + "px)"); }},
     /* Compatibility */
     {cat:"Compatibility", name:"Your browser supports the layout engine used", run:function(){
@@ -327,19 +321,13 @@
         "Live regions are set for chat answers and confirmations",
         "A live region is missing"); }},
     /* Link integrity */
-    {cat:"Link integrity", name:"Every route and in-page link lands somewhere real", run:function(){
+    {cat:"Link integrity", name:"Every in-page link lands on a real section", run:function(){
       var anchors = all("a[href^=\"#\"]").filter(function(a){ return a.getAttribute("href").length > 1; });
       var bad = anchors.filter(function(a){
-        var href = a.getAttribute("href");
-        if(href.indexOf("#/") === 0){
-          var parsed = window.PortfolioRouter ? window.PortfolioRouter.parseHash(href) : null;
-          return !parsed || !one('.page-view[data-page="' + parsed.page + '"]') ||
-            (parsed.section && !document.getElementById(parsed.section));
-        }
-        return !document.getElementById(href.slice(1));
+        return !document.getElementById(a.getAttribute("href").slice(1));
       }).length;
-      return ok(bad === 0, anchors.length + " route/in-page links, every page and section exists",
-        bad + " route/in-page link(s) point at a missing page or section"); }},
+      return ok(bad === 0, anchors.length + " in-page links, every section exists on this page",
+        bad + " in-page link(s) point at a missing section"); }},
     {cat:"Link integrity", name:"All links use safe destinations", run:function(){
       var as = all("a[href]");
       var bad = as.filter(function(a){
@@ -362,15 +350,15 @@
   ];
 
   var tips = [
-    {href:"#/test-lab", label:"the Test Lab page", short:"try the Test Lab",
+    {href:"#lab", label:"the Test Lab", short:"try the Test Lab",
      panel:"Four release checks — pick, run, see if the update ships or stops, and why."},
-    {href:"#/experience", label:"the Amazon case study", short:"see the Amazon story",
+    {href:"#experience", label:"the Amazon case study", short:"see the Amazon story",
      panel:"How a flaky suite became a trusted release gate — evidence first."},
-    {href:"#/built", label:"things I built", short:"see things I built",
+    {href:"#built", label:"things I built", short:"see things I built",
      panel:"Products, not just test cases — plus open-source test projects."},
-    {href:"#/mentoring", label:"mentoring on Topmate", short:"see mentoring",
+    {href:"#mentoring", label:"mentoring on Topmate", short:"see mentoring",
      panel:"QA today, SDET next — roadmaps, mocks, profile audits, real ratings."},
-    {href:"#/ask", label:"Ask Raju on the main page", short:"try Ask Raju",
+    {href:"#ask", label:"Ask Raju", short:"try Ask Raju",
      panel:"Instant answers, or message Raju directly."}
   ];
 
@@ -590,7 +578,7 @@
       "</div>" +
       "<div class=\"qresult-foot\">" +
         "<p>Live: " + total + " checks on this page, in your browser. " +
-        "Full suite: 124 checks auto-run weekly; latest results auto-update on this page (latest 118/124, 0 failures, 6 Topmate warnings): " +
+        "Full suite: 126 checks auto-run weekly; latest results auto-update on this page (latest 120/126, 0 failures, 6 Topmate warnings): " +
         "<a href=\"https://github.com/nagaraju76/nagaraju-gandu-portfolio/tree/main/quality-lab\" target=\"_blank\" rel=\"noopener\">test plan, suite &amp; full results ↗</a></p>" +
         "<button class=\"qrun-again\" id=\"qrun-again\" type=\"button\">▶ Run them on this page again</button>" +
       "</div>";
@@ -624,11 +612,7 @@
   }
   function viewResult(){
     hideDock(); /* the verdict is on screen now — the dock has done its job */
-    if(window.PortfolioRouter && window.PortfolioRouter.current() !== "quality"){
-      window.PortfolioRouter.go("quality",{section:"qresult",focus:false});
-    }else{
-      resultEl.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
-    }
+    resultEl.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
     setTimeout(function(){ resultEl.focus({preventScroll:true}); }, reduceMotion ? 50 : 650);
   }
 

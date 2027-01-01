@@ -63,7 +63,7 @@
      group enters together. Classes are cleaned up afterwards so hover
      transforms and shadows behave normally. */
   var targets = document.querySelectorAll(
-    ".sec-head,.gh-head,.gh-card,.path,.teaser-panel,.lab-teaser,.teaser-column,.quality-teaser,.roles-grid,.lab,.skills-head,.skill-groups," +
+    ".sec-head,.gh-head,.gh-card,.path,.roles-grid,.lab,.skills-head,.skill-groups," +
     ".quality-verdict,.quality-table-wrap,.quality-fixes," +
     ".job,.edu,.built-row,.mentor-hero,.catalog-group,.mentor-more,.ask-copy,.chat,.send-card,.foot-grid");
   var io = new IntersectionObserver(function(entries){
@@ -96,7 +96,7 @@
 
   /* Scrollspy: mark the nav link for the section being read. */
   var links = {};
-  Array.prototype.forEach.call(document.querySelectorAll('.nav-links a[href^="#"]:not([href^="#/"])'), function(a){
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-links a[href^="#"]'), function(a){
     links[a.getAttribute("href").slice(1)] = a;
   });
   var spy = new IntersectionObserver(function(entries){

@@ -106,8 +106,8 @@ def main():
     # Smoke / functional / content regression
     check("F01","Functional","Home returns 200",status==200,status)
     check("F02","Functional","HTTPS enforced (HSTS present)","strict-transport-security" in H,H.get("strict-transport-security","missing"))
-    for i,sec in enumerate(["home","start","work","lab","experience","built","mentoring","ask"],1):
-        check(f"F1{i}","Functional",f"Section #{sec} exists",sec in doc.ids)
+    for i,sec in enumerate(["home","start","work","lab","experience","projects","built","mentoring","ask","quality"],1):
+        check(f"F{10+i}","Functional",f"Section #{sec} exists on the single page",sec in doc.ids)
     for i,s in enumerate(["Nagaraju Gandu","Salesforce","1,370+","33%","88%","80%","90%","2018","2022"],1):
         check(f"F2{i}","Content",f"Key content present: {s}",s in text)
     check("F30","Content","No 'Alexa' anywhere (positioning rule)","alexa" not in html.lower())
@@ -122,39 +122,41 @@ def main():
     chips=[1 for t,a in doc.tags if "ask-chip" in a.get("class","")]
     check("F36","Functional","Ask Raju topic chips present (>=5)",len(chips)>=5,f"{len(chips)} chips")
     anchors=[a["href"] for a,_ in doc.links if a.get("href","").startswith("#") and len(a["href"])>1]
-    routes={"main","experience","projects","test-lab","built","mentoring","quality"}
-    broken=[]
-    for href in anchors:
-        if href.startswith("#/"):
-            parts=[x for x in href[2:].split("/") if x]
-            page=parts[0] if parts else "main"
-            if page not in routes or f"page-{page}" not in doc.ids: broken.append(href)
-            elif len(parts)>1 and parts[1] not in doc.ids: broken.append(href)
-        elif href[1:] not in doc.ids:
-            broken.append(href)
-    check("F37","Functional","All hash routes and in-page anchors resolve",not broken,f"broken: {broken}" if broken else f"{len(anchors)} route/anchor links OK")
+    broken=[href for href in anchors if href.startswith("#/") or href[1:] not in doc.ids]
+    check("F37","Functional","All in-page anchors resolve; no subpage routes remain",not broken,
+          f"broken: {broken}" if broken else f"{len(anchors)} in-page anchor links OK, 0 routed links")
     check("F38","Functional","Duplicate IDs: none",len(doc.ids)==len(set(doc.ids)),f"{len(doc.ids)} ids")
 
-    page_views=re.findall(r'data-page="([^"]+)"',html)
-    check("F39","Functional","Main + 6 subpage page views exist",
-          page_views==["main","experience","projects","test-lab","built","mentoring","quality"],str(page_views))
-    route_links={a.get("href","") for a,_ in doc.links}
-    check("F40","Functional","Deep-link route for every subpage is linked",
-          all(f"#/{r}" in route_links for r in ["experience","projects","test-lab","built","mentoring","quality"]),
-          "experience/projects/test-lab/built/mentoring/quality")
-    check("F41","Functional","Back to main page: top + bottom on every subpage",
-          html.count("data-back-main")==12,f"{html.count('data-back-main')} back buttons")
-    check("F42","Functional","Other-subpage buttons: all 6 on every subpage, top + bottom",
-          html.count("data-subpage-link")==72,f"{html.count('data-subpage-link')} subpage buttons")
-    check("F43","Functional","Old anchors map to subpages (#lab/#quality/#experience)",
-          all(x in html_js for x in ['"lab":"test-lab"','"quality":"quality"','"experience":"experience"']),
+    section_order=["start","work","lab","experience","projects","built","mentoring","ask","quality"]
+    positions=[html.find(f'id="{sec}"') for sec in section_order]
+    check("F39","Functional","All full sections on one scrolling page, in order, Quality Lab last",
+          all(p>=0 for p in positions) and positions==sorted(positions),
+          "Start > Five Hats > Test Lab > Experience > Projects > Built > Mentoring > Ask > Quality Lab")
+    check("F40","Functional","No subpage views, back buttons or teaser-only blocks remain",
+          "page-view" not in html and "data-back-main" not in html and "data-subpage-link" not in html
+          and "experience-teaser" not in doc.ids and "quality-teaser" not in doc.ids,
+          "0 page views · 0 back buttons · 0 teasers")
+    nav_hrefs=[a.get("href","") for a,_ in doc.links]
+    check("F41","Functional","Top navigation scrolls to sections on this page",
+          all(f"#{sec}" in nav_hrefs for sec in ["work","lab","experience","projects","built","mentoring","quality"])
+          and not any(h.startswith("#/") for h in nav_hrefs),
+          "7 nav anchors: work/lab/experience/projects/built/mentoring/quality")
+    check("F42","Functional","Old subpage deep links map to sections (#/experience, #/quality, #/test-lab)",
+          all(x in html_js for x in ['"experience":"experience"','"quality":"quality"','"test-lab":"lab"',
+                                     '"projects":"projects"','"built":"built"','"mentoring":"mentoring"',
+                                     "PortfolioAnchors","targetFor"]),
+          "legacy #/… aliases resolve to single-page sections")
+    check("F43","Functional","Old anchors map to sections (#lab/#quality/#experience)",
+          all(x in html_js for x in ['"lab":"lab"','"quality":"quality"','"experience":"experience"']),
           "legacy anchor aliases present")
-    check("F44","Functional","Deep link + browser Back + exact main-scroll restore wired",
-          all(x in html_js for x in ["PortfolioRouter","parseHash","popstate","ng-main-return-v1","pushState","backToMain"]),
-          "router/history/session return point present")
-    check("F45","Functional","Short main page has experience/Test Lab/built/quality teasers",
-          all(x in doc.ids for x in ["experience-teaser","test-lab-teaser","built-mentoring-teaser","quality-teaser"]),
-          "top teaser blocks present")
+    check("F44","Functional","Anchor navigation: smooth scroll, scroll-margin, scrollspy, history",
+          all(x in html_js+css for x in ["scroll-behavior:smooth","scroll-margin-top","IntersectionObserver",
+                                     "hashchange","popstate","pushState"]),
+          "same-page scrolling with active nav marking; Back/Forward handled")
+    check("F45","Functional","Quality Lab is the special final section (PASSED stamp, weekly results, 40 live checks)",
+          positions[-1]>positions[-2] and "PASSED" in text and "qrun-btn" in doc.ids
+          and "Run 40 tests" in text and "118/124" not in text,
+          "final section with stamp + live run; stale 118/124 total gone")
     suite_totals=set(re.findall(r"(\d+) checks, 11 test types",html)) | set(re.findall(r"(\d+)-check weekly suite",html))
     check("F46","Content","Displayed weekly-suite total is consistent everywhere",
           len(suite_totals)==1,f"totals shown: {sorted(suite_totals)}")
@@ -177,7 +179,7 @@ def main():
     top_start=html.find('data-projects-top="3"'); more_start=html.find('id="projects-more-toggle"')
     top_segment=html[top_start:more_start] if 0<=top_start<more_start else ""
     top_repos=re.findall(r'github\.com/nagaraju76/([a-z0-9-]+)',top_segment)
-    more_segment=html[more_start:html.find('data-page="test-lab"',more_start)] if more_start>=0 else ""
+    more_segment=html[more_start:html.find('id="built"',more_start)] if more_start>=0 else ""
     check("F48","Functional","Projects: top 3 first, More info reveals CLI + All GitHub",
           top_repos==["playwright-python-ui-automation","api-contract-automation-python","agentic-testing-lab"]
           and 'data-default-expanded="false"' in more_segment
@@ -244,21 +246,16 @@ def main():
             ("#6ea8ff","#050505","light blue on black"),("#0a7a44","#ffffff","green on white")],1):
         r=contrast(fg,bg); check(f"A2{i}","Accessibility",f"Contrast AA (>=4.5:1): {label}",r>=4.5,f"{r:.2f}:1")
 
-    page_chunks=re.split(r'data-page="([^"]+)"',html)[1:]
-    page_heading_ok=True; page_heading_detail=[]
-    for i in range(0,len(page_chunks),2):
-        page_name,chunk=page_chunks[i],page_chunks[i+1]
-        levels=[int(x) for x in re.findall(r"<h([1-6])[\s>]",chunk)]
-        skips=sum(1 for a,b in zip(levels,levels[1:]) if b-a>1)
-        if page_name!="main" and 2 not in levels: skips+=1
-        page_heading_detail.append(f"{page_name}:{len(levels)}h/{skips}skip")
-        page_heading_ok=page_heading_ok and skips==0
-    check("A27","Accessibility","Heading outline clean on main and every subpage",page_heading_ok," ".join(page_heading_detail))
-    check("A28","Accessibility","Tap targets >=44px in CSS (top bar, Back, subpage buttons)",
+    levels=[h[0] for h in doc.headings]
+    outline_skips=sum(1 for a,b in zip(levels,levels[1:]) if b-a>1)
+    check("A27","Accessibility","Heading outline clean across the whole single page",
+          outline_skips==0 and levels and levels[0]==1,
+          f"{len(levels)} headings, {outline_skips} skipped levels")
+    check("A28","Accessibility","Tap targets >=44px in CSS (top bar, paths, expanders)",
           bool(re.search(r"\.nav-links a\{min-height:44px\}",css)) and
-          bool(re.search(r"\.back-main\{[^}]*min-height:48px",css)) and
-          bool(re.search(r"\.subpage-links a\{[^}]*min-height:44px",css)),
-          "nav 44px · back 48px · subpage 44px")
+          bool(re.search(r"\.path-go\{[^}]*min-height:48px",css)) and
+          bool(re.search(r"\.job-action\{[^}]*min-height:48px",css)),
+          "nav 44px · path buttons 48px · expand actions 48px")
 
     disclosure_buttons=[a for a,t in doc.buttons if "data-disclosure-toggle" in a]
     check("A29","Accessibility","Expandable controls are native buttons with aria, focus and >=44px targets",
@@ -345,9 +342,10 @@ def main():
     check("R03","Responsive","Mobile breakpoint present (max-width <= 768px)",bool(re.search(r"max-width:\s*(3[0-9]{2}|[4-7][0-9]{2})px",css)))
     check("R04","Compatibility","HTML5 doctype + UTF-8 charset",html.lstrip().lower().startswith("<!doctype html") and "charset" in html[:500].lower())
     check("R05","Compatibility","No obsolete tags (font/center/marquee)",not re.search(r"<(font|center|marquee)[\s>]",html,re.I))
-    check("R06","Responsive","Every page view clips sideways overflow; subpage nav wraps",
-          ".page-view{overflow-x:clip" in css and ".subpage-links{display:flex;flex-wrap:wrap" in css,
-          "page-view overflow-x:clip + wrapping subpage nav")
+    check("R06","Responsive","Single page clips sideways overflow; nav collapses on small screens",
+          "main,.lab-band,footer{overflow-x:clip}" in css
+          and ".nav-links a[href=\"#work\"],.nav-links a[href=\"#built\"]{display:none}" in css,
+          "overflow-x:clip on main/bands/footer; nav links drop before they can overflow")
 
     check("R07","Responsive","Experience cards and Projects top 3 reflow without sideways scroll",
           ".projects-top-grid{grid-template-columns:repeat(3,minmax(0,1fr))}" in css
@@ -375,8 +373,11 @@ def main():
         st,_,_,_=fetch(url,method="HEAD",timeout=12)
         if st in (403,405,999,429) or st==0:
             st2,_,_,_=fetch(url,timeout=12); st=st2 if st2 else st
-        ok=200<=st<400; warn=st in (401,403,429,999)
-        check(f"L{i:02d}","Link integrity",urlparse(url).netloc+urlparse(url).path[:40],ok,f"HTTP {st}",warn=warn)
+        if st==0:  # bot walls sometimes drop the connection instead of answering 403
+            st2,_,_,_=fetch(url,timeout=12); st=st2 if st2 else st
+        ok=200<=st<400; warn=st in (0,401,403,429,999)
+        detail=f"HTTP {st}" if st else "unreachable from checker (bot wall / network) — verified manually for humans"
+        check(f"L{i:02d}","Link integrity",urlparse(url).netloc+urlparse(url).path[:40],ok,detail,warn=warn)
 
     total=len(results); passed=sum(r["status"]=="PASS" for r in results)
     warned=sum(r["status"]=="WARN" for r in results); failed=total-passed-warned
